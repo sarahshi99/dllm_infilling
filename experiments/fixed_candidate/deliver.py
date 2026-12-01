@@ -15,8 +15,13 @@ def main():
     config={c['id']:c for c in frozen['timing_configs']}
     assert len(q)==len(config)*1033
     assert Counter(r['config'] for r in q)=={c:1033 for c in config}
-    assert len(t)==len(config)*164*3
-    assert Counter(r['config'] for r in t)=={c:492 for c in config}
+    deferred=(OUT/'timing_deferred.json').exists() and not t
+    if deferred:
+        attempt=json.loads((OUT/'timing_deferred.json').read_text())
+        assert attempt['foreign_pids'] and attempt['planned_decodes']==len(config)*164*3
+    else:
+        assert len(t)==len(config)*164*3
+        assert Counter(r['config'] for r in t)=={c:492 for c in config}
     expected_ind=len(frozen['independent_configs'])*frozen['independent_bases']
     assert len(ind)==expected_ind
     assert Counter(r['config'] for r in ind)=={c['id']:frozen['independent_bases'] for c in frozen['independent_configs']}
@@ -43,7 +48,8 @@ def main():
     assert all(json.loads((OUT/p).read_text())['status']=='passed' for p in checks)
     verification=json.loads((OUT/'verification.json').read_text())
     assert all(v['match'] for v in verification['anchors'].values())
-    assert verification['timing_output_matches_quality']
+    if not deferred:
+        assert verification['timing_output_matches_quality']
     unchanged=['experiments/threshold_eval','experiments/context_foundation','experiments/threshold_trace_fork',
                'experiments/k4_batch_common.py','experiments/run_k4_multiline_stage.py']
     assert not subprocess.check_output(['git','diff','15f3051419dd7416b9af9c778c50b0eb5366cd00','--',*unchanged],cwd=ROOT)
@@ -53,23 +59,24 @@ def main():
                    for p in decoder_paths} for v in entries}
     assert all(b==next(iter(code_blobs.values())) for b in code_blobs.values())
     shared=any(r['shared_environment'] for r in t)
-    receipt=dict(at=utc(),status='passed for development, frozen validation and exploratory timing',
+    receipt=dict(at=utc(),status='passed for development and frozen validation; timing deferred' if deferred else 'passed for development, frozen validation and exploratory timing',
         execution_commit=version(),quality_rows=len(q),quality_configs=len(config),timing_rows=len(t),
         independent_rows=len(ind),independent_bases=frozen['independent_bases'],
         budget_exhausted_rows=sum(r['stop_reason']=='step_budget' for r in q+ind),
         nohead_calls_all_zero=True,B_off_all_1033_match_A_off=True,all_rows_explicit_required_fields=True,
         all_rows_accounting_identity=True,all_independent_generation_after_freeze=True,
-        historical_runtime_sources_unchanged=True,all_timing_results_match_quality=True,
+        historical_runtime_sources_unchanged=True,all_timing_results_match_quality=verification['timing_output_matches_quality'],
         generation_version_decoder_blobs=code_blobs,
-        shared_timing=shared,trained_new_heads=False,other_processes_modified=False,
-        unresolved=['exclusive wall-clock timing','actual wall-clock-optimal workpoints and their subsequent frozen validation'] if shared else [],
+        shared_timing=shared,timing_deferred=deferred,trained_new_heads=False,other_processes_modified=False,
+        unresolved=['exclusive wall-clock timing','actual wall-clock-optimal workpoints and their subsequent frozen validation'] if shared or deferred else [],
         raw_local_directory=str((OUT/'local').resolve()),
         recompute_command='python -m experiments.fixed_candidate.deliver')
     atomic_json(OUT/'delivery_verification.json',receipt)
     atomic_json(OUT/'checkpoint.json',dict(status='completed within available shared-GPU conditions',at=utc(),
         branch='exp/dreamon-fixed-candidate-20261201-v1',code_commit=version(),
         completed=['full developer grid and scoring','same-state acceptance matching and full decode',
-                   'frozen MBPP independent executable tests','all-grid interleaved 3-repeat timing',
+                   'frozen MBPP independent executable tests',
+                   'timing entry and GPU no-trace equivalence; frozen full-grid 3-repeat schedule' if deferred else 'all-grid interleaved 3-repeat timing',
                    'base-task bootstrap and Chinese report','fresh delivery verification'],
         unresolved=receipt['unresolved'],next_command=frozen['exclusive_resume_command'],
         raw_local_directory=receipt['raw_local_directory']))

@@ -230,7 +230,7 @@ def analyze(out=DEFAULT):
         anchors={c:dict(expected=list(v),actual=[summary[c]['passed'],summary[c]['forwards']],
                     match=v==(summary[c]['passed'],summary[c]['forwards'])) for c,v in anchors.items()},
         accounting_all_rows=True,timing_rows=len(times),exclusive_timing_rows=len(exclusive),independent_rows=len(independent),
-        timing_output_matches_quality=all(r['completion_token_ids']==next(q['completion_token_ids'] for q in byconfig[r['config']] if q['task_id']==r['task_id']) for r in times),
+        timing_output_matches_quality=all(r['completion_token_ids']==next(q['completion_token_ids'] for q in byconfig[r['config']] if q['task_id']==r['task_id']) for r in times) if times else None,
         bootstrap=dict(seed=20261201,repetitions=5000,unit='base task, all infills kept together',multiplicity_adjusted=False),
         true_speed_conclusion='pending exclusive timing' if any(r.get('shared_environment',True) for r in times) or not times else 'see paired intervals')
     write(out/'verification.json',audit)
@@ -239,7 +239,8 @@ def analyze(out=DEFAULT):
     lines = ['\t'.join(header)]
     for c,s in summary.items():
         lines.append('\t'.join(map(str,[c,s['n'],s['base_tasks'],s['passed'],100*s['base_pass_rate'],s['forwards'],s['head_calls'],
-                              ts.get(c,{}).get('mean_panel_total_sec','pending'),'shared exploratory' if ts.get(c,{}).get('shared_environment',True) else 'exclusive'])))
+                              ts.get(c,{}).get('mean_panel_total_sec','pending'),
+                              'pending exclusive' if c not in ts else 'shared exploratory' if ts[c]['shared_environment'] else 'exclusive'])))
     (out/'quality_time.tsv').write_text('\n'.join(lines)+'\n')
     print(json.dumps(audit,ensure_ascii=False))
 

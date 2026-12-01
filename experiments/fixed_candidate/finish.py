@@ -161,6 +161,7 @@ def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('--phase',choices=['all','freeze','timing','independent'],default='all')
     parser.add_argument('--exclusive-only',action='store_true')
+    parser.add_argument('--shared-timing',action='store_true',help='explicit exploratory full-grid run even with foreign GPU processes')
     args=parser.parse_args()
     db=Store()
     frozen=freeze(db)
@@ -173,7 +174,17 @@ def main():
     if args.phase=='all':
         quality(e,byid,db,[frozen['matched_config']])
     if args.phase in ['all','timing']:
-        timing(e,byid,db,frozen,args.exclusive_only)
+        observation=gpu_observation()
+        if foreign_pids(observation) and not args.shared_timing:
+            atomic_json(OUT/'timing_deferred.json',dict(at=utc(),status='deferred: no exclusive GPU window',
+                observation=observation,foreign_pids=foreign_pids(observation),
+                normal_entry_and_no_trace_equivalence='actual GPU implementation_checks.json',
+                planned_configs=len(frozen['timing_configs']),planned_cases=164,planned_repetitions=3,
+                planned_decodes=len(frozen['timing_configs'])*164*3,
+                selection_remains_provisional_NFE=True,command=frozen['exclusive_resume_command']))
+            status('timing_deferred',foreign_pids=foreign_pids(observation))
+        else:
+            timing(e,byid,db,frozen,args.exclusive_only)
     if args.phase in ['all','independent']:
         independent(e,db,frozen)
     e.hook.remove()
