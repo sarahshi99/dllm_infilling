@@ -1,0 +1,134 @@
+{
+  "model_revision": "8ccc74750e43177327f29dab9e91882ba759e194",
+  "snapshot": "/home/shx/.cache/huggingface/hub/models--Dream-org--DreamOn-v0-7B/snapshots/8ccc74750e43177327f29dab9e91882ba759e194",
+  "model_files": [
+    {
+      "name": ".gitattributes",
+      "resolved": "/home/shx/.cache/huggingface/hub/models--Dream-org--DreamOn-v0-7B/blobs/52373fe24473b1aa44333d318f578ae6bf04b49b",
+      "bytes": 1570,
+      "hf_blob_id": "52373fe24473b1aa44333d318f578ae6bf04b49b"
+    },
+    {
+      "name": "README.md",
+      "resolved": "/home/shx/.cache/huggingface/hub/models--Dream-org--DreamOn-v0-7B/blobs/7b95401dc46245ac339fc25059d4a56d90b4cde5",
+      "bytes": 31,
+      "hf_blob_id": "7b95401dc46245ac339fc25059d4a56d90b4cde5"
+    },
+    {
+      "name": "added_tokens.json",
+      "resolved": "/home/shx/.cache/huggingface/hub/models--Dream-org--DreamOn-v0-7B/blobs/4351fb7553452d1d896b109015cea6cf714df426",
+      "bytes": 680,
+      "hf_blob_id": "4351fb7553452d1d896b109015cea6cf714df426"
+    },
+    {
+      "name": "config.json",
+      "resolved": "/home/shx/.cache/huggingface/hub/models--Dream-org--DreamOn-v0-7B/blobs/fa4a3fc09d56522f1e182bd9dc0eafb4b8433190",
+      "bytes": 880,
+      "hf_blob_id": "fa4a3fc09d56522f1e182bd9dc0eafb4b8433190"
+    },
+    {
+      "name": "configuration_dream.py",
+      "resolved": "/home/shx/.cache/huggingface/hub/models--Dream-org--DreamOn-v0-7B/blobs/6a46a4c863fa99f1e13f78e199a51ae031481cfb",
+      "bytes": 3276,
+      "hf_blob_id": "6a46a4c863fa99f1e13f78e199a51ae031481cfb"
+    },
+    {
+      "name": "generation_config.json",
+      "resolved": "/home/shx/.cache/huggingface/hub/models--Dream-org--DreamOn-v0-7B/blobs/1fb5d8256592253e3ee323de1dad2354e09d036c",
+      "bytes": 431,
+      "hf_blob_id": "1fb5d8256592253e3ee323de1dad2354e09d036c"
+    },
+    {
+      "name": "generation_utils.py",
+      "resolved": "/home/shx/.cache/huggingface/hub/models--Dream-org--DreamOn-v0-7B/blobs/5e8b9cda7167bf889c8f681cd47d82672fdd71de",
+      "bytes": 24251,
+      "hf_blob_id": "5e8b9cda7167bf889c8f681cd47d82672fdd71de"
+    },
+    {
+      "name": "merges.txt",
+      "resolved": "/home/shx/.cache/huggingface/hub/models--Dream-org--DreamOn-v0-7B/blobs/31349551d90c7606f325fe0f11bbb8bd5fa0d7c7",
+      "bytes": 1671853,
+      "hf_blob_id": "31349551d90c7606f325fe0f11bbb8bd5fa0d7c7"
+    },
+    {
+      "name": "model-00001-of-00004.safetensors",
+      "resolved": "/home/shx/.cache/huggingface/hub/models--Dream-org--DreamOn-v0-7B/blobs/ec8e7b0d4573a0743d4ba3fceea6e00df55ec793b3aa9f9e4dd4cf50b7982b20",
+      "bytes": 4877660776,
+      "hf_blob_id": "ec8e7b0d4573a0743d4ba3fceea6e00df55ec793b3aa9f9e4dd4cf50b7982b20"
+    },
+    {
+      "name": "model-00002-of-00004.safetensors",
+      "resolved": "/home/shx/.cache/huggingface/hub/models--Dream-org--DreamOn-v0-7B/blobs/bb4a3c7e0551f85cfd7e2fc42365a168b04ad9922bbc6ac00e7d4e40a8808c36",
+      "bytes": 4932751008,
+      "hf_blob_id": "bb4a3c7e0551f85cfd7e2fc42365a168b04ad9922bbc6ac00e7d4e40a8808c36"
+    },
+    {
+      "name": "model-00003-of-00004.safetensors",
+      "resolved": "/home/shx/.cache/huggingface/hub/models--Dream-org--DreamOn-v0-7B/blobs/19d658d0072d366923d48cf8ebe9bb5837cdc6bc980d218b778ebc54e9a7daf2",
+      "bytes": 4330865200,
+      "hf_blob_id": "19d658d0072d366923d48cf8ebe9bb5837cdc6bc980d218b778ebc54e9a7daf2"
+    },
+    {
+      "name": "model-00004-of-00004.safetensors",
+      "resolved": "/home/shx/.cache/huggingface/hub/models--Dream-org--DreamOn-v0-7B/blobs/c41d5ef0d95f243c1c44136916fd5493a096d9810a0e9d5f534312fed52b2846",
+      "bytes": 1089994880,
+      "hf_blob_id": "c41d5ef0d95f243c1c44136916fd5493a096d9810a0e9d5f534312fed52b2846"
+    },
+    {
+      "name": "model.safetensors.index.json",
+      "resolved": "/home/shx/.cache/huggingface/hub/models--Dream-org--DreamOn-v0-7B/blobs/6ca5084b88f1a95fef37f1b94c6e87ff69422bb7",
+      "bytes": 27752,
+      "hf_blob_id": "6ca5084b88f1a95fef37f1b94c6e87ff69422bb7"
+    },
+    {
+      "name": "modeling_dream.py",
+      "resolved": "/home/shx/.cache/huggingface/hub/models--Dream-org--DreamOn-v0-7B/blobs/464f4ac2ceddc0d690b3f9c8093c6b096cbeb377",
+      "bytes": 37567,
+      "hf_blob_id": "464f4ac2ceddc0d690b3f9c8093c6b096cbeb377"
+    },
+    {
+      "name": "special_tokens_map.json",
+      "resolved": "/home/shx/.cache/huggingface/hub/models--Dream-org--DreamOn-v0-7B/blobs/4013fcc46619923b4faa3f3774632b2d02fa53bd",
+      "bytes": 679,
+      "hf_blob_id": "4013fcc46619923b4faa3f3774632b2d02fa53bd"
+    },
+    {
+      "name": "tokenization_dream.py",
+      "resolved": "/home/shx/.cache/huggingface/hub/models--Dream-org--DreamOn-v0-7B/blobs/cca444f900c5f5d2909c65a49771dfbd32267e5c",
+      "bytes": 14028,
+      "hf_blob_id": "cca444f900c5f5d2909c65a49771dfbd32267e5c"
+    },
+    {
+      "name": "tokenizer_config.json",
+      "resolved": "/home/shx/.cache/huggingface/hub/models--Dream-org--DreamOn-v0-7B/blobs/1cd00eb2bc104180b02b209d394146d27bb6bdcc",
+      "bytes": 7638,
+      "hf_blob_id": "1cd00eb2bc104180b02b209d394146d27bb6bdcc"
+    },
+    {
+      "name": "vocab.json",
+      "resolved": "/home/shx/.cache/huggingface/hub/models--Dream-org--DreamOn-v0-7B/blobs/4783fe10ac3adce15ac8f358ef5462739852c569",
+      "bytes": 2776833,
+      "hf_blob_id": "4783fe10ac3adce15ac8f358ef5462739852c569"
+    }
+  ],
+  "weight_blob_note": "HF LFS blob identifiers recorded; actual files loaded by original loader",
+  "head": {
+    "exists": true,
+    "head": "kl",
+    "label": "best",
+    "path": "/home/shx/.cache/dllm_infilling/markov_heads/dreamon_markov_head_training_20260910_v2/checkpoints/kl/full/best.pt",
+    "phase": "full",
+    "resume_command": "python experiments/train_dreamon_markov_head.py run-head --kind kl --common arguments from commands.log",
+    "sha256": "58fd352ef12ff57fa0eec47a94047559f9dfd84b5ba4478dca3395089c87265a",
+    "size": 934907317
+  },
+  "head_actual_sha256_verified_by_loader": true,
+  "dataset": {
+    "loader": "/home/shx/.cache/dllm_infilling/human-eval-infilling-88062ff/human_eval_infilling/data.py",
+    "revision": "ad46002f24b153968a3d0949e6fa9576780530ba",
+    "all_fields_sorted_json_sha256": "d83068c234fa23ebf24661e72ab6495c24aaeeb5c77e586c0d72593a1c99a14e",
+    "rows": 1033,
+    "base_tasks": 164
+  },
+  "changes": "no weights trained or modified; new code derives from exact historical threshold decoder"
+}

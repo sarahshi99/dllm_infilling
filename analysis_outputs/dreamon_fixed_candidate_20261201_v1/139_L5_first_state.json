@@ -1,0 +1,46 @@
+{
+  "A": {
+    "candidate_probability": 0.9336155652999878,
+    "chain": 0,
+    "committed": false,
+    "final": 470,
+    "key": [
+      "dreamon-context-v1-20261015",
+      42,
+      "SingleLineInfilling/HumanEval/139/L5",
+      0,
+      133,
+      "token"
+    ],
+    "mode": "stale",
+    "position": 133,
+    "raw": 470,
+    "rejected": true,
+    "slot": 1,
+    "visible_slots": [
+      0
+    ]
+  },
+  "B": {
+    "candidate_probability": 0.9635788202285767,
+    "chain": 0,
+    "committed": true,
+    "final": 470,
+    "key": [
+      "dreamon-context-v1-20261015",
+      42,
+      "SingleLineInfilling/HumanEval/139/L5",
+      0,
+      133,
+      "token"
+    ],
+    "mode": "fixed_score",
+    "position": 133,
+    "raw": 470,
+    "slot": 1,
+    "visible_slots": [
+      0
+    ]
+  },
+  "scope": "only first historical state; full-trajectory B rounds are not an acceptance condition"
+}

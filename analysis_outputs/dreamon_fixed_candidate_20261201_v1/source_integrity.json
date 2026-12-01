@@ -1,0 +1,34 @@
+{
+  "reference_commit": "15f3051419dd7416b9af9c778c50b0eb5366cd00",
+  "historical_files": {
+    "experiments/threshold_eval/adapter.py": {
+      "unchanged": true,
+      "git_blob": "46fe67334a01dafe49c5fe2612f6d34489a5fcd4"
+    },
+    "experiments/context_foundation/adapter.py": {
+      "unchanged": true,
+      "git_blob": "5db399a4c5d776e1331cbf195e48ee455f926632"
+    },
+    "experiments/threshold_eval/runner.py": {
+      "unchanged": true,
+      "git_blob": "649dce0dff57bc3518316b0894edff4fceb64c48"
+    },
+    "experiments/k4_batch_common.py": {
+      "unchanged": true,
+      "git_blob": "e4d0df04b7729e3299432fd742f6dd374da910cf"
+    },
+    "experiments/run_k4_multiline_stage.py": {
+      "unchanged": true,
+      "git_blob": "c1a3a801136acb0bf3f02b8b205be890e8dc4cb4"
+    }
+  },
+  "archived_and_actual_run_spec_equal": true,
+  "head_verified_by_original_loader": true,
+  "head_sha256": "58fd352ef12ff57fa0eec47a94047559f9dfd84b5ba4478dca3395089c87265a",
+  "new_decoder_only_differences": "fixed score branch, arbitrary scalar thresholds, diagnostic base-candidate field; see git diff",
+  "initial_implementation_commit": "d1f581a63fbb46dec4aa0b03347541e241120926",
+  "environment_records": [
+    "environment.develop.json",
+    "environment.json"
+  ]
+}

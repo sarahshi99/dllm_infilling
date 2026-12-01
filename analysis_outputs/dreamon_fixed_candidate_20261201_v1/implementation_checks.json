@@ -1,0 +1,125 @@
+{
+  "checks": [
+    {
+      "AC_original_match": true,
+      "B_all_candidates_main": true,
+      "B_candidate_draws": 14,
+      "B_evaluated": 14,
+      "B_p_identity": true,
+      "case": "SingleLineInfilling/HumanEval/0/L0",
+      "diagnostic_timing_outputs_equal": true,
+      "expand_counts": {
+        "A": 0,
+        "B": 0,
+        "C": 0
+      },
+      "threshold": 0.9
+    },
+    {
+      "AC_original_match": true,
+      "B_all_candidates_main": true,
+      "B_candidate_draws": 15,
+      "B_evaluated": 15,
+      "B_p_identity": true,
+      "case": "SingleLineInfilling/HumanEval/0/L0",
+      "diagnostic_timing_outputs_equal": true,
+      "expand_counts": {
+        "A": 0,
+        "B": 0,
+        "C": 0
+      },
+      "threshold": 0.95
+    },
+    {
+      "AC_original_match": true,
+      "B_all_candidates_main": true,
+      "B_candidate_draws": 8,
+      "B_evaluated": 8,
+      "B_p_identity": true,
+      "case": "SingleLineInfilling/HumanEval/139/L5",
+      "diagnostic_timing_outputs_equal": true,
+      "expand_counts": {
+        "A": 0,
+        "B": 0,
+        "C": 0
+      },
+      "threshold": 0.9
+    },
+    {
+      "AC_original_match": true,
+      "B_all_candidates_main": true,
+      "B_candidate_draws": 69,
+      "B_evaluated": 69,
+      "B_p_identity": true,
+      "case": "SingleLineInfilling/HumanEval/139/L5",
+      "diagnostic_timing_outputs_equal": true,
+      "expand_counts": {
+        "A": 59,
+        "B": 0,
+        "C": 0
+      },
+      "threshold": 0.95
+    },
+    {
+      "AC_original_match": true,
+      "B_all_candidates_main": true,
+      "B_candidate_draws": 84,
+      "B_evaluated": 84,
+      "B_p_identity": true,
+      "case": "SingleLineInfilling/HumanEval/126/L0",
+      "diagnostic_timing_outputs_equal": true,
+      "expand_counts": {
+        "A": 64,
+        "B": 64,
+        "C": 64
+      },
+      "threshold": 0.9
+    },
+    {
+      "AC_original_match": true,
+      "B_all_candidates_main": true,
+      "B_candidate_draws": 81,
+      "B_evaluated": 81,
+      "B_p_identity": true,
+      "case": "SingleLineInfilling/HumanEval/126/L0",
+      "diagnostic_timing_outputs_equal": true,
+      "expand_counts": {
+        "A": 64,
+        "B": 64,
+        "C": 64
+      },
+      "threshold": 0.95
+    },
+    {
+      "AC_original_match": true,
+      "B_all_candidates_main": true,
+      "B_candidate_draws": 87,
+      "B_evaluated": 87,
+      "B_p_identity": true,
+      "case": "SingleLineInfilling/HumanEval/80/L5",
+      "diagnostic_timing_outputs_equal": true,
+      "expand_counts": {
+        "A": 12,
+        "B": 12,
+        "C": 12
+      },
+      "threshold": 0.9
+    },
+    {
+      "AC_original_match": true,
+      "B_all_candidates_main": true,
+      "B_candidate_draws": 92,
+      "B_evaluated": 92,
+      "B_p_identity": true,
+      "case": "SingleLineInfilling/HumanEval/80/L5",
+      "diagnostic_timing_outputs_equal": true,
+      "expand_counts": {
+        "A": 12,
+        "B": 12,
+        "C": 12
+      },
+      "threshold": 0.95
+    }
+  ],
+  "status": "passed"
+}

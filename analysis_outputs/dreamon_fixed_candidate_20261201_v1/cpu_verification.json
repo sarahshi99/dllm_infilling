@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "command": "/home/shx/projects/dllm_infilling/.venvs/dreamon-repro/bin/python -m unittest tests.threshold_eval.test_fixed_candidate tests.threshold_eval.test_fixed_analysis tests.threshold_eval.test_threshold tests.threshold_trace_fork.test_engine tests.threshold_trace_fork.test_event_selection tests.threshold_trace_fork.test_structure tests.threshold_trace_fork.test_teacher_numeric -v",
+  "tests": 30,
+  "elapsed_sec": 3.913,
+  "tests_cover": [
+    "fixed candidate invariant and p-score intervention",
+    "forbid q sampling and q structural refresh",
+    "diagnostic/timing identity",
+    "T1 legal vocabulary threshold and chain propagation",
+    "base-task weighting and repeated-time sample units",
+    "historical trace/fork engine and structure/numerics"
+  ],
+  "reviewer_gate_disabled": true,
+  "review": "serial local code review; no subagents per project policy",
+  "residual_risk": "no independent code reviewer; observational developer selection and shared-GPU timing are not confirmatory"
+}
