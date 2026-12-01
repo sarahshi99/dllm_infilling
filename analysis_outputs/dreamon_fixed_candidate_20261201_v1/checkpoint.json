@@ -1,0 +1,25 @@
+{
+  "status": "running",
+  "phase": "C new threshold grid; full B and A complete",
+  "pid": 543495,
+  "tmux": "dreamon-fixed-candidate-20261201-v1",
+  "branch": "exp/dreamon-fixed-candidate-20261201-v1",
+  "entry_commit": "d1f581a63fbb46dec4aa0b03347541e241120926",
+  "command": "CUDA_VISIBLE_DEVICES=0 TOKENIZERS_PARALLELISM=false OMP_NUM_THREADS=1 /home/shx/projects/dllm_infilling/.venvs/dreamon-repro/bin/python -m experiments.fixed_candidate.run --phase develop",
+  "log": "/home/shx/projects/dllm_infilling/git_workspace/.worktrees/dreamon-fixed-candidate-20261201-v1/analysis_outputs/dreamon_fixed_candidate_20261201_v1/local/develop.log",
+  "ledger": "/home/shx/projects/dllm_infilling/git_workspace/.worktrees/dreamon-fixed-candidate-20261201-v1/analysis_outputs/dreamon_fixed_candidate_20261201_v1/local/results.sqlite",
+  "next": "complete.sh is waiting in tmux dreamon-fixed-candidate-finish; serial verify -> freeze/matched decode -> all-grid timing -> frozen MBPP -> report/delivery verification; final result commit/push remains",
+  "incomplete": [
+    "remaining grid generation",
+    "shadow states",
+    "frozen shortlist",
+    "shared repeated timing",
+    "independent frozen validation",
+    "exclusive timing unavailable while foreign model service exists"
+  ],
+  "no_goal_tools": true,
+  "no_training": true,
+  "no_other_process_modified": true,
+  "at": "2026-12-01T08:31:06.799812+00:00",
+  "quality_completed": 26857
+}
