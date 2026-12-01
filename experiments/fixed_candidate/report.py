@@ -40,6 +40,10 @@ def main():
     add(f'① 同阈值下，B 在 .90/.95 的题等权质量差为 {same90["delta_base_pass_pp"]:+.3f}/{same95["delta_base_pass_pp"]:+.3f}pp，95% 区间分别 {ci(same90["base_pass_pp_ci95"])} / {ci(same95["base_pass_pp_ci95"])}。前向变化和共享墙钟见下表；独占真实时间未取得。')
     add()
     add(f'② 调阈值后，暂定待计时点为 A={sel["A"]}、B={sel["B"]}、C={sel["C"]}，部署对照为无头 {sel["K2"]}。B 相对调好质量约束的 A，题等权质量差 {tuned["delta_base_pass_pp"]:+.3f}pp {ci(tuned["base_pass_pp_ci95"])}，前向变化 {tuned["delta_forward_total"]:+d}；放行率匹配的 A={matched}，阈值 {match["A_threshold"]:.9f}。完整解码结果单列。共享墙钟不能证明独占下相近质量仍有优势。')
+    matched_effect=p[matched+'->'+sel['B']]
+    k2_effect=p[sel['K2']+'->'+sel['B']]
+    match_ok=q[matched]['base_pass_rate']>=frozen['quality_floor_base_pass_rate']
+    add(f' 匹配A完整解码后{"达到" if match_ok else "未达到"}同一开发质量门槛；B−匹配A为 {matched_effect["delta_base_pass_pp"]:+.3f}pp {ci(matched_effect["base_pass_pp_ci95"])}、{matched_effect["delta_forward_total"]:+d} 次前向。B−无头K2为 {k2_effect["delta_base_pass_pp"]:+.3f}pp {ci(k2_effect["base_pass_pp_ci95"])}、{k2_effect["delta_forward_total"]:+d} 次前向；旧头实际成本仍须由待测墙钟结算。')
     add()
     if tuned_i:
         verdict='支持该固定点相对A损失不超过1pp' if tuned_i['acceptable_1pp_supported'] else '仍允许超过1pp的退化，未能判定损失可接受'
