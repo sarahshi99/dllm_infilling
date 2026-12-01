@@ -46,6 +46,10 @@ def main():
         k1_i=ip['K1->'+sel['B']]
         k1_verdict='支持损失不超过1pp' if k1_i['acceptable_1pp_supported'] else '仍允许超过1pp损失，未能判定'
         add(f' 相对质量参照K1，独立集 B−K1 为 {k1_i["delta_base_pass_pp"]:+.3f}pp {ci(k1_i["base_pass_pp_ci95"])}：{k1_verdict}。')
+        tt=tp.get(sel['A']+'->'+sel['B'])
+        if tt:
+            tv='区间支持该共享环境下更快' if tt['supports_faster_in_measured_environment'] else '区间仍允许无加速或变慢，未能判定更快'
+            add(f' 共享计时中B/A加速比为 {tt["speedup_a_over_b"]:.4f} {ci(tt["speedup_ci95"],4)}，{tv}；独占速度结论仍待定。')
     add()
     add('④ 现有证据支持继续研究固定候选条件评分机制；是否投入廉价小头训练仍应结合调阈值/放行率匹配对照及独占计时。建议先完成已冻结计时，再决定训练预算。全程 B 与 C 的差异很小并不证明旧头投影已便宜；只省前向而墙钟不快，不能写成已经实现加速。')
     add()
@@ -68,12 +72,13 @@ def main():
         s=q[c];th=cfg[c]['threshold'];seconds=t.get(c,{}).get('mean_panel_total_sec')
         add(f'|{c}|{th if th is not None else "off"}|{s["passed"]}|{100*s["base_pass_rate"]:.3f}|{s["forwards"]}|{s["head_calls"]}|{seconds:.3f}|' if seconds is not None else f'|{c}|{th}|{s["passed"]}|{100*s["base_pass_rate"]:.3f}|{s["forwards"]}|{s["head_calls"]}|待测|')
     add()
-    add('|比较（后者−前者）|救回/改错行|题等权质量差pp [95%CI]|总前向差|共享时间加速比（前/后）[95%CI]|')
-    add('|---|---:|---|---:|---|')
+    add('|比较（后者−前者）|救回/改错行|题等权质量差pp [95%CI]|总前向差|共享Δ秒/题 [95%CI]|共享加速比（前/后）[95%CI]|')
+    add('|---|---:|---|---:|---|---|')
     for key,v in p.items():
         tv=tp.get(key)
         timing=f'{tv["speedup_a_over_b"]:.4f} {ci(tv["speedup_ci95"],4)}' if tv else '待测'
-        add(f'|{key}|{v["rescue"]}/{v["regression"]}|{v["delta_base_pass_pp"]:+.3f} {ci(v["base_pass_pp_ci95"])}|{v["delta_forward_total"]:+d}|{timing}|')
+        delta=f'{tv["delta_per_case_sec"]:+.5f} {ci(tv["delta_per_case_sec_ci95"],5)}' if tv else '待测'
+        add(f'|{key}|{v["rescue"]}/{v["regression"]}|{v["delta_base_pass_pp"]:+.3f} {ci(v["base_pass_pp_ci95"])}|{v["delta_forward_total"]:+d}|{delta}|{timing}|')
     add()
     add('前向区间、行等权质量区间、逐题配对时间差及慢尾见 `paired_quality.json` / `paired_timing.json`。加速比用相同题集总耗时之比计算；先把3次时间在题内平均，再按基础题重采样，重复次数不增加独立样本数。')
     add()

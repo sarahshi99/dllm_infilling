@@ -47,6 +47,11 @@ def main():
     unchanged=['experiments/threshold_eval','experiments/context_foundation','experiments/threshold_trace_fork',
                'experiments/k4_batch_common.py','experiments/run_k4_multiline_stage.py']
     assert not subprocess.check_output(['git','diff','15f3051419dd7416b9af9c778c50b0eb5366cd00','--',*unchanged],cwd=ROOT)
+    entries=sorted({r['execution_commit'] for r in q+t+ind if r.get('quality_source')!='historical exact config'})
+    decoder_paths=['experiments/fixed_candidate/adapter.py','experiments/fixed_candidate/run.py']
+    code_blobs={v:{p:subprocess.check_output(['git','rev-parse',v+':'+p],cwd=ROOT,text=True).strip()
+                   for p in decoder_paths} for v in entries}
+    assert all(b==next(iter(code_blobs.values())) for b in code_blobs.values())
     shared=any(r['shared_environment'] for r in t)
     receipt=dict(at=utc(),status='passed for development, frozen validation and exploratory timing',
         execution_commit=version(),quality_rows=len(q),quality_configs=len(config),timing_rows=len(t),
@@ -55,6 +60,7 @@ def main():
         nohead_calls_all_zero=True,B_off_all_1033_match_A_off=True,all_rows_explicit_required_fields=True,
         all_rows_accounting_identity=True,all_independent_generation_after_freeze=True,
         historical_runtime_sources_unchanged=True,all_timing_results_match_quality=True,
+        generation_version_decoder_blobs=code_blobs,
         shared_timing=shared,trained_new_heads=False,other_processes_modified=False,
         unresolved=['exclusive wall-clock timing','actual wall-clock-optimal workpoints and their subsequent frozen validation'] if shared else [],
         raw_local_directory=str((OUT/'local').resolve()),
