@@ -78,7 +78,8 @@ def build():
             f.write(json.dumps(r,ensure_ascii=False,separators=(',',':'))+'\n')
     atomic_json(OUT/'independent_population.json',dict(at=utc(),source_path=str(SOURCE),
         source_version='EvalPlus MbppPlus-v0.1.0, original base assertions only; not the EvalPlus plus tests',
-        source_url='https://github.com/evalplus/evalplus/releases/tag/v0.1.0',
+        source_url='https://github.com/evalplus/mbppplus_release/releases/tag/v0.1.0',
+        upstream_version_note='v0.1.0 legacy 399-task vendor cache; upstream v0.2.0 later reduced to 378; no post-inference filtering or source substitution',
         source_sha256=hashlib.sha256(SOURCE.read_bytes()).hexdigest(),source_base_tasks=len(source),
         retained_base_tasks=len(rows),infills=len(rows),excluded=excluded,canonical_checks=checks,
         extraction='one single-physical-line AST statement inside entry function per base, SHA task-ID selection',
@@ -86,7 +87,8 @@ def build():
         dev_bases=164,retained_exact_ast_overlap=0,
         project_use_audit='git log --all --grep=mbpp and tracked docs/manifests/protocols: no prior head/threshold selection found; source is vendor Qwen evaluator cache',
         limitations=['AST exact checks do not prove absence of semantic duplicates','pretraining contamination is unknown',
-                     'original MBPP assertions are weaker than EvalPlus plus tests','canonical-health exclusions fixed before model inference'],
+                     'original MBPP assertions are weaker than EvalPlus plus tests','canonical-health exclusions fixed before model inference',
+                     'legacy dataset may contain oracle defects beyond canonical-health screening; original assertions only'],
         methods_frozen_before_inference=True))
     print(json.dumps(dict(independent_rows=len(rows),excluded=len(excluded))))
 

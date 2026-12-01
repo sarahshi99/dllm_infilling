@@ -1,6 +1,8 @@
 import copy
 import unittest
-from experiments.fixed_candidate.analyze import paired, summarize, timing_pair
+from pathlib import Path
+from unittest.mock import patch
+from experiments.fixed_candidate.analyze import paired, summarize, timing_pair, timing_records
 
 
 def row(task, passed, nfe=3):
@@ -32,6 +34,20 @@ class AnalysisTests(unittest.TestCase):
         self.assertEqual(result['n_cases'],2)
         self.assertEqual(result['speedup_a_over_b'],2)
         self.assertEqual(result['speedup_ci95'],[2,2])
+
+    def test_exclusive_resume_requires_complete_panel_before_replacing_shared_view(self):
+        frozen={'timing_configs':[{'id':'a'}]}
+        exclusive=[dict(config='a',shared_environment=False) for _ in range(492)]
+        def load(path):
+            return exclusive if path.name=='timing_exclusive.jsonl.gz' else []
+        with patch('experiments.fixed_candidate.analyze.read',side_effect=load):
+            records,source,_,_=timing_records(Path('/unused'),frozen)
+            self.assertEqual(source,'exclusive')
+            self.assertEqual(len(records),492)
+            exclusive.pop()
+            records,source,_,_=timing_records(Path('/unused'),frozen)
+            self.assertEqual(source,'pending exclusive')
+            self.assertEqual(records,[])
 
 
 if __name__=='__main__':

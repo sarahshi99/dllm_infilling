@@ -3,7 +3,7 @@ from collections import Counter
 import json
 import subprocess
 from experiments.fixed_candidate.run import OUT, ROOT, THRESHOLDS, version
-from experiments.fixed_candidate.analyze import read
+from experiments.fixed_candidate.analyze import read, timing_records
 from experiments.fixed_candidate.report import main as report
 from experiments.context_foundation.common import atomic_json, utc
 
@@ -11,7 +11,7 @@ from experiments.context_foundation.common import atomic_json, utc
 def main():
     report()
     frozen=json.loads((OUT/'frozen_workpoints.json').read_text())
-    q=read(OUT/'quality.jsonl.gz');t=read(OUT/'timing.jsonl.gz');ind=read(OUT/'independent.jsonl.gz')
+    q=read(OUT/'quality.jsonl.gz');t,time_source,_,_=timing_records(OUT,frozen);ind=read(OUT/'independent.jsonl.gz')
     config={c['id']:c for c in frozen['timing_configs']}
     assert len(q)==len(config)*1033
     assert Counter(r['config'] for r in q)=={c:1033 for c in config}
@@ -67,7 +67,7 @@ def main():
         all_rows_accounting_identity=True,all_independent_generation_after_freeze=True,
         historical_runtime_sources_unchanged=True,all_timing_results_match_quality=verification['timing_output_matches_quality'],
         generation_version_decoder_blobs=code_blobs,
-        shared_timing=shared,timing_deferred=deferred,trained_new_heads=False,other_processes_modified=False,
+        shared_timing=shared,timing_source=time_source,timing_deferred=deferred,trained_new_heads=False,other_processes_modified=False,
         unresolved=['exclusive wall-clock timing','actual wall-clock-optimal workpoints and their subsequent frozen validation'] if shared or deferred else [],
         raw_local_directory=str((OUT/'local').resolve()),
         recompute_command='python -m experiments.fixed_candidate.deliver')

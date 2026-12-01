@@ -136,6 +136,16 @@ def timing_summary(rows):
     return summary
 
 
+def timing_records(out,frozen):
+    shared=read(out/'timing.jsonl.gz')
+    exclusive=read(out/'timing_exclusive.jsonl.gz')
+    expected={c['id']:492 for c in frozen['timing_configs']} if frozen else {}
+    counts=Counter(r['config'] for r in exclusive)
+    if expected and counts==expected and not any(r['shared_environment'] for r in exclusive):
+        return exclusive,'exclusive',shared,exclusive
+    return shared,'shared exploratory' if shared else 'pending exclusive',shared,exclusive
+
+
 def timing_pair(rows,a,b):
     values = defaultdict(lambda:defaultdict(list))
     for r in rows:
@@ -193,11 +203,10 @@ def analyze(out=DEFAULT):
         if a in byconfig and b in byconfig and len(byconfig[a])==len(byconfig[b])==1033:
             effects[a+'->'+b] = paired(byconfig[a],byconfig[b])
     write(out/'paired_quality.json',effects)
-    times = read(out/'timing.jsonl.gz')
+    times,time_source,shared_times,exclusive=timing_records(out,frozen)
     write(out/'timing_summary.json',timing_summary(times))
     timeeffects = {a+'->'+b:timing_pair(times,a,b) for a,b in pairs}
     write(out/'paired_timing.json',{k:v for k,v in timeeffects.items() if v})
-    exclusive = read(out/'timing_exclusive.jsonl.gz')
     if exclusive:
         es=timing_summary(exclusive)
         write(out/'timing_exclusive_summary.json',es)
@@ -229,10 +238,11 @@ def analyze(out=DEFAULT):
         quality_all_1033=all(len(rs)==1033 for rs in byconfig.values()),
         anchors={c:dict(expected=list(v),actual=[summary[c]['passed'],summary[c]['forwards']],
                     match=v==(summary[c]['passed'],summary[c]['forwards'])) for c,v in anchors.items()},
-        accounting_all_rows=True,timing_rows=len(times),exclusive_timing_rows=len(exclusive),independent_rows=len(independent),
+        accounting_all_rows=True,timing_rows=len(times),timing_source=time_source,
+        shared_timing_rows=len(shared_times),exclusive_timing_rows=len(exclusive),independent_rows=len(independent),
         timing_output_matches_quality=all(r['completion_token_ids']==next(q['completion_token_ids'] for q in byconfig[r['config']] if q['task_id']==r['task_id']) for r in times) if times else None,
         bootstrap=dict(seed=20261201,repetitions=5000,unit='base task, all infills kept together',multiplicity_adjusted=False),
-        true_speed_conclusion='pending exclusive timing' if any(r.get('shared_environment',True) for r in times) or not times else 'see paired intervals')
+        true_speed_conclusion='pending exclusive timing' if time_source!='exclusive' else 'exclusive frozen-panel timing available; see paired intervals and exclusive_selection.json')
     write(out/'verification.json',audit)
     header = ['config','n','base_tasks','passed','base_pass_pct','forwards','head_calls','mean_panel_sec','time_scope']
     ts = timing_summary(times)
