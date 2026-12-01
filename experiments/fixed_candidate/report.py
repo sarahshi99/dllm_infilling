@@ -44,6 +44,7 @@ def main():
     k2_effect=p[sel['K2']+'->'+sel['B']]
     match_ok=q[matched]['base_pass_rate']>=frozen['quality_floor_base_pass_rate']
     add(f' 匹配A完整解码后{"达到" if match_ok else "未达到"}同一开发质量门槛；B−匹配A为 {matched_effect["delta_base_pass_pp"]:+.3f}pp {ci(matched_effect["base_pass_pp_ci95"])}、{matched_effect["delta_forward_total"]:+d} 次前向。B−无头K2为 {k2_effect["delta_base_pass_pp"]:+.3f}pp {ci(k2_effect["base_pass_pp_ci95"])}、{k2_effect["delta_forward_total"]:+d} 次前向；旧头实际成本仍须由待测墙钟结算。')
+    add(' 开发点估计进入K1−1pp范围只取得选点资格；'+('B−A配对区间支持损失不超过1pp。' if tuned['acceptable_1pp_supported'] else 'B−A配对区间仍允许超过1pp的退化，开发证据未能判定损失可接受。'))
     add()
     if tuned_i:
         verdict='支持该固定点相对A损失不超过1pp' if tuned_i['acceptable_1pp_supported'] else '仍允许超过1pp的退化，未能判定损失可接受'
