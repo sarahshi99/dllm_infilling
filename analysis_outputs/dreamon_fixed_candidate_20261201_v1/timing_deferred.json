@@ -1,0 +1,25 @@
+{
+  "at": "2026-12-01T09:14:58Z",
+  "command": "CUDA_VISIBLE_DEVICES=0 TOKENIZERS_PARALLELISM=false OMP_NUM_THREADS=1 /home/shx/projects/dllm_infilling/.venvs/dreamon-repro/bin/python -m experiments.fixed_candidate.finish --phase timing --exclusive-only",
+  "foreign_pids": [
+    2453998
+  ],
+  "normal_entry_and_no_trace_equivalence": "actual GPU implementation_checks.json",
+  "observation": {
+    "at": "2026-12-01T09:14:57Z",
+    "compute_processes": [
+      "2453998, GPU-c55d478c-6944-066f-7e9a-8af248e4f6f1, 17932",
+      "1198698, GPU-c55d478c-6944-066f-7e9a-8af248e4f6f1, 17588"
+    ],
+    "cuda_visible_devices": "0",
+    "devices": [
+      "0, GPU-c55d478c-6944-066f-7e9a-8af248e4f6f1, NVIDIA H200 NVL, 143771, 35535, 0"
+    ]
+  },
+  "planned_cases": 164,
+  "planned_configs": 30,
+  "planned_decodes": 14760,
+  "planned_repetitions": 3,
+  "selection_remains_provisional_NFE": true,
+  "status": "deferred: no exclusive GPU window"
+}

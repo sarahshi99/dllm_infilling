@@ -1,0 +1,18 @@
+{
+  "A_accept": 975,
+  "A_accept_B_reject": 70,
+  "A_config": "A_match",
+  "A_rate": 0.7397572078907435,
+  "A_reject_B_accept": 70,
+  "A_threshold": 0.7269387245178223,
+  "B_accept": 975,
+  "B_config": "B_8",
+  "B_rate": 0.7397572078907435,
+  "B_threshold": 0.8,
+  "both_accept": 905,
+  "both_reject": 273,
+  "rate_gap": 0.0,
+  "same_state_same_main_candidate": true,
+  "source": "fixed A_95 first line per base task; all head-eligible ordinary opportunities",
+  "states": 1318
+}

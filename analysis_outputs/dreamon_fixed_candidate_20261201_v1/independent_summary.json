@@ -1,0 +1,230 @@
+{
+  "A_8": {
+    "n": 390,
+    "base_tasks": 390,
+    "passed": 302,
+    "row_pass_rate": 0.7743589743589744,
+    "base_pass_rate": 0.7743589743589744,
+    "timeouts": 0,
+    "incomplete": 0,
+    "forwards": 5865,
+    "head_calls": 0,
+    "O": 4964,
+    "S": 1866,
+    "Z": 2767,
+    "expands": 2684,
+    "deletes": 22680,
+    "ordinary_acceptance": {
+      "attempts": 5151,
+      "accepts": 1866,
+      "rate": 0.36225975538730343,
+      "scope": "natural trajectory; not paired with another strategy"
+    },
+    "forward_tail": {
+      "min": 1.0,
+      "p50": 8.0,
+      "p90": 54.10000000000002,
+      "p95": 61.549999999999955,
+      "p99": 75.11000000000001,
+      "max": 88.0
+    },
+    "expand_tail": {
+      "min": 0.0,
+      "p50": 0.0,
+      "p90": 40.200000000000045,
+      "p95": 56.549999999999955,
+      "p99": 64.0,
+      "max": 64.0
+    }
+  },
+  "A_match": {
+    "n": 390,
+    "base_tasks": 390,
+    "passed": 302,
+    "row_pass_rate": 0.7743589743589744,
+    "base_pass_rate": 0.7743589743589744,
+    "timeouts": 0,
+    "incomplete": 0,
+    "forwards": 5277,
+    "head_calls": 0,
+    "O": 4959,
+    "S": 2254,
+    "Z": 2572,
+    "expands": 2479,
+    "deletes": 22480,
+    "ordinary_acceptance": {
+      "attempts": 4895,
+      "accepts": 2254,
+      "rate": 0.46046986721144023,
+      "scope": "natural trajectory; not paired with another strategy"
+    },
+    "forward_tail": {
+      "min": 1.0,
+      "p50": 7.0,
+      "p90": 53.0,
+      "p95": 61.0,
+      "p99": 73.11000000000001,
+      "max": 80.0
+    },
+    "expand_tail": {
+      "min": 0.0,
+      "p50": 0.0,
+      "p90": 39.0,
+      "p95": 55.549999999999955,
+      "p99": 64.0,
+      "max": 64.0
+    }
+  },
+  "B_8": {
+    "n": 390,
+    "base_tasks": 390,
+    "passed": 307,
+    "row_pass_rate": 0.7871794871794872,
+    "base_pass_rate": 0.7871794871794872,
+    "timeouts": 0,
+    "incomplete": 0,
+    "forwards": 5200,
+    "head_calls": 3456,
+    "O": 4973,
+    "S": 2275,
+    "Z": 2502,
+    "expands": 2415,
+    "deletes": 22402,
+    "ordinary_acceptance": {
+      "attempts": 4819,
+      "accepts": 2275,
+      "rate": 0.4720896451545964,
+      "scope": "natural trajectory; not paired with another strategy"
+    },
+    "forward_tail": {
+      "min": 1.0,
+      "p50": 7.0,
+      "p90": 52.10000000000002,
+      "p95": 60.0,
+      "p99": 72.0,
+      "max": 79.0
+    },
+    "expand_tail": {
+      "min": 0.0,
+      "p50": 0.0,
+      "p90": 39.0,
+      "p95": 51.0,
+      "p99": 64.0,
+      "max": 64.0
+    }
+  },
+  "C_8": {
+    "n": 390,
+    "base_tasks": 390,
+    "passed": 307,
+    "row_pass_rate": 0.7871794871794872,
+    "base_pass_rate": 0.7871794871794872,
+    "timeouts": 0,
+    "incomplete": 0,
+    "forwards": 5196,
+    "head_calls": 3452,
+    "O": 4971,
+    "S": 2276,
+    "Z": 2501,
+    "expands": 2415,
+    "deletes": 22404,
+    "ordinary_acceptance": {
+      "attempts": 4789,
+      "accepts": 2276,
+      "rate": 0.47525579452912925,
+      "scope": "natural trajectory; not paired with another strategy"
+    },
+    "forward_tail": {
+      "min": 1.0,
+      "p50": 7.0,
+      "p90": 52.10000000000002,
+      "p95": 60.0,
+      "p99": 72.0,
+      "max": 79.0
+    },
+    "expand_tail": {
+      "min": 0.0,
+      "p50": 0.0,
+      "p90": 39.0,
+      "p95": 51.0,
+      "p99": 64.0,
+      "max": 64.0
+    }
+  },
+  "K1": {
+    "n": 390,
+    "base_tasks": 390,
+    "passed": 306,
+    "row_pass_rate": 0.7846153846153846,
+    "base_pass_rate": 0.7846153846153846,
+    "timeouts": 0,
+    "incomplete": 0,
+    "forwards": 6092,
+    "head_calls": 0,
+    "O": 5494,
+    "S": 0,
+    "Z": 598,
+    "expands": 194,
+    "deletes": 19660,
+    "ordinary_acceptance": {
+      "attempts": 0,
+      "accepts": 0,
+      "rate": null,
+      "scope": "natural trajectory; not paired with another strategy"
+    },
+    "forward_tail": {
+      "min": 1.0,
+      "p50": 13.0,
+      "p90": 27.100000000000023,
+      "p95": 35.549999999999955,
+      "p99": 55.99000000000012,
+      "max": 76.0
+    },
+    "expand_tail": {
+      "min": 0.0,
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0,
+      "p99": 1.0,
+      "max": 64.0
+    }
+  },
+  "K2_9": {
+    "n": 390,
+    "base_tasks": 390,
+    "passed": 309,
+    "row_pass_rate": 0.7923076923076923,
+    "base_pass_rate": 0.7923076923076923,
+    "timeouts": 0,
+    "incomplete": 0,
+    "forwards": 4463,
+    "head_calls": 0,
+    "O": 4925,
+    "S": 1305,
+    "Z": 843,
+    "expands": 689,
+    "deletes": 20724,
+    "ordinary_acceptance": {
+      "attempts": 3171,
+      "accepts": 1305,
+      "rate": 0.41154210028382215,
+      "scope": "natural trajectory; not paired with another strategy"
+    },
+    "forward_tail": {
+      "min": 1.0,
+      "p50": 9.0,
+      "p90": 19.0,
+      "p95": 24.549999999999955,
+      "p99": 71.22000000000003,
+      "max": 74.0
+    },
+    "expand_tail": {
+      "min": 0.0,
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 1.0,
+      "p99": 64.0,
+      "max": 64.0
+    }
+  }
+}

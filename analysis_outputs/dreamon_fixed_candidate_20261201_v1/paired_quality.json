@@ -1,0 +1,1354 @@
+{
+  "A_9->B_9": {
+    "n": 1033,
+    "base_tasks": 164,
+    "rescue": 8,
+    "regression": 2,
+    "changed_pass_base_tasks": 9,
+    "base_tasks_with_any_regression": 2,
+    "base_tasks_with_any_rescue": 8,
+    "token_forward_cells": {
+      "same_equal": 514,
+      "same_fewer": 451,
+      "same_more": 27,
+      "changed_more": 7,
+      "changed_fewer": 27,
+      "changed_equal": 7
+    },
+    "base_task_token_forward_cells": {
+      "same_equal": 19,
+      "same_fewer": 105,
+      "changed_more": 3,
+      "changed_fewer": 31,
+      "same_more": 4,
+      "changed_equal": 2
+    },
+    "slower_cases": 34,
+    "slower_base_tasks": 7,
+    "delta_forward_total": -725,
+    "delta_O": 6,
+    "delta_S": 722,
+    "delta_Z": -9,
+    "delta_base_pass_pp": 0.5287510859558356,
+    "base_pass_pp_ci95": [
+      0.04525761465748629,
+      1.2645013598760362
+    ],
+    "delta_row_pass_pp": 0.5808325266214908,
+    "row_pass_pp_ci95": [
+      0.09745172038623691,
+      1.1143099684065956
+    ],
+    "delta_base_mean_forward": -1.0004832843879645,
+    "base_mean_forward_ci95": [
+      -1.866786621230547,
+      -0.2369371157933666
+    ],
+    "delta_row_mean_forward": -0.7018393030009681,
+    "row_mean_forward_ci95": [
+      -0.9015295584881833,
+      -0.530161923481332
+    ],
+    "focus_139_L5": [
+      {
+        "task_id": "SingleLineInfilling/HumanEval/139/L5",
+        "base_task_id": "139",
+        "delta_forward": 0,
+        "delta_pass": 0,
+        "same_tokens": true,
+        "delta_expand": 0,
+        "delta_O": 0,
+        "delta_S": 0,
+        "delta_Z": 0
+      }
+    ],
+    "top10_savings": [
+      {
+        "task_id": "SingleLineInfilling/HumanEval/111/L0",
+        "base_task_id": "111",
+        "delta_forward": -67,
+        "delta_pass": 0,
+        "same_tokens": false,
+        "delta_expand": -61,
+        "delta_O": -9,
+        "delta_S": -2,
+        "delta_Z": -60
+      },
+      {
+        "task_id": "SingleLineInfilling/HumanEval/160/L3",
+        "base_task_id": "160",
+        "delta_forward": -58,
+        "delta_pass": 0,
+        "same_tokens": true,
+        "delta_expand": -57,
+        "delta_O": 0,
+        "delta_S": 1,
+        "delta_Z": -57
+      },
+      {
+        "task_id": "SingleLineInfilling/HumanEval/152/L0",
+        "base_task_id": "152",
+        "delta_forward": -50,
+        "delta_pass": 0,
+        "same_tokens": true,
+        "delta_expand": -48,
+        "delta_O": 0,
+        "delta_S": 1,
+        "delta_Z": -49
+      },
+      {
+        "task_id": "SingleLineInfilling/HumanEval/6/L0",
+        "base_task_id": "6",
+        "delta_forward": -15,
+        "delta_pass": -1,
+        "same_tokens": false,
+        "delta_expand": -9,
+        "delta_O": -10,
+        "delta_S": -1,
+        "delta_Z": -6
+      },
+      {
+        "task_id": "SingleLineInfilling/HumanEval/158/L0",
+        "base_task_id": "158",
+        "delta_forward": -11,
+        "delta_pass": 0,
+        "same_tokens": true,
+        "delta_expand": -9,
+        "delta_O": 0,
+        "delta_S": 2,
+        "delta_Z": -9
+      },
+      {
+        "task_id": "SingleLineInfilling/HumanEval/121/L0",
+        "base_task_id": "121",
+        "delta_forward": -8,
+        "delta_pass": 0,
+        "same_tokens": true,
+        "delta_expand": 0,
+        "delta_O": 0,
+        "delta_S": 8,
+        "delta_Z": 0
+      },
+      {
+        "task_id": "SingleLineInfilling/HumanEval/38/L0",
+        "base_task_id": "38",
+        "delta_forward": -8,
+        "delta_pass": 0,
+        "same_tokens": true,
+        "delta_expand": 0,
+        "delta_O": 0,
+        "delta_S": 9,
+        "delta_Z": 1
+      },
+      {
+        "task_id": "SingleLineInfilling/HumanEval/80/L5",
+        "base_task_id": "80",
+        "delta_forward": -8,
+        "delta_pass": 0,
+        "same_tokens": true,
+        "delta_expand": 0,
+        "delta_O": 0,
+        "delta_S": 7,
+        "delta_Z": -1
+      },
+      {
+        "task_id": "SingleLineInfilling/HumanEval/99/L7",
+        "base_task_id": "99",
+        "delta_forward": -6,
+        "delta_pass": 1,
+        "same_tokens": false,
+        "delta_expand": -3,
+        "delta_O": -2,
+        "delta_S": 1,
+        "delta_Z": -3
+      },
+      {
+        "task_id": "SingleLineInfilling/HumanEval/131/L6",
+        "base_task_id": "131",
+        "delta_forward": -5,
+        "delta_pass": 0,
+        "same_tokens": false,
+        "delta_expand": -2,
+        "delta_O": -2,
+        "delta_S": 1,
+        "delta_Z": -2
+      }
+    ],
+    "gross_saved_forwards": 876,
+    "net_saved_forwards": 725,
+    "top1_share_gross": 0.07648401826484018,
+    "top10_share_gross": 0.2694063926940639,
+    "acceptable_1pp_supported": true
+  },
+  "B_9->C_9": {
+    "n": 1033,
+    "base_tasks": 164,
+    "rescue": 0,
+    "regression": 0,
+    "changed_pass_base_tasks": 0,
+    "base_tasks_with_any_regression": 0,
+    "base_tasks_with_any_rescue": 0,
+    "token_forward_cells": {
+      "same_equal": 1031,
+      "same_fewer": 2
+    },
+    "base_task_token_forward_cells": {
+      "same_equal": 162,
+      "same_fewer": 2
+    },
+    "slower_cases": 0,
+    "slower_base_tasks": 0,
+    "delta_forward_total": -5,
+    "delta_O": 0,
+    "delta_S": 4,
+    "delta_Z": -1,
+    "delta_base_pass_pp": 0.0,
+    "base_pass_pp_ci95": [
+      0.0,
+      0.0
+    ],
+    "delta_row_pass_pp": 0.0,
+    "row_pass_pp_ci95": [
+      0.0,
+      0.0
+    ],
+    "delta_base_mean_forward": -0.004573170731707317,
+    "base_mean_forward_ci95": [
+      -0.012195121951219513,
+      0.0
+    ],
+    "delta_row_mean_forward": -0.00484027105517909,
+    "row_mean_forward_ci95": [
+      -0.013830524429524111,
+      0.0
+    ],
+    "focus_139_L5": [
+      {
+        "task_id": "SingleLineInfilling/HumanEval/139/L5",
+        "base_task_id": "139",
+        "delta_forward": 0,
+        "delta_pass": 0,
+        "same_tokens": true,
+        "delta_expand": 0,
+        "delta_O": 0,
+        "delta_S": 0,
+        "delta_Z": 0
+      }
+    ],
+    "top10_savings": [
+      {
+        "task_id": "SingleLineInfilling/HumanEval/99/L2",
+        "base_task_id": "99",
+        "delta_forward": -4,
+        "delta_pass": 0,
+        "same_tokens": true,
+        "delta_expand": -4,
+        "delta_O": 0,
+        "delta_S": 3,
+        "delta_Z": -1
+      },
+      {
+        "task_id": "SingleLineInfilling/HumanEval/134/L1",
+        "base_task_id": "134",
+        "delta_forward": -1,
+        "delta_pass": 0,
+        "same_tokens": true,
+        "delta_expand": -1,
+        "delta_O": 0,
+        "delta_S": 0,
+        "delta_Z": -1
+      }
+    ],
+    "gross_saved_forwards": 5,
+    "net_saved_forwards": 5,
+    "top1_share_gross": 0.8,
+    "top10_share_gross": 1.0,
+    "acceptable_1pp_supported": true
+  },
+  "A_95->B_95": {
+    "n": 1033,
+    "base_tasks": 164,
+    "rescue": 3,
+    "regression": 1,
+    "changed_pass_base_tasks": 4,
+    "base_tasks_with_any_regression": 1,
+    "base_tasks_with_any_rescue": 3,
+    "token_forward_cells": {
+      "same_equal": 573,
+      "same_fewer": 402,
+      "changed_more": 9,
+      "same_more": 26,
+      "changed_equal": 8,
+      "changed_fewer": 15
+    },
+    "base_task_token_forward_cells": {
+      "same_fewer": 111,
+      "changed_equal": 2,
+      "changed_fewer": 23,
+      "same_equal": 20,
+      "changed_more": 4,
+      "same_more": 4
+    },
+    "slower_cases": 35,
+    "slower_base_tasks": 8,
+    "delta_forward_total": -618,
+    "delta_O": 41,
+    "delta_S": 684,
+    "delta_Z": 25,
+    "delta_base_pass_pp": 0.0992063492063492,
+    "base_pass_pp_ci95": [
+      -0.17421602787456447,
+      0.37262872628726285
+    ],
+    "delta_row_pass_pp": 0.1936108422071636,
+    "row_pass_pp_ci95": [
+      -0.18796992481203006,
+      0.5888125613346418
+    ],
+    "delta_base_mean_forward": -0.5605002421288497,
+    "base_mean_forward_ci95": [
+      -0.97626463992576,
+      0.04108823851180103
+    ],
+    "delta_row_mean_forward": -0.5982575024201355,
+    "row_mean_forward_ci95": [
+      -0.844340172150029,
+      -0.3730158562367866
+    ],
+    "focus_139_L5": [
+      {
+        "task_id": "SingleLineInfilling/HumanEval/139/L5",
+        "base_task_id": "139",
+        "delta_forward": -60,
+        "delta_pass": 0,
+        "same_tokens": true,
+        "delta_expand": -59,
+        "delta_O": 0,
+        "delta_S": 1,
+        "delta_Z": -59
+      }
+    ],
+    "top10_savings": [
+      {
+        "task_id": "SingleLineInfilling/HumanEval/139/L5",
+        "base_task_id": "139",
+        "delta_forward": -60,
+        "delta_pass": 0,
+        "same_tokens": true,
+        "delta_expand": -59,
+        "delta_O": 0,
+        "delta_S": 1,
+        "delta_Z": -59
+      },
+      {
+        "task_id": "SingleLineInfilling/HumanEval/58/L5",
+        "base_task_id": "58",
+        "delta_forward": -60,
+        "delta_pass": 0,
+        "same_tokens": false,
+        "delta_expand": -58,
+        "delta_O": 0,
+        "delta_S": 1,
+        "delta_Z": -59
+      },
+      {
+        "task_id": "SingleLineInfilling/HumanEval/36/L8",
+        "base_task_id": "36",
+        "delta_forward": -52,
+        "delta_pass": 0,
+        "same_tokens": false,
+        "delta_expand": -64,
+        "delta_O": 19,
+        "delta_S": 6,
+        "delta_Z": -65
+      },
+      {
+        "task_id": "SingleLineInfilling/HumanEval/80/L5",
+        "base_task_id": "80",
+        "delta_forward": -6,
+        "delta_pass": 0,
+        "same_tokens": true,
+        "delta_expand": 0,
+        "delta_O": 0,
+        "delta_S": 6,
+        "delta_Z": 0
+      },
+      {
+        "task_id": "SingleLineInfilling/HumanEval/128/L1",
+        "base_task_id": "128",
+        "delta_forward": -5,
+        "delta_pass": 0,
+        "same_tokens": true,
+        "delta_expand": 0,
+        "delta_O": 0,
+        "delta_S": 5,
+        "delta_Z": 0
+      },
+      {
+        "task_id": "SingleLineInfilling/HumanEval/132/L15",
+        "base_task_id": "132",
+        "delta_forward": -5,
+        "delta_pass": 0,
+        "same_tokens": false,
+        "delta_expand": -1,
+        "delta_O": -1,
+        "delta_S": 4,
+        "delta_Z": 0
+      },
+      {
+        "task_id": "SingleLineInfilling/HumanEval/150/L2",
+        "base_task_id": "150",
+        "delta_forward": -5,
+        "delta_pass": 0,
+        "same_tokens": true,
+        "delta_expand": -2,
+        "delta_O": 0,
+        "delta_S": 2,
+        "delta_Z": -3
+      },
+      {
+        "task_id": "SingleLineInfilling/HumanEval/37/L2",
+        "base_task_id": "37",
+        "delta_forward": -5,
+        "delta_pass": 1,
+        "same_tokens": false,
+        "delta_expand": 0,
+        "delta_O": -4,
+        "delta_S": 1,
+        "delta_Z": 0
+      },
+      {
+        "task_id": "SingleLineInfilling/HumanEval/41/L0",
+        "base_task_id": "41",
+        "delta_forward": -5,
+        "delta_pass": 0,
+        "same_tokens": true,
+        "delta_expand": -5,
+        "delta_O": 0,
+        "delta_S": 1,
+        "delta_Z": -4
+      },
+      {
+        "task_id": "SingleLineInfilling/HumanEval/12/L6",
+        "base_task_id": "12",
+        "delta_forward": -4,
+        "delta_pass": 0,
+        "same_tokens": true,
+        "delta_expand": -2,
+        "delta_O": 0,
+        "delta_S": 1,
+        "delta_Z": -3
+      }
+    ],
+    "gross_saved_forwards": 758,
+    "net_saved_forwards": 618,
+    "top1_share_gross": 0.079155672823219,
+    "top10_share_gross": 0.27308707124010556,
+    "acceptable_1pp_supported": true
+  },
+  "B_95->C_95": {
+    "n": 1033,
+    "base_tasks": 164,
+    "rescue": 0,
+    "regression": 0,
+    "changed_pass_base_tasks": 0,
+    "base_tasks_with_any_regression": 0,
+    "base_tasks_with_any_rescue": 0,
+    "token_forward_cells": {
+      "same_equal": 1030,
+      "same_fewer": 3
+    },
+    "base_task_token_forward_cells": {
+      "same_equal": 161,
+      "same_fewer": 3
+    },
+    "slower_cases": 0,
+    "slower_base_tasks": 0,
+    "delta_forward_total": -6,
+    "delta_O": 0,
+    "delta_S": 3,
+    "delta_Z": -3,
+    "delta_base_pass_pp": 0.0,
+    "base_pass_pp_ci95": [
+      0.0,
+      0.0
+    ],
+    "delta_row_pass_pp": 0.0,
+    "row_pass_pp_ci95": [
+      0.0,
+      0.0
+    ],
+    "delta_base_mean_forward": -0.00512749445676275,
+    "base_mean_forward_ci95": [
+      -0.012749445676274944,
+      0.0
+    ],
+    "delta_row_mean_forward": -0.005808325266214908,
+    "row_mean_forward_ci95": [
+      -0.014950943795338883,
+      0.0
+    ],
+    "focus_139_L5": [
+      {
+        "task_id": "SingleLineInfilling/HumanEval/139/L5",
+        "base_task_id": "139",
+        "delta_forward": 0,
+        "delta_pass": 0,
+        "same_tokens": true,
+        "delta_expand": 0,
+        "delta_O": 0,
+        "delta_S": 0,
+        "delta_Z": 0
+      }
+    ],
+    "top10_savings": [
+      {
+        "task_id": "SingleLineInfilling/HumanEval/99/L2",
+        "base_task_id": "99",
+        "delta_forward": -4,
+        "delta_pass": 0,
+        "same_tokens": true,
+        "delta_expand": -4,
+        "delta_O": 0,
+        "delta_S": 3,
+        "delta_Z": -1
+      },
+      {
+        "task_id": "SingleLineInfilling/HumanEval/134/L1",
+        "base_task_id": "134",
+        "delta_forward": -1,
+        "delta_pass": 0,
+        "same_tokens": true,
+        "delta_expand": -1,
+        "delta_O": 0,
+        "delta_S": 0,
+        "delta_Z": -1
+      },
+      {
+        "task_id": "SingleLineInfilling/HumanEval/143/L1",
+        "base_task_id": "143",
+        "delta_forward": -1,
+        "delta_pass": 0,
+        "same_tokens": true,
+        "delta_expand": 0,
+        "delta_O": 0,
+        "delta_S": 0,
+        "delta_Z": -1
+      }
+    ],
+    "gross_saved_forwards": 6,
+    "net_saved_forwards": 6,
+    "top1_share_gross": 0.6666666666666666,
+    "top10_share_gross": 1.0,
+    "acceptable_1pp_supported": true
+  },
+  "A_8->B_8": {
+    "n": 1033,
+    "base_tasks": 164,
+    "rescue": 10,
+    "regression": 4,
+    "changed_pass_base_tasks": 14,
+    "base_tasks_with_any_regression": 4,
+    "base_tasks_with_any_rescue": 10,
+    "token_forward_cells": {
+      "same_equal": 611,
+      "same_fewer": 339,
+      "changed_more": 16,
+      "same_more": 26,
+      "changed_equal": 5,
+      "changed_fewer": 36
+    },
+    "base_task_token_forward_cells": {
+      "same_fewer": 96,
+      "changed_more": 7,
+      "changed_fewer": 38,
+      "same_equal": 16,
+      "same_more": 6,
+      "changed_equal": 1
+    },
+    "slower_cases": 42,
+    "slower_base_tasks": 13,
+    "delta_forward_total": -411,
+    "delta_O": 38,
+    "delta_S": 522,
+    "delta_Z": 73,
+    "delta_base_pass_pp": 0.2288773485820983,
+    "base_pass_pp_ci95": [
+      -1.5705445201995267,
+      2.0045346760285776
+    ],
+    "delta_row_pass_pp": 0.5808325266214908,
+    "row_pass_pp_ci95": [
+      -0.10142503174524646,
+      1.2739009616585484
+    ],
+    "delta_base_mean_forward": -0.5874603840285695,
+    "base_mean_forward_ci95": [
+      -1.0909808988466212,
+      0.017612588593108824
+    ],
+    "delta_row_mean_forward": -0.3978702807357212,
+    "row_mean_forward_ci95": [
+      -0.627597837482044,
+      -0.14264769444566128
+    ],
+    "focus_139_L5": [
+      {
+        "task_id": "SingleLineInfilling/HumanEval/139/L5",
+        "base_task_id": "139",
+        "delta_forward": -1,
+        "delta_pass": 0,
+        "same_tokens": true,
+        "delta_expand": 0,
+        "delta_O": 0,
+        "delta_S": 1,
+        "delta_Z": 0
+      }
+    ],
+    "top10_savings": [
+      {
+        "task_id": "SingleLineInfilling/HumanEval/153/L8",
+        "base_task_id": "153",
+        "delta_forward": -54,
+        "delta_pass": 1,
+        "same_tokens": false,
+        "delta_expand": -53,
+        "delta_O": 1,
+        "delta_S": 2,
+        "delta_Z": -53
+      },
+      {
+        "task_id": "SingleLineInfilling/HumanEval/162/L1",
+        "base_task_id": "162",
+        "delta_forward": -29,
+        "delta_pass": 0,
+        "same_tokens": false,
+        "delta_expand": -28,
+        "delta_O": 3,
+        "delta_S": 1,
+        "delta_Z": -31
+      },
+      {
+        "task_id": "SingleLineInfilling/HumanEval/124/L10",
+        "base_task_id": "124",
+        "delta_forward": -14,
+        "delta_pass": 0,
+        "same_tokens": false,
+        "delta_expand": 0,
+        "delta_O": -22,
+        "delta_S": -8,
+        "delta_Z": 0
+      },
+      {
+        "task_id": "SingleLineInfilling/HumanEval/158/L0",
+        "base_task_id": "158",
+        "delta_forward": -13,
+        "delta_pass": 0,
+        "same_tokens": true,
+        "delta_expand": -10,
+        "delta_O": 0,
+        "delta_S": 2,
+        "delta_Z": -11
+      },
+      {
+        "task_id": "SingleLineInfilling/HumanEval/38/L0",
+        "base_task_id": "38",
+        "delta_forward": -11,
+        "delta_pass": 0,
+        "same_tokens": false,
+        "delta_expand": 0,
+        "delta_O": 0,
+        "delta_S": 11,
+        "delta_Z": 0
+      },
+      {
+        "task_id": "SingleLineInfilling/HumanEval/80/L5",
+        "base_task_id": "80",
+        "delta_forward": -11,
+        "delta_pass": 0,
+        "same_tokens": true,
+        "delta_expand": -5,
+        "delta_O": 0,
+        "delta_S": 8,
+        "delta_Z": -3
+      },
+      {
+        "task_id": "SingleLineInfilling/HumanEval/86/L0",
+        "base_task_id": "86",
+        "delta_forward": -9,
+        "delta_pass": 0,
+        "same_tokens": true,
+        "delta_expand": -5,
+        "delta_O": 0,
+        "delta_S": 6,
+        "delta_Z": -3
+      },
+      {
+        "task_id": "SingleLineInfilling/HumanEval/121/L0",
+        "base_task_id": "121",
+        "delta_forward": -8,
+        "delta_pass": 0,
+        "same_tokens": true,
+        "delta_expand": 0,
+        "delta_O": 0,
+        "delta_S": 8,
+        "delta_Z": 0
+      },
+      {
+        "task_id": "SingleLineInfilling/HumanEval/137/L3",
+        "base_task_id": "137",
+        "delta_forward": -6,
+        "delta_pass": 0,
+        "same_tokens": true,
+        "delta_expand": -2,
+        "delta_O": 0,
+        "delta_S": 4,
+        "delta_Z": -2
+      },
+      {
+        "task_id": "SingleLineInfilling/HumanEval/104/L2",
+        "base_task_id": "104",
+        "delta_forward": -5,
+        "delta_pass": 0,
+        "same_tokens": true,
+        "delta_expand": -1,
+        "delta_O": 0,
+        "delta_S": 4,
+        "delta_Z": -1
+      }
+    ],
+    "gross_saved_forwards": 638,
+    "net_saved_forwards": 411,
+    "top1_share_gross": 0.08463949843260188,
+    "top10_share_gross": 0.2507836990595611,
+    "acceptable_1pp_supported": false
+  },
+  "B_8->C_8": {
+    "n": 1033,
+    "base_tasks": 164,
+    "rescue": 0,
+    "regression": 0,
+    "changed_pass_base_tasks": 0,
+    "base_tasks_with_any_regression": 0,
+    "base_tasks_with_any_rescue": 0,
+    "token_forward_cells": {
+      "same_equal": 1028,
+      "changed_equal": 2,
+      "same_fewer": 2,
+      "same_more": 1
+    },
+    "base_task_token_forward_cells": {
+      "same_equal": 159,
+      "changed_equal": 2,
+      "same_fewer": 2,
+      "same_more": 1
+    },
+    "slower_cases": 1,
+    "slower_base_tasks": 1,
+    "delta_forward_total": -1,
+    "delta_O": 2,
+    "delta_S": 2,
+    "delta_Z": -1,
+    "delta_base_pass_pp": 0.0,
+    "base_pass_pp_ci95": [
+      0.0,
+      0.0
+    ],
+    "delta_row_pass_pp": 0.0,
+    "row_pass_pp_ci95": [
+      0.0,
+      0.0
+    ],
+    "delta_base_mean_forward": -0.003048780487804878,
+    "base_mean_forward_ci95": [
+      -0.009908536585365854,
+      0.001524390243902439
+    ],
+    "delta_row_mean_forward": -0.000968054211035818,
+    "row_mean_forward_ci95": [
+      -0.004516813929441283,
+      0.002040972991038788
+    ],
+    "focus_139_L5": [
+      {
+        "task_id": "SingleLineInfilling/HumanEval/139/L5",
+        "base_task_id": "139",
+        "delta_forward": 0,
+        "delta_pass": 0,
+        "same_tokens": true,
+        "delta_expand": 0,
+        "delta_O": 0,
+        "delta_S": 0,
+        "delta_Z": 0
+      }
+    ],
+    "top10_savings": [
+      {
+        "task_id": "SingleLineInfilling/HumanEval/134/L1",
+        "base_task_id": "134",
+        "delta_forward": -1,
+        "delta_pass": 0,
+        "same_tokens": true,
+        "delta_expand": -1,
+        "delta_O": 0,
+        "delta_S": 0,
+        "delta_Z": -1
+      },
+      {
+        "task_id": "SingleLineInfilling/HumanEval/155/L3",
+        "base_task_id": "155",
+        "delta_forward": -1,
+        "delta_pass": 0,
+        "same_tokens": true,
+        "delta_expand": 0,
+        "delta_O": 0,
+        "delta_S": 1,
+        "delta_Z": 0
+      }
+    ],
+    "gross_saved_forwards": 2,
+    "net_saved_forwards": 1,
+    "top1_share_gross": 0.5,
+    "top10_share_gross": 1.0,
+    "acceptable_1pp_supported": true
+  },
+  "A_match->B_8": {
+    "n": 1033,
+    "base_tasks": 164,
+    "rescue": 15,
+    "regression": 3,
+    "changed_pass_base_tasks": 18,
+    "base_tasks_with_any_regression": 3,
+    "base_tasks_with_any_rescue": 15,
+    "token_forward_cells": {
+      "same_equal": 738,
+      "same_more": 117,
+      "same_fewer": 117,
+      "changed_more": 23,
+      "changed_equal": 13,
+      "changed_fewer": 25
+    },
+    "base_task_token_forward_cells": {
+      "same_more": 37,
+      "same_fewer": 34,
+      "changed_more": 19,
+      "changed_fewer": 25,
+      "changed_equal": 10,
+      "same_equal": 39
+    },
+    "slower_cases": 140,
+    "slower_base_tasks": 56,
+    "delta_forward_total": -93,
+    "delta_O": -47,
+    "delta_S": -18,
+    "delta_Z": -64,
+    "delta_base_pass_pp": 1.5064395560223547,
+    "base_pass_pp_ci95": [
+      0.28881508191922184,
+      3.13580025781165
+    ],
+    "delta_row_pass_pp": 1.1616650532429815,
+    "row_pass_pp_ci95": [
+      0.4077471967380224,
+      1.9474354759164882
+    ],
+    "delta_base_mean_forward": -0.25347186834518626,
+    "base_mean_forward_ci95": [
+      -0.6079824147735733,
+      0.03197399355620548
+    ],
+    "delta_row_mean_forward": -0.09002904162633107,
+    "row_mean_forward_ci95": [
+      -0.32673293083730853,
+      0.1333964750337483
+    ],
+    "focus_139_L5": [
+      {
+        "task_id": "SingleLineInfilling/HumanEval/139/L5",
+        "base_task_id": "139",
+        "delta_forward": -1,
+        "delta_pass": 0,
+        "same_tokens": true,
+        "delta_expand": 0,
+        "delta_O": 0,
+        "delta_S": 1,
+        "delta_Z": 0
+      }
+    ],
+    "top10_savings": [
+      {
+        "task_id": "SingleLineInfilling/HumanEval/59/L0",
+        "base_task_id": "59",
+        "delta_forward": -80,
+        "delta_pass": 1,
+        "same_tokens": false,
+        "delta_expand": -64,
+        "delta_O": -5,
+        "delta_S": 0,
+        "delta_Z": -75
+      },
+      {
+        "task_id": "SingleLineInfilling/HumanEval/162/L1",
+        "base_task_id": "162",
+        "delta_forward": -29,
+        "delta_pass": 0,
+        "same_tokens": false,
+        "delta_expand": -28,
+        "delta_O": 3,
+        "delta_S": 1,
+        "delta_Z": -31
+      },
+      {
+        "task_id": "SingleLineInfilling/HumanEval/140/L4",
+        "base_task_id": "140",
+        "delta_forward": -21,
+        "delta_pass": 0,
+        "same_tokens": false,
+        "delta_expand": -17,
+        "delta_O": -5,
+        "delta_S": -1,
+        "delta_Z": -17
+      },
+      {
+        "task_id": "SingleLineInfilling/HumanEval/158/L0",
+        "base_task_id": "158",
+        "delta_forward": -17,
+        "delta_pass": 0,
+        "same_tokens": true,
+        "delta_expand": -14,
+        "delta_O": 0,
+        "delta_S": 1,
+        "delta_Z": -16
+      },
+      {
+        "task_id": "SingleLineInfilling/HumanEval/80/L5",
+        "base_task_id": "80",
+        "delta_forward": -11,
+        "delta_pass": 0,
+        "same_tokens": true,
+        "delta_expand": -5,
+        "delta_O": 0,
+        "delta_S": 6,
+        "delta_Z": -5
+      },
+      {
+        "task_id": "SingleLineInfilling/HumanEval/86/L0",
+        "base_task_id": "86",
+        "delta_forward": -8,
+        "delta_pass": 0,
+        "same_tokens": true,
+        "delta_expand": -5,
+        "delta_O": 0,
+        "delta_S": 5,
+        "delta_Z": -3
+      },
+      {
+        "task_id": "SingleLineInfilling/HumanEval/9/L11",
+        "base_task_id": "9",
+        "delta_forward": -7,
+        "delta_pass": 0,
+        "same_tokens": false,
+        "delta_expand": 0,
+        "delta_O": -19,
+        "delta_S": -11,
+        "delta_Z": 1
+      },
+      {
+        "task_id": "SingleLineInfilling/HumanEval/99/L13",
+        "base_task_id": "99",
+        "delta_forward": -6,
+        "delta_pass": 0,
+        "same_tokens": false,
+        "delta_expand": -4,
+        "delta_O": -5,
+        "delta_S": -1,
+        "delta_Z": -2
+      },
+      {
+        "task_id": "SingleLineInfilling/HumanEval/104/L2",
+        "base_task_id": "104",
+        "delta_forward": -4,
+        "delta_pass": 0,
+        "same_tokens": true,
+        "delta_expand": -1,
+        "delta_O": 0,
+        "delta_S": 3,
+        "delta_Z": -1
+      },
+      {
+        "task_id": "SingleLineInfilling/HumanEval/130/L0",
+        "base_task_id": "130",
+        "delta_forward": -4,
+        "delta_pass": 1,
+        "same_tokens": false,
+        "delta_expand": 0,
+        "delta_O": -10,
+        "delta_S": -6,
+        "delta_Z": 0
+      }
+    ],
+    "gross_saved_forwards": 362,
+    "net_saved_forwards": 93,
+    "top1_share_gross": 0.22099447513812154,
+    "top10_share_gross": 0.5165745856353591,
+    "acceptable_1pp_supported": true
+  },
+  "K2_9->B_8": {
+    "n": 1033,
+    "base_tasks": 164,
+    "rescue": 12,
+    "regression": 8,
+    "changed_pass_base_tasks": 18,
+    "base_tasks_with_any_regression": 7,
+    "base_tasks_with_any_rescue": 11,
+    "token_forward_cells": {
+      "same_fewer": 864,
+      "same_equal": 47,
+      "changed_more": 25,
+      "changed_fewer": 59,
+      "changed_equal": 14,
+      "same_more": 24
+    },
+    "base_task_token_forward_cells": {
+      "same_fewer": 92,
+      "changed_more": 19,
+      "changed_fewer": 48,
+      "same_more": 5
+    },
+    "slower_cases": 49,
+    "slower_base_tasks": 24,
+    "delta_forward_total": -1118,
+    "delta_O": 9,
+    "delta_S": 1860,
+    "delta_Z": 733,
+    "delta_base_pass_pp": -0.12116302432412834,
+    "base_pass_pp_ci95": [
+      -1.8513685670697866,
+      1.1736096149607045
+    ],
+    "delta_row_pass_pp": 0.3872216844143272,
+    "row_pass_pp_ci95": [
+      -0.5405894140071356,
+      1.302365235240605
+    ],
+    "delta_base_mean_forward": -0.9755041431567759,
+    "base_mean_forward_ci95": [
+      -2.2057909352507243,
+      0.3275295560124928
+    ],
+    "delta_row_mean_forward": -1.0822846079380446,
+    "row_mean_forward_ci95": [
+      -1.516210317776045,
+      -0.6003889631223135
+    ],
+    "focus_139_L5": [
+      {
+        "task_id": "SingleLineInfilling/HumanEval/139/L5",
+        "base_task_id": "139",
+        "delta_forward": -2,
+        "delta_pass": 0,
+        "same_tokens": true,
+        "delta_expand": 0,
+        "delta_O": 0,
+        "delta_S": 2,
+        "delta_Z": 0
+      }
+    ],
+    "top10_savings": [
+      {
+        "task_id": "SingleLineInfilling/HumanEval/152/L0",
+        "base_task_id": "152",
+        "delta_forward": -54,
+        "delta_pass": -1,
+        "same_tokens": false,
+        "delta_expand": -48,
+        "delta_O": 0,
+        "delta_S": 4,
+        "delta_Z": -50
+      },
+      {
+        "task_id": "SingleLineInfilling/HumanEval/91/L2",
+        "base_task_id": "91",
+        "delta_forward": -54,
+        "delta_pass": -1,
+        "same_tokens": false,
+        "delta_expand": -48,
+        "delta_O": -1,
+        "delta_S": 6,
+        "delta_Z": -47
+      },
+      {
+        "task_id": "SingleLineInfilling/HumanEval/124/L10",
+        "base_task_id": "124",
+        "delta_forward": -23,
+        "delta_pass": 0,
+        "same_tokens": false,
+        "delta_expand": 0,
+        "delta_O": -22,
+        "delta_S": 0,
+        "delta_Z": -1
+      },
+      {
+        "task_id": "SingleLineInfilling/HumanEval/85/L0",
+        "base_task_id": "85",
+        "delta_forward": -21,
+        "delta_pass": 0,
+        "same_tokens": true,
+        "delta_expand": -16,
+        "delta_O": 0,
+        "delta_S": 2,
+        "delta_Z": -19
+      },
+      {
+        "task_id": "SingleLineInfilling/HumanEval/42/L0",
+        "base_task_id": "42",
+        "delta_forward": -16,
+        "delta_pass": 0,
+        "same_tokens": false,
+        "delta_expand": 0,
+        "delta_O": -19,
+        "delta_S": -3,
+        "delta_Z": 0
+      },
+      {
+        "task_id": "SingleLineInfilling/HumanEval/58/L5",
+        "base_task_id": "58",
+        "delta_forward": -15,
+        "delta_pass": 0,
+        "same_tokens": false,
+        "delta_expand": 1,
+        "delta_O": -19,
+        "delta_S": -3,
+        "delta_Z": 1
+      },
+      {
+        "task_id": "SingleLineInfilling/HumanEval/95/L16",
+        "base_task_id": "95",
+        "delta_forward": -10,
+        "delta_pass": 0,
+        "same_tokens": true,
+        "delta_expand": 0,
+        "delta_O": 0,
+        "delta_S": 10,
+        "delta_Z": 0
+      },
+      {
+        "task_id": "SingleLineInfilling/HumanEval/130/L0",
+        "base_task_id": "130",
+        "delta_forward": -9,
+        "delta_pass": 1,
+        "same_tokens": false,
+        "delta_expand": 0,
+        "delta_O": -10,
+        "delta_S": -2,
+        "delta_Z": -1
+      },
+      {
+        "task_id": "SingleLineInfilling/HumanEval/117/L0",
+        "base_task_id": "117",
+        "delta_forward": -8,
+        "delta_pass": 0,
+        "same_tokens": false,
+        "delta_expand": 0,
+        "delta_O": -7,
+        "delta_S": 1,
+        "delta_Z": 0
+      },
+      {
+        "task_id": "SingleLineInfilling/HumanEval/121/L0",
+        "base_task_id": "121",
+        "delta_forward": -8,
+        "delta_pass": 0,
+        "same_tokens": true,
+        "delta_expand": 0,
+        "delta_O": 0,
+        "delta_S": 8,
+        "delta_Z": 0
+      }
+    ],
+    "gross_saved_forwards": 2134,
+    "net_saved_forwards": 1118,
+    "top1_share_gross": 0.02530459231490159,
+    "top10_share_gross": 0.1021555763823805,
+    "acceptable_1pp_supported": false
+  },
+  "K1->B_8": {
+    "n": 1033,
+    "base_tasks": 164,
+    "rescue": 10,
+    "regression": 9,
+    "changed_pass_base_tasks": 18,
+    "base_tasks_with_any_regression": 8,
+    "base_tasks_with_any_rescue": 10,
+    "token_forward_cells": {
+      "same_fewer": 900,
+      "changed_more": 12,
+      "changed_fewer": 97,
+      "changed_equal": 2,
+      "same_equal": 7,
+      "same_more": 15
+    },
+    "base_task_token_forward_cells": {
+      "same_fewer": 84,
+      "changed_more": 11,
+      "changed_fewer": 64,
+      "same_more": 5
+    },
+    "slower_cases": 27,
+    "slower_base_tasks": 16,
+    "delta_forward_total": -4748,
+    "delta_O": -285,
+    "delta_S": 4917,
+    "delta_Z": 454,
+    "delta_base_pass_pp": -0.6930281777842755,
+    "base_pass_pp_ci95": [
+      -2.462253743884841,
+      0.6041228842295914
+    ],
+    "delta_row_pass_pp": 0.0968054211035818,
+    "row_pass_pp_ci95": [
+      -0.7678974772271767,
+      0.9452094005116488
+    ],
+    "delta_base_mean_forward": -4.123612783808492,
+    "base_mean_forward_ci95": [
+      -5.498420227110171,
+      -2.5760209889867167
+    ],
+    "delta_row_mean_forward": -4.596321393998064,
+    "row_mean_forward_ci95": [
+      -5.145576580621973,
+      -3.9988788310332417
+    ],
+    "focus_139_L5": [
+      {
+        "task_id": "SingleLineInfilling/HumanEval/139/L5",
+        "base_task_id": "139",
+        "delta_forward": -4,
+        "delta_pass": 0,
+        "same_tokens": true,
+        "delta_expand": 0,
+        "delta_O": 0,
+        "delta_S": 3,
+        "delta_Z": -1
+      }
+    ],
+    "top10_savings": [
+      {
+        "task_id": "SingleLineInfilling/HumanEval/26/L0",
+        "base_task_id": "26",
+        "delta_forward": -53,
+        "delta_pass": 0,
+        "same_tokens": false,
+        "delta_expand": 0,
+        "delta_O": -51,
+        "delta_S": 1,
+        "delta_Z": -1
+      },
+      {
+        "task_id": "SingleLineInfilling/HumanEval/124/L10",
+        "base_task_id": "124",
+        "delta_forward": -34,
+        "delta_pass": 0,
+        "same_tokens": false,
+        "delta_expand": 0,
+        "delta_O": -22,
+        "delta_S": 11,
+        "delta_Z": -1
+      },
+      {
+        "task_id": "SingleLineInfilling/HumanEval/30/L0",
+        "base_task_id": "30",
+        "delta_forward": -28,
+        "delta_pass": 0,
+        "same_tokens": false,
+        "delta_expand": 0,
+        "delta_O": -19,
+        "delta_S": 8,
+        "delta_Z": -1
+      },
+      {
+        "task_id": "SingleLineInfilling/HumanEval/153/L3",
+        "base_task_id": "153",
+        "delta_forward": -26,
+        "delta_pass": 0,
+        "same_tokens": true,
+        "delta_expand": 0,
+        "delta_O": 0,
+        "delta_S": 26,
+        "delta_Z": 0
+      },
+      {
+        "task_id": "SingleLineInfilling/HumanEval/161/L13",
+        "base_task_id": "161",
+        "delta_forward": -26,
+        "delta_pass": 0,
+        "same_tokens": false,
+        "delta_expand": 0,
+        "delta_O": -23,
+        "delta_S": 2,
+        "delta_Z": -1
+      },
+      {
+        "task_id": "SingleLineInfilling/HumanEval/42/L0",
+        "base_task_id": "42",
+        "delta_forward": -26,
+        "delta_pass": 0,
+        "same_tokens": false,
+        "delta_expand": 0,
+        "delta_O": -19,
+        "delta_S": 6,
+        "delta_Z": -1
+      },
+      {
+        "task_id": "SingleLineInfilling/HumanEval/6/L0",
+        "base_task_id": "6",
+        "delta_forward": -26,
+        "delta_pass": -1,
+        "same_tokens": false,
+        "delta_expand": 0,
+        "delta_O": -14,
+        "delta_S": 10,
+        "delta_Z": -2
+      },
+      {
+        "task_id": "SingleLineInfilling/HumanEval/24/L2",
+        "base_task_id": "24",
+        "delta_forward": -25,
+        "delta_pass": 0,
+        "same_tokens": false,
+        "delta_expand": 1,
+        "delta_O": -19,
+        "delta_S": 5,
+        "delta_Z": -1
+      },
+      {
+        "task_id": "SingleLineInfilling/HumanEval/45/L0",
+        "base_task_id": "45",
+        "delta_forward": -25,
+        "delta_pass": 0,
+        "same_tokens": false,
+        "delta_expand": 0,
+        "delta_O": -19,
+        "delta_S": 5,
+        "delta_Z": -1
+      },
+      {
+        "task_id": "SingleLineInfilling/HumanEval/124/L6",
+        "base_task_id": "124",
+        "delta_forward": -24,
+        "delta_pass": 0,
+        "same_tokens": true,
+        "delta_expand": 0,
+        "delta_O": 0,
+        "delta_S": 23,
+        "delta_Z": -1
+      }
+    ],
+    "gross_saved_forwards": 5751,
+    "net_saved_forwards": 4748,
+    "top1_share_gross": 0.009215788558511562,
+    "top10_share_gross": 0.05094766127629977,
+    "acceptable_1pp_supported": false
+  }
+}

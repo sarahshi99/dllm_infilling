@@ -1,0 +1,59 @@
+{
+  "B_off_all_1033_match_A_off": true,
+  "all_independent_generation_after_freeze": true,
+  "all_rows_accounting_identity": true,
+  "all_rows_explicit_required_fields": true,
+  "all_timing_results_match_quality": null,
+  "at": "2026-12-01T09:31:36Z",
+  "budget_exhausted_rows": 0,
+  "execution_commit": "6a20adf8a2c9ef7fa25f2ceeeea1192af0f1961c",
+  "generation_version_decoder_blobs": {
+    "096182f55be3219aa029f918483298809358eb41": {
+      "experiments/fixed_candidate/adapter.py": "b79210d658778ac9919a5218dc9b9d47e3d6d444",
+      "experiments/fixed_candidate/run.py": "9edb70db072b0d7001cf3d3861f74c23e2efd085"
+    },
+    "4ded482aaeb220ca4bf9dbf8aad85375127e387f": {
+      "experiments/fixed_candidate/adapter.py": "b79210d658778ac9919a5218dc9b9d47e3d6d444",
+      "experiments/fixed_candidate/run.py": "9edb70db072b0d7001cf3d3861f74c23e2efd085"
+    },
+    "5768d2e0523dc2d541d2fbb8cf66b5b71d002bb0": {
+      "experiments/fixed_candidate/adapter.py": "b79210d658778ac9919a5218dc9b9d47e3d6d444",
+      "experiments/fixed_candidate/run.py": "9edb70db072b0d7001cf3d3861f74c23e2efd085"
+    },
+    "5f65ea8f8a8c73b60f0b601be58dd30d359f7610": {
+      "experiments/fixed_candidate/adapter.py": "b79210d658778ac9919a5218dc9b9d47e3d6d444",
+      "experiments/fixed_candidate/run.py": "9edb70db072b0d7001cf3d3861f74c23e2efd085"
+    },
+    "b920a7fe6ee9540aba980f520db05a72cfe030c4": {
+      "experiments/fixed_candidate/adapter.py": "b79210d658778ac9919a5218dc9b9d47e3d6d444",
+      "experiments/fixed_candidate/run.py": "9edb70db072b0d7001cf3d3861f74c23e2efd085"
+    },
+    "d1f581a63fbb46dec4aa0b03347541e241120926": {
+      "experiments/fixed_candidate/adapter.py": "b79210d658778ac9919a5218dc9b9d47e3d6d444",
+      "experiments/fixed_candidate/run.py": "9edb70db072b0d7001cf3d3861f74c23e2efd085"
+    },
+    "f803c392d9841d9f59d36bd6676c215b7c266b75": {
+      "experiments/fixed_candidate/adapter.py": "b79210d658778ac9919a5218dc9b9d47e3d6d444",
+      "experiments/fixed_candidate/run.py": "9edb70db072b0d7001cf3d3861f74c23e2efd085"
+    }
+  },
+  "historical_runtime_sources_unchanged": true,
+  "independent_bases": 390,
+  "independent_rows": 2340,
+  "nohead_calls_all_zero": true,
+  "other_processes_modified": false,
+  "quality_configs": 30,
+  "quality_rows": 30990,
+  "raw_local_directory": "/home/shx/projects/dllm_infilling/git_workspace/.worktrees/dreamon-fixed-candidate-20261201-v1/analysis_outputs/dreamon_fixed_candidate_20261201_v1/local",
+  "recompute_command": "python -m experiments.fixed_candidate.deliver",
+  "shared_timing": false,
+  "status": "passed for development and frozen validation; timing deferred",
+  "timing_deferred": true,
+  "timing_rows": 0,
+  "timing_source": "pending exclusive",
+  "trained_new_heads": false,
+  "unresolved": [
+    "exclusive wall-clock timing",
+    "actual wall-clock-optimal workpoints and their subsequent frozen validation"
+  ]
+}

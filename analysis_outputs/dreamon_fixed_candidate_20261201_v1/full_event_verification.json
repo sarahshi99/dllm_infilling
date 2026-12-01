@@ -1,0 +1,117 @@
+{
+  "checks": [
+    {
+      "all_event_and_canvas_fields_equal": true,
+      "case": "SingleLineInfilling/HumanEval/0/L0",
+      "rounds": 5,
+      "strategy": "A",
+      "threshold": 0.9
+    },
+    {
+      "all_event_and_canvas_fields_equal": true,
+      "case": "SingleLineInfilling/HumanEval/0/L0",
+      "rounds": 5,
+      "strategy": "C",
+      "threshold": 0.9
+    },
+    {
+      "all_event_and_canvas_fields_equal": true,
+      "case": "SingleLineInfilling/HumanEval/0/L0",
+      "rounds": 6,
+      "strategy": "A",
+      "threshold": 0.95
+    },
+    {
+      "all_event_and_canvas_fields_equal": true,
+      "case": "SingleLineInfilling/HumanEval/0/L0",
+      "rounds": 6,
+      "strategy": "C",
+      "threshold": 0.95
+    },
+    {
+      "all_event_and_canvas_fields_equal": true,
+      "case": "SingleLineInfilling/HumanEval/139/L5",
+      "rounds": 3,
+      "strategy": "A",
+      "threshold": 0.9
+    },
+    {
+      "all_event_and_canvas_fields_equal": true,
+      "case": "SingleLineInfilling/HumanEval/139/L5",
+      "rounds": 3,
+      "strategy": "C",
+      "threshold": 0.9
+    },
+    {
+      "all_event_and_canvas_fields_equal": true,
+      "case": "SingleLineInfilling/HumanEval/139/L5",
+      "rounds": 63,
+      "strategy": "A",
+      "threshold": 0.95
+    },
+    {
+      "all_event_and_canvas_fields_equal": true,
+      "case": "SingleLineInfilling/HumanEval/139/L5",
+      "rounds": 3,
+      "strategy": "C",
+      "threshold": 0.95
+    },
+    {
+      "all_event_and_canvas_fields_equal": true,
+      "case": "SingleLineInfilling/HumanEval/126/L0",
+      "rounds": 73,
+      "strategy": "A",
+      "threshold": 0.9
+    },
+    {
+      "all_event_and_canvas_fields_equal": true,
+      "case": "SingleLineInfilling/HumanEval/126/L0",
+      "rounds": 73,
+      "strategy": "C",
+      "threshold": 0.9
+    },
+    {
+      "all_event_and_canvas_fields_equal": true,
+      "case": "SingleLineInfilling/HumanEval/126/L0",
+      "rounds": 71,
+      "strategy": "A",
+      "threshold": 0.95
+    },
+    {
+      "all_event_and_canvas_fields_equal": true,
+      "case": "SingleLineInfilling/HumanEval/126/L0",
+      "rounds": 78,
+      "strategy": "C",
+      "threshold": 0.95
+    },
+    {
+      "all_event_and_canvas_fields_equal": true,
+      "case": "SingleLineInfilling/HumanEval/80/L5",
+      "rounds": 38,
+      "strategy": "A",
+      "threshold": 0.9
+    },
+    {
+      "all_event_and_canvas_fields_equal": true,
+      "case": "SingleLineInfilling/HumanEval/80/L5",
+      "rounds": 30,
+      "strategy": "C",
+      "threshold": 0.9
+    },
+    {
+      "all_event_and_canvas_fields_equal": true,
+      "case": "SingleLineInfilling/HumanEval/80/L5",
+      "rounds": 41,
+      "strategy": "A",
+      "threshold": 0.95
+    },
+    {
+      "all_event_and_canvas_fields_equal": true,
+      "case": "SingleLineInfilling/HumanEval/80/L5",
+      "rounds": 35,
+      "strategy": "C",
+      "threshold": 0.95
+    }
+  ],
+  "status": "passed"
+}

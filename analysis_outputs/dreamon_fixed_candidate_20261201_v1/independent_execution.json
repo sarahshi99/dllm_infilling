@@ -1,0 +1,57 @@
+{
+  "configs": [
+    {
+      "id": "K1",
+      "k": 1,
+      "method": "nohead",
+      "order": "global",
+      "strategy": "K1",
+      "threshold": null
+    },
+    {
+      "id": "A_8",
+      "k": 4,
+      "method": "nohead",
+      "order": "global",
+      "strategy": "A",
+      "threshold": 0.8
+    },
+    {
+      "id": "B_8",
+      "k": 4,
+      "method": "fixed",
+      "order": "global",
+      "strategy": "B",
+      "threshold": 0.8
+    },
+    {
+      "id": "C_8",
+      "k": 4,
+      "method": "trained",
+      "order": "global",
+      "strategy": "C",
+      "threshold": 0.8
+    },
+    {
+      "id": "K2_9",
+      "k": 2,
+      "method": "nohead",
+      "order": "global",
+      "strategy": "K2",
+      "threshold": 0.9
+    },
+    {
+      "id": "A_match",
+      "k": 4,
+      "method": "nohead",
+      "order": "global",
+      "strategy": "A_match",
+      "threshold": 0.7269387245178223
+    }
+  ],
+  "execution_commit": "5768d2e0523dc2d541d2fbb8cf66b5b71d002bb0",
+  "frozen_at": "2026-12-01T09:12:40Z",
+  "infills": 390,
+  "no_threshold_retuning": true,
+  "started_at": "2026-12-01T09:14:58Z"
+}
