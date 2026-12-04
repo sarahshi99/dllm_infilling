@@ -32,7 +32,7 @@ class Engine(ReferenceEngine):
     @torch.inference_mode()
     def decode(self, prefix_ids, suffix_ids, case, method, order='global', requested_k=4,
                threshold=None, observer=None, detailed=False, record_trace=True,
-               score_with_p=False):
+               score_with_p=False, head_timing=None):
         if requested_k not in (1, 2, 4):
             raise ValueError('requested_k must be 1, 2 or 4')
         if method not in ('nohead', 'trained', 'zero', 'fixed'):
@@ -127,7 +127,12 @@ class Engine(ReferenceEngine):
                         break
                 elif visible and base not in self.special:
                     if arm == 'fixed':
+                        if head_timing is not None:
+                            begin, end = head_timing['correction'].pair()
+                            begin.record()
                         corrected = old_all[0, slot] + self.correction(state)
+                        if head_timing is not None:
+                            end.record()
                         # Test-only identity intervention still executes the old head.
                         if score_with_p:
                             corrected = old_all[0, slot]
@@ -153,7 +158,14 @@ class Engine(ReferenceEngine):
                 if slot > 0 and final not in self.special:
                     stats['extra_ordinary_attempted'] += 1
                     if threshold is not None:
-                        candidate_probability = float(torch.softmax(corrected.float(), -1)[final])
+                        if head_timing is not None and used == 'fixed_score':
+                            begin, end = head_timing['threshold'].pair()
+                            begin.record()
+                            score = torch.softmax(corrected.float(), -1)[final]
+                            end.record()
+                            candidate_probability = float(score)
+                        else:
+                            candidate_probability = float(torch.softmax(corrected.float(), -1)[final])
                     if threshold is not None and candidate_probability < threshold:
                         stats['extra_ordinary_rejected'] += 1
                         rejected_chain = int(chains[0, slot])

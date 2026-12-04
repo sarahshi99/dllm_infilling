@@ -157,16 +157,21 @@ def load():
     return e,{r['task_id']:r for r in rows}
 
 
-def generate(e, r, c, trace=False, **kw):
+def generate(e, r, c, trace=False, *, execution_commit=None, timestamps=False, **kw):
     import torch
     torch.cuda.synchronize()
+    if timestamps:
+        started_at = time.time_ns()
     begin = time.perf_counter()
     v = e.decode(r['prefix_ids'],r['suffix_ids'],r['task_id'],c['method'],'global',c['k'],c['threshold'],
                  record_trace=trace,**kw)
     torch.cuda.synchronize()
-    v.update(generation_sec=time.perf_counter()-begin,task_id=r['task_id'],base_task_id=r['task_id'].split('/')[2],
+    elapsed = time.perf_counter()-begin
+    if timestamps:
+        v.update(started_unix_ns=started_at, ended_unix_ns=time.time_ns())
+    v.update(generation_sec=elapsed,task_id=r['task_id'],base_task_id=r['task_id'].split('/')[2],
              config=c['id'],strategy=c['strategy'],threshold=c['threshold'],k=c['k'],method=c['method'],
-             seed=42,execution_commit=version())
+             seed=42,execution_commit=execution_commit or version())
     hist = {int(k):n for k,n in v['normal_submissions_histogram'].items()}
     v.update(O=v['normal_token_count'],S=sum(max(0,k-1)*n for k,n in hist.items()),Z=hist.get(0,0))
     assert v['forward_count']==v['O']-v['S']+v['Z']

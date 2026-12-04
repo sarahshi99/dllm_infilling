@@ -16,6 +16,22 @@ from experiments.fixed_candidate.analyze import read, summarize, analyze
 from experiments.threshold_eval.common import gpu_observation
 
 
+def timing_differences(actual, expected):
+    fields = ('output', 'completion_token_ids', 'forward_count', 'head_calls', 'statistics',
+              'normal_submissions_histogram', 'normal_token_count', 'expand_count',
+              'delete_count', 'stop_reason', 'outer_rounds', 'actual_submitted_count',
+              'final_remaining_masks')
+    differences = {}
+    for field in fields:
+        current, frozen = actual[field], expected[field]
+        if field == 'normal_submissions_histogram':
+            current = {str(k): v for k, v in current.items()}
+            frozen = {str(k): v for k, v in frozen.items()}
+        if current != frozen:
+            differences[field] = dict(actual=current, expected=frozen)
+    return differences
+
+
 def foreign_pids(observation):
     return [int(s.split(',')[0]) for s in observation['compute_processes']
             if s.split(',')[0].strip().isdigit() and int(s.split(',')[0])!=os.getpid()]
@@ -115,8 +131,8 @@ def timing(e,byid,db,frozen,exclusive_only):
                     continue
                 v = generate(e,byid[case],conf[cid])
                 old = expected[(cid,case)]
-                for key in ['completion_token_ids','forward_count','head_calls','statistics','normal_submissions_histogram']:
-                    assert v[key]==old[key],('timing/quality drift',cid,case,key)
+                differences = timing_differences(v, old)
+                assert not differences, ('timing/quality drift', cid, case, differences)
                 v.update(repetition=rep,timing_population='164 base tasks, one fixed infill each',
                          timing_mode='no trace, no observer, full decode + CUDA synchronization')
                 pending.append(v)
