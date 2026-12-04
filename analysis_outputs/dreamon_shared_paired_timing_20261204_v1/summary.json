@@ -1,0 +1,507 @@
+{
+  "HumanEval": {
+    "cases": 164,
+    "comparisons": {
+      "A_match": {
+        "ci95": [
+          0.9364853558581729,
+          1.0932472631711574
+        ],
+        "conclusion": "本轮无法分出快慢",
+        "counts": {
+          "faster": 39,
+          "slower": 125,
+          "tied": 0
+        },
+        "ratio": 0.9969903536872403,
+        "round_case_counts": [
+          {
+            "faster": 37,
+            "slower": 127,
+            "tied": 0
+          },
+          {
+            "faster": 40,
+            "slower": 124,
+            "tied": 0
+          },
+          {
+            "faster": 52,
+            "slower": 112,
+            "tied": 0
+          }
+        ],
+        "round_difference_sd_sec": 1.999544150886926,
+        "round_majorities": [
+          "B较慢",
+          "B较慢",
+          "B较慢"
+        ],
+        "round_ratio": [
+          1.0030253258041453,
+          0.9872491757796786,
+          0.9936767157302648
+        ],
+        "round_saved_sec": [
+          1.3150927908718586,
+          -2.644364587031305,
+          -1.1510034427046776
+        ],
+        "round_total_directions": [
+          "B较快",
+          "B较慢",
+          "B较慢"
+        ],
+        "round_total_same_direction": false,
+        "saved_sec": -0.8267584129547068,
+        "three_round_directions": {
+          "B较快": 14,
+          "B较慢": 87,
+          "混合": 63
+        },
+        "top_losses": [
+          "SingleLineInfilling/HumanEval/145/L0",
+          "SingleLineInfilling/HumanEval/108/L0",
+          "SingleLineInfilling/HumanEval/122/L0",
+          "SingleLineInfilling/HumanEval/90/L0",
+          "SingleLineInfilling/HumanEval/50/L0",
+          "SingleLineInfilling/HumanEval/24/L0",
+          "SingleLineInfilling/HumanEval/69/L0",
+          "SingleLineInfilling/HumanEval/39/L0",
+          "SingleLineInfilling/HumanEval/29/L0",
+          "SingleLineInfilling/HumanEval/22/L0"
+        ],
+        "top_savings": [
+          "SingleLineInfilling/HumanEval/59/L0",
+          "SingleLineInfilling/HumanEval/158/L0",
+          "SingleLineInfilling/HumanEval/86/L0",
+          "SingleLineInfilling/HumanEval/88/L0",
+          "SingleLineInfilling/HumanEval/130/L0",
+          "SingleLineInfilling/HumanEval/51/L0",
+          "SingleLineInfilling/HumanEval/147/L0",
+          "SingleLineInfilling/HumanEval/60/L0",
+          "SingleLineInfilling/HumanEval/84/L0",
+          "SingleLineInfilling/HumanEval/140/L0"
+        ]
+      },
+      "K2_9": {
+        "ci95": [
+          0.8955715754438863,
+          1.0965747673846724
+        ],
+        "conclusion": "本轮无法分出快慢",
+        "counts": {
+          "faster": 125,
+          "slower": 39,
+          "tied": 0
+        },
+        "ratio": 0.9939195140526811,
+        "round_case_counts": [
+          {
+            "faster": 118,
+            "slower": 46,
+            "tied": 0
+          },
+          {
+            "faster": 123,
+            "slower": 41,
+            "tied": 0
+          },
+          {
+            "faster": 120,
+            "slower": 44,
+            "tied": 0
+          }
+        ],
+        "round_difference_sd_sec": 3.999579746496132,
+        "round_majorities": [
+          "B较快",
+          "B较快",
+          "B较快"
+        ],
+        "round_ratio": [
+          0.9855573571589008,
+          1.0043550724826749,
+          1.0019995462088938
+        ],
+        "round_saved_sec": [
+          -6.278138855472207,
+          0.9031886290758848,
+          0.36396980937570333
+        ],
+        "round_total_directions": [
+          "B较慢",
+          "B较快",
+          "B较快"
+        ],
+        "round_total_same_direction": false,
+        "saved_sec": -1.6703268056735374,
+        "three_round_directions": {
+          "B较快": 94,
+          "B较慢": 21,
+          "混合": 49
+        },
+        "top_losses": [
+          "SingleLineInfilling/HumanEval/126/L0",
+          "SingleLineInfilling/HumanEval/88/L0",
+          "SingleLineInfilling/HumanEval/134/L1",
+          "SingleLineInfilling/HumanEval/151/L0",
+          "SingleLineInfilling/HumanEval/84/L0",
+          "SingleLineInfilling/HumanEval/38/L0",
+          "SingleLineInfilling/HumanEval/145/L0",
+          "SingleLineInfilling/HumanEval/108/L0",
+          "SingleLineInfilling/HumanEval/51/L0",
+          "SingleLineInfilling/HumanEval/102/L0"
+        ],
+        "top_savings": [
+          "SingleLineInfilling/HumanEval/152/L0",
+          "SingleLineInfilling/HumanEval/42/L0",
+          "SingleLineInfilling/HumanEval/85/L0",
+          "SingleLineInfilling/HumanEval/130/L0",
+          "SingleLineInfilling/HumanEval/96/L0",
+          "SingleLineInfilling/HumanEval/117/L0",
+          "SingleLineInfilling/HumanEval/129/L0",
+          "SingleLineInfilling/HumanEval/32/L0",
+          "SingleLineInfilling/HumanEval/6/L0",
+          "SingleLineInfilling/HumanEval/87/L0"
+        ]
+      }
+    },
+    "formal_rows": 1476,
+    "head_diagnostic": {
+      "calls": 124,
+      "cases": 16,
+      "segments": {
+        "correction": {
+          "mean_ms": 31.755850392003214,
+          "total_ms": 3937.7254486083984
+        },
+        "threshold": {
+          "mean_ms": 0.0474438710558799,
+          "total_ms": 5.883040010929108
+        }
+      },
+      "zero_head_cases": 0
+    },
+    "methods": {
+      "A_match": {
+        "expansions": 417,
+        "forwards": 1318,
+        "head_calls": 0,
+        "historical_passed": 138,
+        "median_sec": 1.0908656267759702,
+        "p95_sec": 6.1664737886904355,
+        "round_sec": [
+          436.0096929790452,
+          204.74337296932936,
+          180.87520218174905
+        ],
+        "total_sec": 273.87608937670785
+      },
+      "B_8": {
+        "expansions": 357,
+        "forwards": 1244,
+        "head_calls": 1230,
+        "historical_passed": 141,
+        "median_sec": 1.1802395454918346,
+        "p95_sec": 4.2715847122793384,
+        "round_sec": [
+          434.69460018817335,
+          207.38773755636066,
+          182.02620562445372
+        ],
+        "total_sec": 274.7028477896626
+      },
+      "K2_9": {
+        "expansions": 156,
+        "forwards": 1445,
+        "head_calls": 0,
+        "historical_passed": 141,
+        "median_sec": 1.3401182469290993,
+        "p95_sec": 3.293145589530468,
+        "round_sec": [
+          428.41646133270115,
+          208.29092618543655,
+          182.39017543382943
+        ],
+        "total_sec": 273.03252098398906
+      }
+    },
+    "shared_groups": 492
+  },
+  "MBPP": {
+    "B_vs_K2_forward_buckets": {
+      "B 前向更多": {
+        "cases": 53,
+        "faster": 0,
+        "saved_sec": -68.13918629505982,
+        "slower": 53,
+        "tied": 0
+      },
+      "B 前向更少": {
+        "cases": 306,
+        "faster": 283,
+        "saved_sec": 28.02758493926376,
+        "slower": 23,
+        "tied": 0
+      },
+      "前向相同": {
+        "cases": 31,
+        "faster": 3,
+        "saved_sec": -0.937408720764021,
+        "slower": 28,
+        "tied": 0
+      }
+    },
+    "cases": 390,
+    "comparisons": {
+      "A_match": {
+        "ci95": [
+          0.9352894133497811,
+          1.0567076469877135
+        ],
+        "conclusion": "本轮无法分出快慢",
+        "counts": {
+          "faster": 145,
+          "slower": 245,
+          "tied": 0
+        },
+        "ratio": 0.9945096537488978,
+        "round_case_counts": [
+          {
+            "faster": 154,
+            "slower": 236,
+            "tied": 0
+          },
+          {
+            "faster": 135,
+            "slower": 255,
+            "tied": 0
+          },
+          {
+            "faster": 147,
+            "slower": 243,
+            "tied": 0
+          }
+        ],
+        "round_difference_sd_sec": 0.30890221943135715,
+        "round_majorities": [
+          "B较慢",
+          "B较慢",
+          "B较慢"
+        ],
+        "round_ratio": [
+          0.9969079564073018,
+          0.9930145559983883,
+          0.99189063360306
+        ],
+        "round_saved_sec": [
+          -1.106589699164033,
+          -1.4082818953320384,
+          -1.7243384718894958
+        ],
+        "round_total_directions": [
+          "B较慢",
+          "B较慢",
+          "B较慢"
+        ],
+        "round_total_same_direction": true,
+        "saved_sec": -1.413070022128524,
+        "three_round_directions": {
+          "B较快": 75,
+          "B较慢": 150,
+          "混合": 165
+        },
+        "top_losses": [
+          "SingleLineInfilling/Mbpp/222/L2",
+          "SingleLineInfilling/Mbpp/2/L2",
+          "SingleLineInfilling/Mbpp/305/L4",
+          "SingleLineInfilling/Mbpp/721/L13",
+          "SingleLineInfilling/Mbpp/268/L2",
+          "SingleLineInfilling/Mbpp/639/L3",
+          "SingleLineInfilling/Mbpp/737/L3",
+          "SingleLineInfilling/Mbpp/772/L2",
+          "SingleLineInfilling/Mbpp/472/L2",
+          "SingleLineInfilling/Mbpp/470/L2"
+        ],
+        "top_savings": [
+          "SingleLineInfilling/Mbpp/278/L5",
+          "SingleLineInfilling/Mbpp/59/L2",
+          "SingleLineInfilling/Mbpp/98/L3",
+          "SingleLineInfilling/Mbpp/106/L2",
+          "SingleLineInfilling/Mbpp/631/L2",
+          "SingleLineInfilling/Mbpp/140/L2",
+          "SingleLineInfilling/Mbpp/809/L2",
+          "SingleLineInfilling/Mbpp/424/L2",
+          "SingleLineInfilling/Mbpp/560/L2",
+          "SingleLineInfilling/Mbpp/409/L2"
+        ]
+      },
+      "K2_9": {
+        "ci95": [
+          0.7702021485920632,
+          0.918130068701398
+        ],
+        "conclusion": "B较慢",
+        "counts": {
+          "faster": 286,
+          "slower": 104,
+          "tied": 0
+        },
+        "ratio": 0.8405080604244859,
+        "round_case_counts": [
+          {
+            "faster": 277,
+            "slower": 113,
+            "tied": 0
+          },
+          {
+            "faster": 301,
+            "slower": 89,
+            "tied": 0
+          },
+          {
+            "faster": 289,
+            "slower": 101,
+            "tied": 0
+          }
+        ],
+        "round_difference_sd_sec": 16.814545542181698,
+        "round_majorities": [
+          "B较快",
+          "B较快",
+          "B较快"
+        ],
+        "round_ratio": [
+          0.8311308026273152,
+          0.8490526293175852,
+          0.8481895448089577
+        ],
+        "round_saved_sec": [
+          -60.43540743086487,
+          -30.43134398199618,
+          -32.28027881681919
+        ],
+        "round_total_directions": [
+          "B较慢",
+          "B较慢",
+          "B较慢"
+        ],
+        "round_total_same_direction": true,
+        "saved_sec": -41.04901007656008,
+        "three_round_directions": {
+          "B较快": 247,
+          "B较慢": 73,
+          "混合": 70
+        },
+        "top_losses": [
+          "SingleLineInfilling/Mbpp/102/L2",
+          "SingleLineInfilling/Mbpp/271/L2",
+          "SingleLineInfilling/Mbpp/172/L2",
+          "SingleLineInfilling/Mbpp/257/L2",
+          "SingleLineInfilling/Mbpp/111/L2",
+          "SingleLineInfilling/Mbpp/309/L2",
+          "SingleLineInfilling/Mbpp/739/L4",
+          "SingleLineInfilling/Mbpp/222/L2",
+          "SingleLineInfilling/Mbpp/68/L2",
+          "SingleLineInfilling/Mbpp/396/L3"
+        ],
+        "top_savings": [
+          "SingleLineInfilling/Mbpp/103/L6",
+          "SingleLineInfilling/Mbpp/809/L2",
+          "SingleLineInfilling/Mbpp/726/L2",
+          "SingleLineInfilling/Mbpp/283/L3",
+          "SingleLineInfilling/Mbpp/757/L2",
+          "SingleLineInfilling/Mbpp/280/L2",
+          "SingleLineInfilling/Mbpp/75/L2",
+          "SingleLineInfilling/Mbpp/585/L3",
+          "SingleLineInfilling/Mbpp/67/L7",
+          "SingleLineInfilling/Mbpp/251/L2"
+        ]
+      }
+    },
+    "formal_rows": 3510,
+    "head_diagnostic": {
+      "calls": 121,
+      "cases": 16,
+      "segments": {
+        "correction": {
+          "mean_ms": 32.80991480173158,
+          "total_ms": 3969.9996910095215
+        },
+        "threshold": {
+          "mean_ms": 0.047228297480374326,
+          "total_ms": 5.714623995125294
+        }
+      },
+      "zero_head_cases": 0
+    },
+    "methods": {
+      "A_match": {
+        "expansions": 2479,
+        "forwards": 5277,
+        "head_calls": 0,
+        "historical_passed": 302,
+        "median_sec": 0.39635224267840385,
+        "p95_sec": 2.5902836027089466,
+        "round_sec": [
+          356.77636569552124,
+          200.1940636401996,
+          210.91107439342886
+        ],
+        "total_sec": 255.9605012430499
+      },
+      "B_8": {
+        "expansions": 2415,
+        "forwards": 5200,
+        "head_calls": 3456,
+        "historical_passed": 307,
+        "median_sec": 0.4072875344815354,
+        "p95_sec": 2.544631752759838,
+        "round_sec": [
+          357.88295539468527,
+          201.60234553553164,
+          212.63541286531836
+        ],
+        "total_sec": 257.37357126517844
+      },
+      "K2_9": {
+        "expansions": 689,
+        "forwards": 4463,
+        "head_calls": 0,
+        "historical_passed": 309,
+        "median_sec": 0.4495647746759156,
+        "p95_sec": 1.233453211979938,
+        "round_sec": [
+          297.4475479638204,
+          171.17100155353546,
+          180.35513404849917
+        ],
+        "total_sec": 216.32456118861833
+      }
+    },
+    "shared_groups": 1170
+  },
+  "bootstrap": {
+    "samples": 20000,
+    "seed": 42,
+    "unit": "paired full task_id"
+  },
+  "frozen_commit": "7c0043990ba4e661ad88212a341b5323373013d5",
+  "head_diagnostic_pooled": {
+    "calls": 245,
+    "cases": 32,
+    "segments": {
+      "correction": {
+        "mean_ms": 32.27642914129763,
+        "total_ms": 7907.72513961792
+      },
+      "threshold": {
+        "mean_ms": 0.047337404106344495,
+        "total_ms": 11.597664006054401
+      }
+    },
+    "zero_head_cases": 0
+  },
+  "verified_formal_rows": 4986
+}
