@@ -1,0 +1,3249 @@
+{
+  "actual": {
+    "base_tasks_in_population": 164,
+    "branches": 1824,
+    "cases_in_population": 1033,
+    "different_base_tasks_with_flip_across_panels": 9,
+    "distinct_scores": 237,
+    "score_cache_reuses": 1590,
+    "states": 228,
+    "states_with_flip_across_panels": 9,
+    "verified_seed42": 228
+  },
+  "panel_summary": {
+    "disagreement": {
+      "b_decisions": {
+        "accept": {
+          "any_wrong_states": 0,
+          "equal": 108,
+          "four_wrong_states": 0,
+          "repeatable_wrong_states": 0,
+          "states": 27
+        },
+        "defer": {
+          "any_wrong_states": 0,
+          "equal": 20,
+          "four_wrong_states": 0,
+          "repeatable_wrong_states": 0,
+          "states": 5
+        }
+      },
+      "b_right_pair_pct_ci": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0
+      },
+      "b_wrong_pair_pct_ci": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0
+      },
+      "both_fail": {
+        "arm_families": {
+          "assertion_or_test_message": 24,
+          "unclassified_test_or_runtime": 8
+        },
+        "both_fail_all_seeds": [
+          {
+            "base_task_id": "157",
+            "same_output_pairs": 4,
+            "state_id": "B_9:SingleLineInfilling/HumanEval/157/L0:6:2:117"
+          },
+          {
+            "base_task_id": "85",
+            "same_output_pairs": 4,
+            "state_id": "B_9:SingleLineInfilling/HumanEval/85/L0:1:1:53"
+          },
+          {
+            "base_task_id": "93",
+            "same_output_pairs": 4,
+            "state_id": "B_9:SingleLineInfilling/HumanEval/93/L3:5:3:151"
+          },
+          {
+            "base_task_id": "137",
+            "same_output_pairs": 4,
+            "state_id": "B_9:SingleLineInfilling/HumanEval/137/L4:3:1:200"
+          }
+        ],
+        "count": 16,
+        "paired_families": {
+          "assertion_or_test_message + assertion_or_test_message": 12,
+          "same_output": 16,
+          "unclassified_test_or_runtime + unclassified_test_or_runtime": 4
+        }
+      },
+      "commit_minus_defer_pp_ci": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0
+      },
+      "flip_state_pct_ci": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0
+      },
+      "flip_states": 0,
+      "folds": {
+        "0": {
+          "B": {
+            "commit_count": 28,
+            "forwards_per_net_rescue": null,
+            "losses": 0,
+            "mean_forward_delta": 0.0,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 28,
+            "pass_delta_pp": 0.0,
+            "passed": 28,
+            "rescued_forward_mean": null,
+            "total_forward_delta": 0,
+            "total_remaining_forwards": 48,
+            "wins": 0
+          },
+          "always_commit": {
+            "commit_count": 28,
+            "forwards_per_net_rescue": null,
+            "losses": 0,
+            "mean_forward_delta": 0.0,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 28,
+            "pass_delta_pp": 0.0,
+            "passed": 28,
+            "rescued_forward_mean": null,
+            "total_forward_delta": 0,
+            "total_remaining_forwards": 48,
+            "wins": 0
+          },
+          "always_defer": {
+            "commit_count": 0,
+            "forwards_per_net_rescue": null,
+            "losses": 0,
+            "mean_forward_delta": 0.2857142857142857,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 28,
+            "pass_delta_pp": 0.0,
+            "passed": 28,
+            "rescued_forward_mean": null,
+            "total_forward_delta": 8,
+            "total_remaining_forwards": 56,
+            "wins": 0
+          },
+          "p_threshold": {
+            "commit_count": 0,
+            "forwards_per_net_rescue": null,
+            "losses": 0,
+            "mean_forward_delta": 0.2857142857142857,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 28,
+            "pass_delta_pp": 0.0,
+            "passed": 28,
+            "rescued_forward_mean": null,
+            "total_forward_delta": 8,
+            "total_remaining_forwards": 56,
+            "wins": 0
+          },
+          "scores": {
+            "commit_count": 20,
+            "forwards_per_net_rescue": null,
+            "losses": 0,
+            "mean_forward_delta": 0.14285714285714285,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 28,
+            "pass_delta_pp": 0.0,
+            "passed": 28,
+            "rescued_forward_mean": null,
+            "total_forward_delta": 4,
+            "total_remaining_forwards": 52,
+            "wins": 0
+          },
+          "scores_context": {
+            "commit_count": 16,
+            "forwards_per_net_rescue": null,
+            "losses": 0,
+            "mean_forward_delta": 0.14285714285714285,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 28,
+            "pass_delta_pp": 0.0,
+            "passed": 28,
+            "rescued_forward_mean": null,
+            "total_forward_delta": 4,
+            "total_remaining_forwards": 52,
+            "wins": 0
+          }
+        },
+        "1": {
+          "B": {
+            "commit_count": 24,
+            "forwards_per_net_rescue": null,
+            "losses": 0,
+            "mean_forward_delta": 0.0,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 28,
+            "pass_delta_pp": 0.0,
+            "passed": 16,
+            "rescued_forward_mean": null,
+            "total_forward_delta": 0,
+            "total_remaining_forwards": 326,
+            "wins": 0
+          },
+          "always_commit": {
+            "commit_count": 28,
+            "forwards_per_net_rescue": null,
+            "losses": 0,
+            "mean_forward_delta": 0.0,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 28,
+            "pass_delta_pp": 0.0,
+            "passed": 16,
+            "rescued_forward_mean": null,
+            "total_forward_delta": 0,
+            "total_remaining_forwards": 326,
+            "wins": 0
+          },
+          "always_defer": {
+            "commit_count": 0,
+            "forwards_per_net_rescue": null,
+            "losses": 0,
+            "mean_forward_delta": 0.42857142857142855,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 28,
+            "pass_delta_pp": 0.0,
+            "passed": 16,
+            "rescued_forward_mean": null,
+            "total_forward_delta": 12,
+            "total_remaining_forwards": 338,
+            "wins": 0
+          },
+          "p_threshold": {
+            "commit_count": 4,
+            "forwards_per_net_rescue": null,
+            "losses": 0,
+            "mean_forward_delta": 0.42857142857142855,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 28,
+            "pass_delta_pp": 0.0,
+            "passed": 16,
+            "rescued_forward_mean": null,
+            "total_forward_delta": 12,
+            "total_remaining_forwards": 338,
+            "wins": 0
+          },
+          "scores": {
+            "commit_count": 12,
+            "forwards_per_net_rescue": null,
+            "losses": 0,
+            "mean_forward_delta": 0.14285714285714285,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 28,
+            "pass_delta_pp": 0.0,
+            "passed": 16,
+            "rescued_forward_mean": null,
+            "total_forward_delta": 4,
+            "total_remaining_forwards": 330,
+            "wins": 0
+          },
+          "scores_context": {
+            "commit_count": 12,
+            "forwards_per_net_rescue": null,
+            "losses": 0,
+            "mean_forward_delta": 0.2857142857142857,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 28,
+            "pass_delta_pp": 0.0,
+            "passed": 16,
+            "rescued_forward_mean": null,
+            "total_forward_delta": 8,
+            "total_remaining_forwards": 334,
+            "wins": 0
+          }
+        },
+        "2": {
+          "B": {
+            "commit_count": 24,
+            "forwards_per_net_rescue": null,
+            "losses": 0,
+            "mean_forward_delta": 0.0,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 32,
+            "pass_delta_pp": 0.0,
+            "passed": 32,
+            "rescued_forward_mean": null,
+            "total_forward_delta": 0,
+            "total_remaining_forwards": 136,
+            "wins": 0
+          },
+          "always_commit": {
+            "commit_count": 32,
+            "forwards_per_net_rescue": null,
+            "losses": 0,
+            "mean_forward_delta": -0.5,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 32,
+            "pass_delta_pp": 0.0,
+            "passed": 32,
+            "rescued_forward_mean": null,
+            "total_forward_delta": -16,
+            "total_remaining_forwards": 120,
+            "wins": 0
+          },
+          "always_defer": {
+            "commit_count": 0,
+            "forwards_per_net_rescue": null,
+            "losses": 0,
+            "mean_forward_delta": 0.625,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 32,
+            "pass_delta_pp": 0.0,
+            "passed": 32,
+            "rescued_forward_mean": null,
+            "total_forward_delta": 20,
+            "total_remaining_forwards": 156,
+            "wins": 0
+          },
+          "p_threshold": {
+            "commit_count": 8,
+            "forwards_per_net_rescue": null,
+            "losses": 0,
+            "mean_forward_delta": 0.125,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 32,
+            "pass_delta_pp": 0.0,
+            "passed": 32,
+            "rescued_forward_mean": null,
+            "total_forward_delta": 4,
+            "total_remaining_forwards": 140,
+            "wins": 0
+          },
+          "scores": {
+            "commit_count": 28,
+            "forwards_per_net_rescue": null,
+            "losses": 0,
+            "mean_forward_delta": -0.375,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 32,
+            "pass_delta_pp": 0.0,
+            "passed": 32,
+            "rescued_forward_mean": null,
+            "total_forward_delta": -12,
+            "total_remaining_forwards": 124,
+            "wins": 0
+          },
+          "scores_context": {
+            "commit_count": 24,
+            "forwards_per_net_rescue": null,
+            "losses": 0,
+            "mean_forward_delta": -0.375,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 32,
+            "pass_delta_pp": 0.0,
+            "passed": 32,
+            "rescued_forward_mean": null,
+            "total_forward_delta": -12,
+            "total_remaining_forwards": 124,
+            "wins": 0
+          }
+        },
+        "3": {
+          "B": {
+            "commit_count": 32,
+            "forwards_per_net_rescue": null,
+            "losses": 0,
+            "mean_forward_delta": 0.0,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 36,
+            "pass_delta_pp": 0.0,
+            "passed": 36,
+            "rescued_forward_mean": null,
+            "total_forward_delta": 0,
+            "total_remaining_forwards": 118,
+            "wins": 0
+          },
+          "always_commit": {
+            "commit_count": 36,
+            "forwards_per_net_rescue": null,
+            "losses": 0,
+            "mean_forward_delta": -0.16666666666666666,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 36,
+            "pass_delta_pp": 0.0,
+            "passed": 36,
+            "rescued_forward_mean": null,
+            "total_forward_delta": -6,
+            "total_remaining_forwards": 112,
+            "wins": 0
+          },
+          "always_defer": {
+            "commit_count": 0,
+            "forwards_per_net_rescue": null,
+            "losses": 0,
+            "mean_forward_delta": 0.5277777777777778,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 36,
+            "pass_delta_pp": 0.0,
+            "passed": 36,
+            "rescued_forward_mean": null,
+            "total_forward_delta": 19,
+            "total_remaining_forwards": 137,
+            "wins": 0
+          },
+          "p_threshold": {
+            "commit_count": 4,
+            "forwards_per_net_rescue": null,
+            "losses": 0,
+            "mean_forward_delta": 0.3611111111111111,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 36,
+            "pass_delta_pp": 0.0,
+            "passed": 36,
+            "rescued_forward_mean": null,
+            "total_forward_delta": 13,
+            "total_remaining_forwards": 131,
+            "wins": 0
+          },
+          "scores": {
+            "commit_count": 4,
+            "forwards_per_net_rescue": null,
+            "losses": 0,
+            "mean_forward_delta": 0.5277777777777778,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 36,
+            "pass_delta_pp": 0.0,
+            "passed": 36,
+            "rescued_forward_mean": null,
+            "total_forward_delta": 19,
+            "total_remaining_forwards": 137,
+            "wins": 0
+          },
+          "scores_context": {
+            "commit_count": 16,
+            "forwards_per_net_rescue": null,
+            "losses": 0,
+            "mean_forward_delta": 0.1388888888888889,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 36,
+            "pass_delta_pp": 0.0,
+            "passed": 36,
+            "rescued_forward_mean": null,
+            "total_forward_delta": 5,
+            "total_remaining_forwards": 123,
+            "wins": 0
+          }
+        },
+        "4": {
+          "B": {
+            "commit_count": 0,
+            "forwards_per_net_rescue": null,
+            "losses": 0,
+            "mean_forward_delta": 0.0,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 4,
+            "pass_delta_pp": 0.0,
+            "passed": 0,
+            "rescued_forward_mean": null,
+            "total_forward_delta": 0,
+            "total_remaining_forwards": 58,
+            "wins": 0
+          },
+          "always_commit": {
+            "commit_count": 4,
+            "forwards_per_net_rescue": null,
+            "losses": 0,
+            "mean_forward_delta": -6.5,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 4,
+            "pass_delta_pp": 0.0,
+            "passed": 0,
+            "rescued_forward_mean": null,
+            "total_forward_delta": -26,
+            "total_remaining_forwards": 32,
+            "wins": 0
+          },
+          "always_defer": {
+            "commit_count": 0,
+            "forwards_per_net_rescue": null,
+            "losses": 0,
+            "mean_forward_delta": 0.0,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 4,
+            "pass_delta_pp": 0.0,
+            "passed": 0,
+            "rescued_forward_mean": null,
+            "total_forward_delta": 0,
+            "total_remaining_forwards": 58,
+            "wins": 0
+          },
+          "p_threshold": {
+            "commit_count": 4,
+            "forwards_per_net_rescue": null,
+            "losses": 0,
+            "mean_forward_delta": -6.5,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 4,
+            "pass_delta_pp": 0.0,
+            "passed": 0,
+            "rescued_forward_mean": null,
+            "total_forward_delta": -26,
+            "total_remaining_forwards": 32,
+            "wins": 0
+          },
+          "scores": {
+            "commit_count": 4,
+            "forwards_per_net_rescue": null,
+            "losses": 0,
+            "mean_forward_delta": -6.5,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 4,
+            "pass_delta_pp": 0.0,
+            "passed": 0,
+            "rescued_forward_mean": null,
+            "total_forward_delta": -26,
+            "total_remaining_forwards": 32,
+            "wins": 0
+          },
+          "scores_context": {
+            "commit_count": 0,
+            "forwards_per_net_rescue": null,
+            "losses": 0,
+            "mean_forward_delta": 0.0,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 4,
+            "pass_delta_pp": 0.0,
+            "passed": 0,
+            "rescued_forward_mean": null,
+            "total_forward_delta": 0,
+            "total_remaining_forwards": 58,
+            "wins": 0
+          }
+        }
+      },
+      "harmed_forward_delta": {
+        "mean": null,
+        "median": null,
+        "n": 0,
+        "total": 0
+      },
+      "observed_oracle": {
+        "delta_pp_ci": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "rescues": 0,
+        "total_forward_delta": 0
+      },
+      "pair_outcome_pct_ci": {
+        "both_fail": {
+          "ci95": [
+            3.125,
+            25.0
+          ],
+          "mean": 12.5
+        },
+        "both_pass": {
+          "ci95": [
+            75.0,
+            96.875
+          ],
+          "mean": 87.5
+        },
+        "commit_only": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "defer_only": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        }
+      },
+      "pair_outcomes": {
+        "both_fail": 16,
+        "both_pass": 112,
+        "commit_only": 0,
+        "defer_only": 0
+      },
+      "pairs": 128,
+      "policies": {
+        "B": {
+          "commit_count": 108,
+          "forwards_per_net_rescue": null,
+          "losses": 0,
+          "mean_forward_delta": 0.0,
+          "mean_forward_delta_ci": [
+            0.0,
+            0.0
+          ],
+          "net": 0,
+          "net_harmed": 0,
+          "pairs": 128,
+          "pass_delta_pp": 0.0,
+          "pass_delta_pp_ci": [
+            0.0,
+            0.0
+          ],
+          "passed": 112,
+          "rescued_forward_mean": null,
+          "total_forward_delta": 0,
+          "total_remaining_forwards": 686,
+          "wins": 0
+        },
+        "always_commit": {
+          "commit_count": 128,
+          "forwards_per_net_rescue": null,
+          "losses": 0,
+          "mean_forward_delta": -0.375,
+          "mean_forward_delta_ci": [
+            -0.875,
+            0.0
+          ],
+          "net": 0,
+          "net_harmed": 0,
+          "pairs": 128,
+          "pass_delta_pp": 0.0,
+          "pass_delta_pp_ci": [
+            0.0,
+            0.0
+          ],
+          "passed": 112,
+          "rescued_forward_mean": null,
+          "total_forward_delta": -48,
+          "total_remaining_forwards": 638,
+          "wins": 0
+        },
+        "always_defer": {
+          "commit_count": 0,
+          "forwards_per_net_rescue": null,
+          "losses": 0,
+          "mean_forward_delta": 0.4609375,
+          "mean_forward_delta_ci": [
+            0.28125,
+            0.625
+          ],
+          "net": 0,
+          "net_harmed": 0,
+          "pairs": 128,
+          "pass_delta_pp": 0.0,
+          "pass_delta_pp_ci": [
+            0.0,
+            0.0
+          ],
+          "passed": 112,
+          "rescued_forward_mean": null,
+          "total_forward_delta": 59,
+          "total_remaining_forwards": 745,
+          "wins": 0
+        },
+        "p_threshold": {
+          "commit_count": 20,
+          "forwards_per_net_rescue": null,
+          "losses": 0,
+          "mean_forward_delta": 0.0859375,
+          "mean_forward_delta_ci": [
+            -0.484375,
+            0.5390625
+          ],
+          "net": 0,
+          "net_harmed": 0,
+          "pairs": 128,
+          "pass_delta_pp": 0.0,
+          "pass_delta_pp_ci": [
+            0.0,
+            0.0
+          ],
+          "passed": 112,
+          "rescued_forward_mean": null,
+          "total_forward_delta": 11,
+          "total_remaining_forwards": 697,
+          "wins": 0
+        },
+        "scores": {
+          "commit_count": 68,
+          "forwards_per_net_rescue": null,
+          "losses": 0,
+          "mean_forward_delta": -0.0859375,
+          "mean_forward_delta_ci": [
+            -0.6328125,
+            0.328125
+          ],
+          "net": 0,
+          "net_harmed": 0,
+          "pairs": 128,
+          "pass_delta_pp": 0.0,
+          "pass_delta_pp_ci": [
+            0.0,
+            0.0
+          ],
+          "passed": 112,
+          "rescued_forward_mean": null,
+          "total_forward_delta": -11,
+          "total_remaining_forwards": 675,
+          "wins": 0
+        },
+        "scores_context": {
+          "commit_count": 68,
+          "forwards_per_net_rescue": null,
+          "losses": 0,
+          "mean_forward_delta": 0.0390625,
+          "mean_forward_delta_ci": [
+            -0.296875,
+            0.3046875
+          ],
+          "net": 0,
+          "net_harmed": 0,
+          "pairs": 128,
+          "pass_delta_pp": 0.0,
+          "pass_delta_pp_ci": [
+            0.0,
+            0.0
+          ],
+          "passed": 112,
+          "rescued_forward_mean": null,
+          "total_forward_delta": 5,
+          "total_remaining_forwards": 691,
+          "wins": 0
+        }
+      },
+      "rescued_by_original_action": {
+        "accept": {
+          "mean": null,
+          "median": null,
+          "n": 0,
+          "total": 0
+        },
+        "defer": {
+          "mean": null,
+          "median": null,
+          "n": 0,
+          "total": 0
+        }
+      },
+      "rescued_forward_delta": {
+        "mean": null,
+        "mean_ci95": null,
+        "median": null,
+        "n": 0,
+        "total": 0
+      },
+      "state_directions": {
+        "none": 32
+      },
+      "states": 32
+    },
+    "main": {
+      "b_decisions": {
+        "accept": {
+          "any_wrong_states": 0,
+          "equal": 336,
+          "four_wrong_states": 0,
+          "repeatable_wrong_states": 0,
+          "states": 84
+        },
+        "defer": {
+          "any_wrong_states": 1,
+          "equal": 288,
+          "four_wrong_states": 1,
+          "repeatable_wrong_states": 1,
+          "right": 28,
+          "states": 80,
+          "wrong": 4
+        }
+      },
+      "b_right_pair_pct_ci": {
+        "ci95": [
+          1.2195121951219512,
+          7.317073170731708
+        ],
+        "mean": 4.2682926829268295
+      },
+      "b_wrong_pair_pct_ci": {
+        "ci95": [
+          0.0,
+          1.829268292682927
+        ],
+        "mean": 0.6097560975609756
+      },
+      "both_fail": {
+        "arm_families": {
+          "assertion_or_test_message": 156,
+          "name_or_attribute": 12,
+          "other_identifiable_runtime": 20,
+          "syntax_or_indentation": 20,
+          "unclassified_test_or_runtime": 8
+        },
+        "both_fail_all_seeds": [
+          {
+            "base_task_id": "100",
+            "same_output_pairs": 4,
+            "state_id": "B_9:SingleLineInfilling/HumanEval/100/L0:0:1:129"
+          },
+          {
+            "base_task_id": "113",
+            "same_output_pairs": 4,
+            "state_id": "B_9:SingleLineInfilling/HumanEval/113/L3:12:1:223"
+          },
+          {
+            "base_task_id": "122",
+            "same_output_pairs": 4,
+            "state_id": "B_9:SingleLineInfilling/HumanEval/122/L0:0:1:134"
+          },
+          {
+            "base_task_id": "125",
+            "same_output_pairs": 4,
+            "state_id": "B_9:SingleLineInfilling/HumanEval/125/L5:6:1:178"
+          },
+          {
+            "base_task_id": "127",
+            "same_output_pairs": 4,
+            "state_id": "B_9:SingleLineInfilling/HumanEval/127/L13:1:1:347"
+          },
+          {
+            "base_task_id": "130",
+            "same_output_pairs": 0,
+            "state_id": "B_9:SingleLineInfilling/HumanEval/130/L1:1:1:241"
+          },
+          {
+            "base_task_id": "132",
+            "same_output_pairs": 4,
+            "state_id": "B_9:SingleLineInfilling/HumanEval/132/L7:2:1:184"
+          },
+          {
+            "base_task_id": "134",
+            "same_output_pairs": 0,
+            "state_id": "B_9:SingleLineInfilling/HumanEval/134/L1:1:2:137"
+          },
+          {
+            "base_task_id": "138",
+            "same_output_pairs": 4,
+            "state_id": "B_9:SingleLineInfilling/HumanEval/138/L0:4:1:81"
+          },
+          {
+            "base_task_id": "151",
+            "same_output_pairs": 4,
+            "state_id": "B_9:SingleLineInfilling/HumanEval/151/L0:6:1:143"
+          },
+          {
+            "base_task_id": "157",
+            "same_output_pairs": 4,
+            "state_id": "B_9:SingleLineInfilling/HumanEval/157/L0:5:1:113"
+          },
+          {
+            "base_task_id": "158",
+            "same_output_pairs": 4,
+            "state_id": "B_9:SingleLineInfilling/HumanEval/158/L0:4:1:121"
+          },
+          {
+            "base_task_id": "162",
+            "same_output_pairs": 4,
+            "state_id": "B_9:SingleLineInfilling/HumanEval/162/L1:38:1:91"
+          },
+          {
+            "base_task_id": "163",
+            "same_output_pairs": 4,
+            "state_id": "B_9:SingleLineInfilling/HumanEval/163/L1:0:1:115"
+          },
+          {
+            "base_task_id": "33",
+            "same_output_pairs": 4,
+            "state_id": "B_9:SingleLineInfilling/HumanEval/33/L1:7:1:170"
+          },
+          {
+            "base_task_id": "38",
+            "same_output_pairs": 4,
+            "state_id": "B_9:SingleLineInfilling/HumanEval/38/L0:28:1:192"
+          },
+          {
+            "base_task_id": "54",
+            "same_output_pairs": 4,
+            "state_id": "B_9:SingleLineInfilling/HumanEval/54/L0:3:2:142"
+          },
+          {
+            "base_task_id": "64",
+            "same_output_pairs": 4,
+            "state_id": "B_9:SingleLineInfilling/HumanEval/64/L1:3:2:141"
+          },
+          {
+            "base_task_id": "83",
+            "same_output_pairs": 4,
+            "state_id": "B_9:SingleLineInfilling/HumanEval/83/L0:4:1:49"
+          },
+          {
+            "base_task_id": "85",
+            "same_output_pairs": 4,
+            "state_id": "B_9:SingleLineInfilling/HumanEval/85/L0:1:2:54"
+          },
+          {
+            "base_task_id": "86",
+            "same_output_pairs": 4,
+            "state_id": "B_9:SingleLineInfilling/HumanEval/86/L0:3:1:131"
+          },
+          {
+            "base_task_id": "88",
+            "same_output_pairs": 4,
+            "state_id": "B_9:SingleLineInfilling/HumanEval/88/L0:12:1:211"
+          },
+          {
+            "base_task_id": "89",
+            "same_output_pairs": 4,
+            "state_id": "B_9:SingleLineInfilling/HumanEval/89/L4:2:1:131"
+          },
+          {
+            "base_task_id": "91",
+            "same_output_pairs": 2,
+            "state_id": "B_9:SingleLineInfilling/HumanEval/91/L2:6:3:130"
+          },
+          {
+            "base_task_id": "92",
+            "same_output_pairs": 0,
+            "state_id": "B_9:SingleLineInfilling/HumanEval/92/L2:7:1:160"
+          },
+          {
+            "base_task_id": "93",
+            "same_output_pairs": 2,
+            "state_id": "B_9:SingleLineInfilling/HumanEval/93/L1:10:1:129"
+          },
+          {
+            "base_task_id": "99",
+            "same_output_pairs": 4,
+            "state_id": "B_9:SingleLineInfilling/HumanEval/99/L3:1:1:179"
+          }
+        ],
+        "count": 108,
+        "paired_families": {
+          "assertion_or_test_message + assertion_or_test_message": 76,
+          "different_output": 16,
+          "name_or_attribute + name_or_attribute": 4,
+          "name_or_attribute + other_identifiable_runtime": 4,
+          "other_identifiable_runtime + other_identifiable_runtime": 8,
+          "same_output": 92,
+          "syntax_or_indentation + assertion_or_test_message": 4,
+          "syntax_or_indentation + syntax_or_indentation": 8,
+          "unclassified_test_or_runtime + unclassified_test_or_runtime": 4
+        }
+      },
+      "commit_minus_defer_pp_ci": {
+        "ci95": [
+          -7.317073170731708,
+          -0.6097560975609756
+        ],
+        "mean": -3.658536585365854
+      },
+      "flip_state_pct_ci": {
+        "ci95": [
+          1.829268292682927,
+          8.536585365853659
+        ],
+        "mean": 4.878048780487805
+      },
+      "flip_states": 8,
+      "folds": {
+        "0": {
+          "B": {
+            "commit_count": 76,
+            "forwards_per_net_rescue": null,
+            "losses": 0,
+            "mean_forward_delta": 0.0,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 132,
+            "pass_delta_pp": 0.0,
+            "passed": 112,
+            "rescued_forward_mean": null,
+            "total_forward_delta": 0,
+            "total_remaining_forwards": 913,
+            "wins": 0
+          },
+          "always_commit": {
+            "commit_count": 132,
+            "forwards_per_net_rescue": null,
+            "losses": 8,
+            "mean_forward_delta": -2.090909090909091,
+            "net": -8,
+            "net_harmed": 8,
+            "pairs": 132,
+            "pass_delta_pp": -6.0606060606060606,
+            "passed": 104,
+            "rescued_forward_mean": null,
+            "total_forward_delta": -276,
+            "total_remaining_forwards": 637,
+            "wins": 0
+          },
+          "always_defer": {
+            "commit_count": 0,
+            "forwards_per_net_rescue": null,
+            "losses": 0,
+            "mean_forward_delta": 0.42424242424242425,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 132,
+            "pass_delta_pp": 0.0,
+            "passed": 112,
+            "rescued_forward_mean": null,
+            "total_forward_delta": 56,
+            "total_remaining_forwards": 969,
+            "wins": 0
+          },
+          "p_threshold": {
+            "commit_count": 60,
+            "forwards_per_net_rescue": null,
+            "losses": 0,
+            "mean_forward_delta": 0.030303030303030304,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 132,
+            "pass_delta_pp": 0.0,
+            "passed": 112,
+            "rescued_forward_mean": null,
+            "total_forward_delta": 4,
+            "total_remaining_forwards": 917,
+            "wins": 0
+          },
+          "scores": {
+            "commit_count": 28,
+            "forwards_per_net_rescue": null,
+            "losses": 0,
+            "mean_forward_delta": 0.3333333333333333,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 132,
+            "pass_delta_pp": 0.0,
+            "passed": 112,
+            "rescued_forward_mean": null,
+            "total_forward_delta": 44,
+            "total_remaining_forwards": 957,
+            "wins": 0
+          },
+          "scores_context": {
+            "commit_count": 24,
+            "forwards_per_net_rescue": null,
+            "losses": 0,
+            "mean_forward_delta": -1.2045454545454546,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 132,
+            "pass_delta_pp": 0.0,
+            "passed": 112,
+            "rescued_forward_mean": null,
+            "total_forward_delta": -159,
+            "total_remaining_forwards": 754,
+            "wins": 0
+          }
+        },
+        "1": {
+          "B": {
+            "commit_count": 64,
+            "forwards_per_net_rescue": null,
+            "losses": 0,
+            "mean_forward_delta": 0.0,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 132,
+            "pass_delta_pp": 0.0,
+            "passed": 88,
+            "rescued_forward_mean": null,
+            "total_forward_delta": 0,
+            "total_remaining_forwards": 637,
+            "wins": 0
+          },
+          "always_commit": {
+            "commit_count": 132,
+            "forwards_per_net_rescue": -6.5,
+            "losses": 0,
+            "mean_forward_delta": -0.19696969696969696,
+            "net": 4,
+            "net_harmed": -4,
+            "pairs": 132,
+            "pass_delta_pp": 3.0303030303030303,
+            "passed": 92,
+            "rescued_forward_mean": 1.0,
+            "total_forward_delta": -26,
+            "total_remaining_forwards": 611,
+            "wins": 4
+          },
+          "always_defer": {
+            "commit_count": 0,
+            "forwards_per_net_rescue": null,
+            "losses": 0,
+            "mean_forward_delta": 1.2348484848484849,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 132,
+            "pass_delta_pp": 0.0,
+            "passed": 88,
+            "rescued_forward_mean": null,
+            "total_forward_delta": 163,
+            "total_remaining_forwards": 800,
+            "wins": 0
+          },
+          "p_threshold": {
+            "commit_count": 44,
+            "forwards_per_net_rescue": null,
+            "losses": 0,
+            "mean_forward_delta": 0.030303030303030304,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 132,
+            "pass_delta_pp": 0.0,
+            "passed": 88,
+            "rescued_forward_mean": null,
+            "total_forward_delta": 4,
+            "total_remaining_forwards": 641,
+            "wins": 0
+          },
+          "scores": {
+            "commit_count": 36,
+            "forwards_per_net_rescue": null,
+            "losses": 0,
+            "mean_forward_delta": 0.09090909090909091,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 132,
+            "pass_delta_pp": 0.0,
+            "passed": 88,
+            "rescued_forward_mean": null,
+            "total_forward_delta": 12,
+            "total_remaining_forwards": 649,
+            "wins": 0
+          },
+          "scores_context": {
+            "commit_count": 48,
+            "forwards_per_net_rescue": null,
+            "losses": 0,
+            "mean_forward_delta": -0.022727272727272728,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 132,
+            "pass_delta_pp": 0.0,
+            "passed": 88,
+            "rescued_forward_mean": null,
+            "total_forward_delta": -3,
+            "total_remaining_forwards": 634,
+            "wins": 0
+          }
+        },
+        "2": {
+          "B": {
+            "commit_count": 64,
+            "forwards_per_net_rescue": null,
+            "losses": 0,
+            "mean_forward_delta": 0.0,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 132,
+            "pass_delta_pp": 0.0,
+            "passed": 112,
+            "rescued_forward_mean": null,
+            "total_forward_delta": 0,
+            "total_remaining_forwards": 1057,
+            "wins": 0
+          },
+          "always_commit": {
+            "commit_count": 132,
+            "forwards_per_net_rescue": null,
+            "losses": 4,
+            "mean_forward_delta": 0.007575757575757576,
+            "net": -4,
+            "net_harmed": 4,
+            "pairs": 132,
+            "pass_delta_pp": -3.0303030303030303,
+            "passed": 108,
+            "rescued_forward_mean": null,
+            "total_forward_delta": 1,
+            "total_remaining_forwards": 1058,
+            "wins": 0
+          },
+          "always_defer": {
+            "commit_count": 0,
+            "forwards_per_net_rescue": null,
+            "losses": 0,
+            "mean_forward_delta": 0.24242424242424243,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 132,
+            "pass_delta_pp": 0.0,
+            "passed": 112,
+            "rescued_forward_mean": null,
+            "total_forward_delta": 32,
+            "total_remaining_forwards": 1089,
+            "wins": 0
+          },
+          "p_threshold": {
+            "commit_count": 36,
+            "forwards_per_net_rescue": null,
+            "losses": 0,
+            "mean_forward_delta": 0.06060606060606061,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 132,
+            "pass_delta_pp": 0.0,
+            "passed": 112,
+            "rescued_forward_mean": null,
+            "total_forward_delta": 8,
+            "total_remaining_forwards": 1065,
+            "wins": 0
+          },
+          "scores": {
+            "commit_count": 32,
+            "forwards_per_net_rescue": null,
+            "losses": 0,
+            "mean_forward_delta": 0.15151515151515152,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 132,
+            "pass_delta_pp": 0.0,
+            "passed": 112,
+            "rescued_forward_mean": null,
+            "total_forward_delta": 20,
+            "total_remaining_forwards": 1077,
+            "wins": 0
+          },
+          "scores_context": {
+            "commit_count": 40,
+            "forwards_per_net_rescue": null,
+            "losses": 0,
+            "mean_forward_delta": 0.12121212121212122,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 132,
+            "pass_delta_pp": 0.0,
+            "passed": 112,
+            "rescued_forward_mean": null,
+            "total_forward_delta": 16,
+            "total_remaining_forwards": 1073,
+            "wins": 0
+          }
+        },
+        "3": {
+          "B": {
+            "commit_count": 64,
+            "forwards_per_net_rescue": null,
+            "losses": 0,
+            "mean_forward_delta": 0.0,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 132,
+            "pass_delta_pp": 0.0,
+            "passed": 108,
+            "rescued_forward_mean": null,
+            "total_forward_delta": 0,
+            "total_remaining_forwards": 647,
+            "wins": 0
+          },
+          "always_commit": {
+            "commit_count": 132,
+            "forwards_per_net_rescue": null,
+            "losses": 12,
+            "mean_forward_delta": 1.5454545454545454,
+            "net": -12,
+            "net_harmed": 12,
+            "pairs": 132,
+            "pass_delta_pp": -9.090909090909092,
+            "passed": 96,
+            "rescued_forward_mean": null,
+            "total_forward_delta": 204,
+            "total_remaining_forwards": 851,
+            "wins": 0
+          },
+          "always_defer": {
+            "commit_count": 0,
+            "forwards_per_net_rescue": null,
+            "losses": 0,
+            "mean_forward_delta": 0.3333333333333333,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 132,
+            "pass_delta_pp": 0.0,
+            "passed": 108,
+            "rescued_forward_mean": null,
+            "total_forward_delta": 44,
+            "total_remaining_forwards": 691,
+            "wins": 0
+          },
+          "p_threshold": {
+            "commit_count": 44,
+            "forwards_per_net_rescue": null,
+            "losses": 0,
+            "mean_forward_delta": 0.06060606060606061,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 132,
+            "pass_delta_pp": 0.0,
+            "passed": 108,
+            "rescued_forward_mean": null,
+            "total_forward_delta": 8,
+            "total_remaining_forwards": 655,
+            "wins": 0
+          },
+          "scores": {
+            "commit_count": 40,
+            "forwards_per_net_rescue": null,
+            "losses": 0,
+            "mean_forward_delta": 0.12121212121212122,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 132,
+            "pass_delta_pp": 0.0,
+            "passed": 108,
+            "rescued_forward_mean": null,
+            "total_forward_delta": 16,
+            "total_remaining_forwards": 663,
+            "wins": 0
+          },
+          "scores_context": {
+            "commit_count": 52,
+            "forwards_per_net_rescue": null,
+            "losses": 0,
+            "mean_forward_delta": 0.0,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 132,
+            "pass_delta_pp": 0.0,
+            "passed": 108,
+            "rescued_forward_mean": null,
+            "total_forward_delta": 0,
+            "total_remaining_forwards": 647,
+            "wins": 0
+          }
+        },
+        "4": {
+          "B": {
+            "commit_count": 68,
+            "forwards_per_net_rescue": null,
+            "losses": 0,
+            "mean_forward_delta": 0.0,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 128,
+            "pass_delta_pp": 0.0,
+            "passed": 124,
+            "rescued_forward_mean": null,
+            "total_forward_delta": 0,
+            "total_remaining_forwards": 352,
+            "wins": 0
+          },
+          "always_commit": {
+            "commit_count": 128,
+            "forwards_per_net_rescue": null,
+            "losses": 4,
+            "mean_forward_delta": 0.03125,
+            "net": -4,
+            "net_harmed": 4,
+            "pairs": 128,
+            "pass_delta_pp": -3.125,
+            "passed": 120,
+            "rescued_forward_mean": null,
+            "total_forward_delta": 4,
+            "total_remaining_forwards": 356,
+            "wins": 0
+          },
+          "always_defer": {
+            "commit_count": 0,
+            "forwards_per_net_rescue": null,
+            "losses": 0,
+            "mean_forward_delta": 0.25,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 128,
+            "pass_delta_pp": 0.0,
+            "passed": 124,
+            "rescued_forward_mean": null,
+            "total_forward_delta": 32,
+            "total_remaining_forwards": 384,
+            "wins": 0
+          },
+          "p_threshold": {
+            "commit_count": 52,
+            "forwards_per_net_rescue": null,
+            "losses": 0,
+            "mean_forward_delta": 0.03125,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 128,
+            "pass_delta_pp": 0.0,
+            "passed": 124,
+            "rescued_forward_mean": null,
+            "total_forward_delta": 4,
+            "total_remaining_forwards": 356,
+            "wins": 0
+          },
+          "scores": {
+            "commit_count": 48,
+            "forwards_per_net_rescue": null,
+            "losses": 0,
+            "mean_forward_delta": 0.0625,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 128,
+            "pass_delta_pp": 0.0,
+            "passed": 124,
+            "rescued_forward_mean": null,
+            "total_forward_delta": 8,
+            "total_remaining_forwards": 360,
+            "wins": 0
+          },
+          "scores_context": {
+            "commit_count": 48,
+            "forwards_per_net_rescue": null,
+            "losses": 0,
+            "mean_forward_delta": 0.0,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 128,
+            "pass_delta_pp": 0.0,
+            "passed": 124,
+            "rescued_forward_mean": null,
+            "total_forward_delta": 0,
+            "total_remaining_forwards": 352,
+            "wins": 0
+          }
+        }
+      },
+      "harmed_forward_delta": {
+        "mean": 7.25,
+        "median": 0.0,
+        "n": 28,
+        "total": 203
+      },
+      "observed_oracle": {
+        "delta_pp_ci": {
+          "ci95": [
+            0.0,
+            1.829268292682927
+          ],
+          "mean": 0.6097560975609756
+        },
+        "rescues": 4,
+        "total_forward_delta": 4
+      },
+      "pair_outcome_pct_ci": {
+        "both_fail": {
+          "ci95": [
+            10.975609756097562,
+            21.951219512195124
+          ],
+          "mean": 16.463414634146343
+        },
+        "both_pass": {
+          "ci95": [
+            72.5609756097561,
+            84.7560975609756
+          ],
+          "mean": 78.65853658536585
+        },
+        "commit_only": {
+          "ci95": [
+            0.0,
+            1.829268292682927
+          ],
+          "mean": 0.6097560975609756
+        },
+        "defer_only": {
+          "ci95": [
+            1.2195121951219512,
+            7.317073170731708
+          ],
+          "mean": 4.2682926829268295
+        }
+      },
+      "pair_outcomes": {
+        "both_fail": 108,
+        "both_pass": 516,
+        "commit_only": 4,
+        "defer_only": 28
+      },
+      "pairs": 656,
+      "policies": {
+        "B": {
+          "commit_count": 336,
+          "forwards_per_net_rescue": null,
+          "losses": 0,
+          "mean_forward_delta": 0.0,
+          "mean_forward_delta_ci": [
+            0.0,
+            0.0
+          ],
+          "net": 0,
+          "net_harmed": 0,
+          "pairs": 656,
+          "pass_delta_pp": 0.0,
+          "pass_delta_pp_ci": [
+            0.0,
+            0.0
+          ],
+          "passed": 544,
+          "rescued_forward_mean": null,
+          "total_forward_delta": 0,
+          "total_remaining_forwards": 3606,
+          "wins": 0
+        },
+        "always_commit": {
+          "commit_count": 656,
+          "forwards_per_net_rescue": null,
+          "losses": 28,
+          "mean_forward_delta": -0.14176829268292682,
+          "mean_forward_delta_ci": [
+            -1.0823551829268292,
+            0.847599085365853
+          ],
+          "net": -24,
+          "net_harmed": 24,
+          "pairs": 656,
+          "pass_delta_pp": -3.6585365853658534,
+          "pass_delta_pp_ci": [
+            -7.317073170731708,
+            -0.6097560975609756
+          ],
+          "passed": 520,
+          "rescued_forward_mean": 1.0,
+          "total_forward_delta": -93,
+          "total_remaining_forwards": 3513,
+          "wins": 4
+        },
+        "always_defer": {
+          "commit_count": 0,
+          "forwards_per_net_rescue": null,
+          "losses": 0,
+          "mean_forward_delta": 0.49847560975609756,
+          "mean_forward_delta_ci": [
+            0.24695121951219512,
+            0.9314024390243902
+          ],
+          "net": 0,
+          "net_harmed": 0,
+          "pairs": 656,
+          "pass_delta_pp": 0.0,
+          "pass_delta_pp_ci": [
+            0.0,
+            0.0
+          ],
+          "passed": 544,
+          "rescued_forward_mean": null,
+          "total_forward_delta": 327,
+          "total_remaining_forwards": 3933,
+          "wins": 0
+        },
+        "p_threshold": {
+          "commit_count": 236,
+          "forwards_per_net_rescue": null,
+          "losses": 0,
+          "mean_forward_delta": 0.042682926829268296,
+          "mean_forward_delta_ci": [
+            0.012195121951219513,
+            0.07926829268292683
+          ],
+          "net": 0,
+          "net_harmed": 0,
+          "pairs": 656,
+          "pass_delta_pp": 0.0,
+          "pass_delta_pp_ci": [
+            0.0,
+            0.0
+          ],
+          "passed": 544,
+          "rescued_forward_mean": null,
+          "total_forward_delta": 28,
+          "total_remaining_forwards": 3634,
+          "wins": 0
+        },
+        "scores": {
+          "commit_count": 184,
+          "forwards_per_net_rescue": null,
+          "losses": 0,
+          "mean_forward_delta": 0.1524390243902439,
+          "mean_forward_delta_ci": [
+            0.07926829268292683,
+            0.22560975609756098
+          ],
+          "net": 0,
+          "net_harmed": 0,
+          "pairs": 656,
+          "pass_delta_pp": 0.0,
+          "pass_delta_pp_ci": [
+            0.0,
+            0.0
+          ],
+          "passed": 544,
+          "rescued_forward_mean": null,
+          "total_forward_delta": 100,
+          "total_remaining_forwards": 3706,
+          "wins": 0
+        },
+        "scores_context": {
+          "commit_count": 212,
+          "forwards_per_net_rescue": null,
+          "losses": 0,
+          "mean_forward_delta": -0.2225609756097561,
+          "mean_forward_delta_ci": [
+            -0.8902820121951219,
+            0.13871951219512196
+          ],
+          "net": 0,
+          "net_harmed": 0,
+          "pairs": 656,
+          "pass_delta_pp": 0.0,
+          "pass_delta_pp_ci": [
+            0.0,
+            0.0
+          ],
+          "passed": 544,
+          "rescued_forward_mean": null,
+          "total_forward_delta": -146,
+          "total_remaining_forwards": 3460,
+          "wins": 0
+        }
+      },
+      "rescued_by_original_action": {
+        "accept": {
+          "mean": null,
+          "median": null,
+          "n": 0,
+          "total": 0
+        },
+        "defer": {
+          "mean": 1.0,
+          "median": 1.0,
+          "n": 4,
+          "total": 4
+        }
+      },
+      "rescued_forward_delta": {
+        "mean": 1.0,
+        "mean_ci95": [
+          1.0,
+          1.0
+        ],
+        "median": 1.0,
+        "n": 4,
+        "total": 4
+      },
+      "state_directions": {
+        "none": 156,
+        "stable": 8
+      },
+      "states": 164
+    },
+    "same_near_threshold": {
+      "b_decisions": {
+        "accept": {
+          "any_wrong_states": 0,
+          "equal": 40,
+          "four_wrong_states": 0,
+          "repeatable_wrong_states": 0,
+          "states": 10
+        },
+        "defer": {
+          "any_wrong_states": 1,
+          "equal": 86,
+          "four_wrong_states": 0,
+          "repeatable_wrong_states": 0,
+          "right": 1,
+          "states": 22,
+          "wrong": 1
+        }
+      },
+      "b_right_pair_pct_ci": {
+        "ci95": [
+          0.0,
+          2.34375
+        ],
+        "mean": 0.78125
+      },
+      "b_wrong_pair_pct_ci": {
+        "ci95": [
+          0.0,
+          2.34375
+        ],
+        "mean": 0.78125
+      },
+      "both_fail": {
+        "arm_families": {
+          "assertion_or_test_message": 32,
+          "other_identifiable_runtime": 8,
+          "unclassified_test_or_runtime": 4
+        },
+        "both_fail_all_seeds": [
+          {
+            "base_task_id": "103",
+            "same_output_pairs": 4,
+            "state_id": "B_9:SingleLineInfilling/HumanEval/103/L5:1:1:183"
+          },
+          {
+            "base_task_id": "38",
+            "same_output_pairs": 0,
+            "state_id": "B_9:SingleLineInfilling/HumanEval/38/L0:31:1:195"
+          },
+          {
+            "base_task_id": "33",
+            "same_output_pairs": 3,
+            "state_id": "B_9:SingleLineInfilling/HumanEval/33/L1:2:3:157"
+          },
+          {
+            "base_task_id": "102",
+            "same_output_pairs": 4,
+            "state_id": "B_9:SingleLineInfilling/HumanEval/102/L1:0:2:103"
+          },
+          {
+            "base_task_id": "70",
+            "same_output_pairs": 4,
+            "state_id": "B_9:SingleLineInfilling/HumanEval/70/L2:10:1:146"
+          }
+        ],
+        "count": 22,
+        "paired_families": {
+          "assertion_or_test_message + assertion_or_test_message": 16,
+          "different_output": 7,
+          "other_identifiable_runtime + other_identifiable_runtime": 4,
+          "same_output": 15,
+          "unclassified_test_or_runtime + unclassified_test_or_runtime": 2
+        }
+      },
+      "commit_minus_defer_pp_ci": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0
+      },
+      "flip_state_pct_ci": {
+        "ci95": [
+          0.0,
+          9.375
+        ],
+        "mean": 3.125
+      },
+      "flip_states": 1,
+      "folds": {
+        "0": {
+          "B": {
+            "commit_count": 12,
+            "forwards_per_net_rescue": null,
+            "losses": 0,
+            "mean_forward_delta": 0.0,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 16,
+            "pass_delta_pp": 0.0,
+            "passed": 16,
+            "rescued_forward_mean": null,
+            "total_forward_delta": 0,
+            "total_remaining_forwards": 44,
+            "wins": 0
+          },
+          "always_commit": {
+            "commit_count": 16,
+            "forwards_per_net_rescue": null,
+            "losses": 0,
+            "mean_forward_delta": -0.25,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 16,
+            "pass_delta_pp": 0.0,
+            "passed": 16,
+            "rescued_forward_mean": null,
+            "total_forward_delta": -4,
+            "total_remaining_forwards": 40,
+            "wins": 0
+          },
+          "always_defer": {
+            "commit_count": 0,
+            "forwards_per_net_rescue": null,
+            "losses": 0,
+            "mean_forward_delta": 0.0,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 16,
+            "pass_delta_pp": 0.0,
+            "passed": 16,
+            "rescued_forward_mean": null,
+            "total_forward_delta": 0,
+            "total_remaining_forwards": 44,
+            "wins": 0
+          },
+          "p_threshold": {
+            "commit_count": 12,
+            "forwards_per_net_rescue": null,
+            "losses": 0,
+            "mean_forward_delta": 0.0,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 16,
+            "pass_delta_pp": 0.0,
+            "passed": 16,
+            "rescued_forward_mean": null,
+            "total_forward_delta": 0,
+            "total_remaining_forwards": 44,
+            "wins": 0
+          },
+          "scores": {
+            "commit_count": 12,
+            "forwards_per_net_rescue": null,
+            "losses": 0,
+            "mean_forward_delta": 0.0,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 16,
+            "pass_delta_pp": 0.0,
+            "passed": 16,
+            "rescued_forward_mean": null,
+            "total_forward_delta": 0,
+            "total_remaining_forwards": 44,
+            "wins": 0
+          },
+          "scores_context": {
+            "commit_count": 12,
+            "forwards_per_net_rescue": null,
+            "losses": 0,
+            "mean_forward_delta": -0.25,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 16,
+            "pass_delta_pp": 0.0,
+            "passed": 16,
+            "rescued_forward_mean": null,
+            "total_forward_delta": -4,
+            "total_remaining_forwards": 40,
+            "wins": 0
+          }
+        },
+        "1": {
+          "B": {
+            "commit_count": 12,
+            "forwards_per_net_rescue": null,
+            "losses": 0,
+            "mean_forward_delta": 0.0,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 24,
+            "pass_delta_pp": 0.0,
+            "passed": 16,
+            "rescued_forward_mean": null,
+            "total_forward_delta": 0,
+            "total_remaining_forwards": 161,
+            "wins": 0
+          },
+          "always_commit": {
+            "commit_count": 24,
+            "forwards_per_net_rescue": null,
+            "losses": 0,
+            "mean_forward_delta": 0.6666666666666666,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 24,
+            "pass_delta_pp": 0.0,
+            "passed": 16,
+            "rescued_forward_mean": null,
+            "total_forward_delta": 16,
+            "total_remaining_forwards": 177,
+            "wins": 0
+          },
+          "always_defer": {
+            "commit_count": 0,
+            "forwards_per_net_rescue": null,
+            "losses": 0,
+            "mean_forward_delta": 2.2083333333333335,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 24,
+            "pass_delta_pp": 0.0,
+            "passed": 16,
+            "rescued_forward_mean": null,
+            "total_forward_delta": 53,
+            "total_remaining_forwards": 214,
+            "wins": 0
+          },
+          "p_threshold": {
+            "commit_count": 12,
+            "forwards_per_net_rescue": null,
+            "losses": 0,
+            "mean_forward_delta": 0.0,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 24,
+            "pass_delta_pp": 0.0,
+            "passed": 16,
+            "rescued_forward_mean": null,
+            "total_forward_delta": 0,
+            "total_remaining_forwards": 161,
+            "wins": 0
+          },
+          "scores": {
+            "commit_count": 20,
+            "forwards_per_net_rescue": null,
+            "losses": 0,
+            "mean_forward_delta": 0.6666666666666666,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 24,
+            "pass_delta_pp": 0.0,
+            "passed": 16,
+            "rescued_forward_mean": null,
+            "total_forward_delta": 16,
+            "total_remaining_forwards": 177,
+            "wins": 0
+          },
+          "scores_context": {
+            "commit_count": 24,
+            "forwards_per_net_rescue": null,
+            "losses": 0,
+            "mean_forward_delta": 0.6666666666666666,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 24,
+            "pass_delta_pp": 0.0,
+            "passed": 16,
+            "rescued_forward_mean": null,
+            "total_forward_delta": 16,
+            "total_remaining_forwards": 177,
+            "wins": 0
+          }
+        },
+        "2": {
+          "B": {
+            "commit_count": 8,
+            "forwards_per_net_rescue": null,
+            "losses": 0,
+            "mean_forward_delta": 0.0,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 32,
+            "pass_delta_pp": 0.0,
+            "passed": 25,
+            "rescued_forward_mean": null,
+            "total_forward_delta": 0,
+            "total_remaining_forwards": 183,
+            "wins": 0
+          },
+          "always_commit": {
+            "commit_count": 32,
+            "forwards_per_net_rescue": null,
+            "losses": 1,
+            "mean_forward_delta": -0.625,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 32,
+            "pass_delta_pp": 0.0,
+            "passed": 25,
+            "rescued_forward_mean": 7.0,
+            "total_forward_delta": -20,
+            "total_remaining_forwards": 163,
+            "wins": 1
+          },
+          "always_defer": {
+            "commit_count": 0,
+            "forwards_per_net_rescue": null,
+            "losses": 0,
+            "mean_forward_delta": 0.25,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 32,
+            "pass_delta_pp": 0.0,
+            "passed": 25,
+            "rescued_forward_mean": null,
+            "total_forward_delta": 8,
+            "total_remaining_forwards": 191,
+            "wins": 0
+          },
+          "p_threshold": {
+            "commit_count": 8,
+            "forwards_per_net_rescue": null,
+            "losses": 0,
+            "mean_forward_delta": 0.0,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 32,
+            "pass_delta_pp": 0.0,
+            "passed": 25,
+            "rescued_forward_mean": null,
+            "total_forward_delta": 0,
+            "total_remaining_forwards": 183,
+            "wins": 0
+          },
+          "scores": {
+            "commit_count": 32,
+            "forwards_per_net_rescue": null,
+            "losses": 1,
+            "mean_forward_delta": -0.625,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 32,
+            "pass_delta_pp": 0.0,
+            "passed": 25,
+            "rescued_forward_mean": 7.0,
+            "total_forward_delta": -20,
+            "total_remaining_forwards": 163,
+            "wins": 1
+          },
+          "scores_context": {
+            "commit_count": 32,
+            "forwards_per_net_rescue": null,
+            "losses": 1,
+            "mean_forward_delta": -0.625,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 32,
+            "pass_delta_pp": 0.0,
+            "passed": 25,
+            "rescued_forward_mean": 7.0,
+            "total_forward_delta": -20,
+            "total_remaining_forwards": 163,
+            "wins": 1
+          }
+        },
+        "3": {
+          "B": {
+            "commit_count": 0,
+            "forwards_per_net_rescue": null,
+            "losses": 0,
+            "mean_forward_delta": 0.0,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 20,
+            "pass_delta_pp": 0.0,
+            "passed": 16,
+            "rescued_forward_mean": null,
+            "total_forward_delta": 0,
+            "total_remaining_forwards": 40,
+            "wins": 0
+          },
+          "always_commit": {
+            "commit_count": 20,
+            "forwards_per_net_rescue": null,
+            "losses": 0,
+            "mean_forward_delta": -0.6,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 20,
+            "pass_delta_pp": 0.0,
+            "passed": 16,
+            "rescued_forward_mean": null,
+            "total_forward_delta": -12,
+            "total_remaining_forwards": 28,
+            "wins": 0
+          },
+          "always_defer": {
+            "commit_count": 0,
+            "forwards_per_net_rescue": null,
+            "losses": 0,
+            "mean_forward_delta": 0.0,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 20,
+            "pass_delta_pp": 0.0,
+            "passed": 16,
+            "rescued_forward_mean": null,
+            "total_forward_delta": 0,
+            "total_remaining_forwards": 40,
+            "wins": 0
+          },
+          "p_threshold": {
+            "commit_count": 0,
+            "forwards_per_net_rescue": null,
+            "losses": 0,
+            "mean_forward_delta": 0.0,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 20,
+            "pass_delta_pp": 0.0,
+            "passed": 16,
+            "rescued_forward_mean": null,
+            "total_forward_delta": 0,
+            "total_remaining_forwards": 40,
+            "wins": 0
+          },
+          "scores": {
+            "commit_count": 12,
+            "forwards_per_net_rescue": null,
+            "losses": 0,
+            "mean_forward_delta": -0.2,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 20,
+            "pass_delta_pp": 0.0,
+            "passed": 16,
+            "rescued_forward_mean": null,
+            "total_forward_delta": -4,
+            "total_remaining_forwards": 36,
+            "wins": 0
+          },
+          "scores_context": {
+            "commit_count": 12,
+            "forwards_per_net_rescue": null,
+            "losses": 0,
+            "mean_forward_delta": -0.2,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 20,
+            "pass_delta_pp": 0.0,
+            "passed": 16,
+            "rescued_forward_mean": null,
+            "total_forward_delta": -4,
+            "total_remaining_forwards": 36,
+            "wins": 0
+          }
+        },
+        "4": {
+          "B": {
+            "commit_count": 8,
+            "forwards_per_net_rescue": null,
+            "losses": 0,
+            "mean_forward_delta": 0.0,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 36,
+            "pass_delta_pp": 0.0,
+            "passed": 32,
+            "rescued_forward_mean": null,
+            "total_forward_delta": 0,
+            "total_remaining_forwards": 136,
+            "wins": 0
+          },
+          "always_commit": {
+            "commit_count": 36,
+            "forwards_per_net_rescue": null,
+            "losses": 0,
+            "mean_forward_delta": -0.6666666666666666,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 36,
+            "pass_delta_pp": 0.0,
+            "passed": 32,
+            "rescued_forward_mean": null,
+            "total_forward_delta": -24,
+            "total_remaining_forwards": 112,
+            "wins": 0
+          },
+          "always_defer": {
+            "commit_count": 0,
+            "forwards_per_net_rescue": null,
+            "losses": 0,
+            "mean_forward_delta": 0.2222222222222222,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 36,
+            "pass_delta_pp": 0.0,
+            "passed": 32,
+            "rescued_forward_mean": null,
+            "total_forward_delta": 8,
+            "total_remaining_forwards": 144,
+            "wins": 0
+          },
+          "p_threshold": {
+            "commit_count": 8,
+            "forwards_per_net_rescue": null,
+            "losses": 0,
+            "mean_forward_delta": 0.0,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 36,
+            "pass_delta_pp": 0.0,
+            "passed": 32,
+            "rescued_forward_mean": null,
+            "total_forward_delta": 0,
+            "total_remaining_forwards": 136,
+            "wins": 0
+          },
+          "scores": {
+            "commit_count": 36,
+            "forwards_per_net_rescue": null,
+            "losses": 0,
+            "mean_forward_delta": -0.6666666666666666,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 36,
+            "pass_delta_pp": 0.0,
+            "passed": 32,
+            "rescued_forward_mean": null,
+            "total_forward_delta": -24,
+            "total_remaining_forwards": 112,
+            "wins": 0
+          },
+          "scores_context": {
+            "commit_count": 32,
+            "forwards_per_net_rescue": null,
+            "losses": 0,
+            "mean_forward_delta": -0.5555555555555556,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 36,
+            "pass_delta_pp": 0.0,
+            "passed": 32,
+            "rescued_forward_mean": null,
+            "total_forward_delta": -20,
+            "total_remaining_forwards": 116,
+            "wins": 0
+          }
+        }
+      },
+      "harmed_forward_delta": {
+        "mean": -8.0,
+        "median": -8.0,
+        "n": 1,
+        "total": -8
+      },
+      "observed_oracle": {
+        "delta_pp_ci": {
+          "ci95": [
+            0.0,
+            2.34375
+          ],
+          "mean": 0.78125
+        },
+        "rescues": 1,
+        "total_forward_delta": 7
+      },
+      "pair_outcome_pct_ci": {
+        "both_fail": {
+          "ci95": [
+            6.25,
+            31.25
+          ],
+          "mean": 17.1875
+        },
+        "both_pass": {
+          "ci95": [
+            65.625,
+            93.75
+          ],
+          "mean": 81.25
+        },
+        "commit_only": {
+          "ci95": [
+            0.0,
+            2.34375
+          ],
+          "mean": 0.78125
+        },
+        "defer_only": {
+          "ci95": [
+            0.0,
+            2.34375
+          ],
+          "mean": 0.78125
+        }
+      },
+      "pair_outcomes": {
+        "both_fail": 22,
+        "both_pass": 104,
+        "commit_only": 1,
+        "defer_only": 1
+      },
+      "pairs": 128,
+      "policies": {
+        "B": {
+          "commit_count": 40,
+          "forwards_per_net_rescue": null,
+          "losses": 0,
+          "mean_forward_delta": 0.0,
+          "mean_forward_delta_ci": [
+            0.0,
+            0.0
+          ],
+          "net": 0,
+          "net_harmed": 0,
+          "pairs": 128,
+          "pass_delta_pp": 0.0,
+          "pass_delta_pp_ci": [
+            0.0,
+            0.0
+          ],
+          "passed": 105,
+          "rescued_forward_mean": null,
+          "total_forward_delta": 0,
+          "total_remaining_forwards": 564,
+          "wins": 0
+        },
+        "always_commit": {
+          "commit_count": 128,
+          "forwards_per_net_rescue": null,
+          "losses": 1,
+          "mean_forward_delta": -0.34375,
+          "mean_forward_delta_ci": [
+            -0.625,
+            0.0
+          ],
+          "net": 0,
+          "net_harmed": 0,
+          "pairs": 128,
+          "pass_delta_pp": 0.0,
+          "pass_delta_pp_ci": [
+            0.0,
+            0.0
+          ],
+          "passed": 105,
+          "rescued_forward_mean": 7.0,
+          "total_forward_delta": -44,
+          "total_remaining_forwards": 520,
+          "wins": 1
+        },
+        "always_defer": {
+          "commit_count": 0,
+          "forwards_per_net_rescue": null,
+          "losses": 0,
+          "mean_forward_delta": 0.5390625,
+          "mean_forward_delta_ci": [
+            0.09375,
+            1.2578125
+          ],
+          "net": 0,
+          "net_harmed": 0,
+          "pairs": 128,
+          "pass_delta_pp": 0.0,
+          "pass_delta_pp_ci": [
+            0.0,
+            0.0
+          ],
+          "passed": 105,
+          "rescued_forward_mean": null,
+          "total_forward_delta": 69,
+          "total_remaining_forwards": 633,
+          "wins": 0
+        },
+        "p_threshold": {
+          "commit_count": 40,
+          "forwards_per_net_rescue": null,
+          "losses": 0,
+          "mean_forward_delta": 0.0,
+          "mean_forward_delta_ci": [
+            0.0,
+            0.0
+          ],
+          "net": 0,
+          "net_harmed": 0,
+          "pairs": 128,
+          "pass_delta_pp": 0.0,
+          "pass_delta_pp_ci": [
+            0.0,
+            0.0
+          ],
+          "passed": 105,
+          "rescued_forward_mean": null,
+          "total_forward_delta": 0,
+          "total_remaining_forwards": 564,
+          "wins": 0
+        },
+        "scores": {
+          "commit_count": 112,
+          "forwards_per_net_rescue": null,
+          "losses": 1,
+          "mean_forward_delta": -0.25,
+          "mean_forward_delta_ci": [
+            -0.53125,
+            0.09375
+          ],
+          "net": 0,
+          "net_harmed": 0,
+          "pairs": 128,
+          "pass_delta_pp": 0.0,
+          "pass_delta_pp_ci": [
+            0.0,
+            0.0
+          ],
+          "passed": 105,
+          "rescued_forward_mean": 7.0,
+          "total_forward_delta": -32,
+          "total_remaining_forwards": 532,
+          "wins": 1
+        },
+        "scores_context": {
+          "commit_count": 112,
+          "forwards_per_net_rescue": null,
+          "losses": 1,
+          "mean_forward_delta": -0.25,
+          "mean_forward_delta_ci": [
+            -0.53125,
+            0.09375
+          ],
+          "net": 0,
+          "net_harmed": 0,
+          "pairs": 128,
+          "pass_delta_pp": 0.0,
+          "pass_delta_pp_ci": [
+            0.0,
+            0.0
+          ],
+          "passed": 105,
+          "rescued_forward_mean": 7.0,
+          "total_forward_delta": -32,
+          "total_remaining_forwards": 532,
+          "wins": 1
+        }
+      },
+      "rescued_by_original_action": {
+        "accept": {
+          "mean": null,
+          "median": null,
+          "n": 0,
+          "total": 0
+        },
+        "defer": {
+          "mean": 7.0,
+          "median": 7.0,
+          "n": 1,
+          "total": 7
+        }
+      },
+      "rescued_forward_delta": {
+        "mean": 7.0,
+        "mean_ci95": [
+          7.0,
+          7.0
+        ],
+        "median": 7.0,
+        "n": 1,
+        "total": 7
+      },
+      "state_directions": {
+        "both_directions": 1,
+        "none": 31
+      },
+      "states": 32
+    },
+    "targeted": {
+      "b_decisions": {
+        "accept": {
+          "any_wrong_states": 0,
+          "equal": 148,
+          "four_wrong_states": 0,
+          "repeatable_wrong_states": 0,
+          "states": 37
+        },
+        "defer": {
+          "any_wrong_states": 1,
+          "equal": 106,
+          "four_wrong_states": 0,
+          "repeatable_wrong_states": 0,
+          "right": 1,
+          "states": 27,
+          "wrong": 1
+        }
+      },
+      "b_right_pair_pct_ci": {
+        "ci95": [
+          0.0,
+          1.171875
+        ],
+        "mean": 0.390625
+      },
+      "b_wrong_pair_pct_ci": {
+        "ci95": [
+          0.0,
+          1.171875
+        ],
+        "mean": 0.390625
+      },
+      "both_fail": {
+        "arm_families": {
+          "assertion_or_test_message": 56,
+          "other_identifiable_runtime": 8,
+          "unclassified_test_or_runtime": 12
+        },
+        "both_fail_all_seeds": [
+          {
+            "base_task_id": "157",
+            "same_output_pairs": 4,
+            "state_id": "B_9:SingleLineInfilling/HumanEval/157/L0:6:2:117"
+          },
+          {
+            "base_task_id": "85",
+            "same_output_pairs": 4,
+            "state_id": "B_9:SingleLineInfilling/HumanEval/85/L0:1:1:53"
+          },
+          {
+            "base_task_id": "93",
+            "same_output_pairs": 4,
+            "state_id": "B_9:SingleLineInfilling/HumanEval/93/L3:5:3:151"
+          },
+          {
+            "base_task_id": "137",
+            "same_output_pairs": 4,
+            "state_id": "B_9:SingleLineInfilling/HumanEval/137/L4:3:1:200"
+          },
+          {
+            "base_task_id": "103",
+            "same_output_pairs": 4,
+            "state_id": "B_9:SingleLineInfilling/HumanEval/103/L5:1:1:183"
+          },
+          {
+            "base_task_id": "38",
+            "same_output_pairs": 0,
+            "state_id": "B_9:SingleLineInfilling/HumanEval/38/L0:31:1:195"
+          },
+          {
+            "base_task_id": "33",
+            "same_output_pairs": 3,
+            "state_id": "B_9:SingleLineInfilling/HumanEval/33/L1:2:3:157"
+          },
+          {
+            "base_task_id": "102",
+            "same_output_pairs": 4,
+            "state_id": "B_9:SingleLineInfilling/HumanEval/102/L1:0:2:103"
+          },
+          {
+            "base_task_id": "70",
+            "same_output_pairs": 4,
+            "state_id": "B_9:SingleLineInfilling/HumanEval/70/L2:10:1:146"
+          }
+        ],
+        "count": 38,
+        "paired_families": {
+          "assertion_or_test_message + assertion_or_test_message": 28,
+          "different_output": 7,
+          "other_identifiable_runtime + other_identifiable_runtime": 4,
+          "same_output": 31,
+          "unclassified_test_or_runtime + unclassified_test_or_runtime": 6
+        }
+      },
+      "commit_minus_defer_pp_ci": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0
+      },
+      "flip_state_pct_ci": {
+        "ci95": [
+          0.0,
+          4.6875
+        ],
+        "mean": 1.5625
+      },
+      "flip_states": 1,
+      "folds": {
+        "0": {
+          "B": {
+            "commit_count": 40,
+            "forwards_per_net_rescue": null,
+            "losses": 0,
+            "mean_forward_delta": 0.0,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 44,
+            "pass_delta_pp": 0.0,
+            "passed": 44,
+            "rescued_forward_mean": null,
+            "total_forward_delta": 0,
+            "total_remaining_forwards": 92,
+            "wins": 0
+          },
+          "always_commit": {
+            "commit_count": 44,
+            "forwards_per_net_rescue": null,
+            "losses": 0,
+            "mean_forward_delta": -0.09090909090909091,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 44,
+            "pass_delta_pp": 0.0,
+            "passed": 44,
+            "rescued_forward_mean": null,
+            "total_forward_delta": -4,
+            "total_remaining_forwards": 88,
+            "wins": 0
+          },
+          "always_defer": {
+            "commit_count": 0,
+            "forwards_per_net_rescue": null,
+            "losses": 0,
+            "mean_forward_delta": 0.18181818181818182,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 44,
+            "pass_delta_pp": 0.0,
+            "passed": 44,
+            "rescued_forward_mean": null,
+            "total_forward_delta": 8,
+            "total_remaining_forwards": 100,
+            "wins": 0
+          },
+          "p_threshold": {
+            "commit_count": 12,
+            "forwards_per_net_rescue": null,
+            "losses": 0,
+            "mean_forward_delta": 0.18181818181818182,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 44,
+            "pass_delta_pp": 0.0,
+            "passed": 44,
+            "rescued_forward_mean": null,
+            "total_forward_delta": 8,
+            "total_remaining_forwards": 100,
+            "wins": 0
+          },
+          "scores": {
+            "commit_count": 32,
+            "forwards_per_net_rescue": null,
+            "losses": 0,
+            "mean_forward_delta": 0.09090909090909091,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 44,
+            "pass_delta_pp": 0.0,
+            "passed": 44,
+            "rescued_forward_mean": null,
+            "total_forward_delta": 4,
+            "total_remaining_forwards": 96,
+            "wins": 0
+          },
+          "scores_context": {
+            "commit_count": 28,
+            "forwards_per_net_rescue": null,
+            "losses": 0,
+            "mean_forward_delta": 0.0,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 44,
+            "pass_delta_pp": 0.0,
+            "passed": 44,
+            "rescued_forward_mean": null,
+            "total_forward_delta": 0,
+            "total_remaining_forwards": 92,
+            "wins": 0
+          }
+        },
+        "1": {
+          "B": {
+            "commit_count": 36,
+            "forwards_per_net_rescue": null,
+            "losses": 0,
+            "mean_forward_delta": 0.0,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 52,
+            "pass_delta_pp": 0.0,
+            "passed": 32,
+            "rescued_forward_mean": null,
+            "total_forward_delta": 0,
+            "total_remaining_forwards": 487,
+            "wins": 0
+          },
+          "always_commit": {
+            "commit_count": 52,
+            "forwards_per_net_rescue": null,
+            "losses": 0,
+            "mean_forward_delta": 0.3076923076923077,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 52,
+            "pass_delta_pp": 0.0,
+            "passed": 32,
+            "rescued_forward_mean": null,
+            "total_forward_delta": 16,
+            "total_remaining_forwards": 503,
+            "wins": 0
+          },
+          "always_defer": {
+            "commit_count": 0,
+            "forwards_per_net_rescue": null,
+            "losses": 0,
+            "mean_forward_delta": 1.25,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 52,
+            "pass_delta_pp": 0.0,
+            "passed": 32,
+            "rescued_forward_mean": null,
+            "total_forward_delta": 65,
+            "total_remaining_forwards": 552,
+            "wins": 0
+          },
+          "p_threshold": {
+            "commit_count": 16,
+            "forwards_per_net_rescue": null,
+            "losses": 0,
+            "mean_forward_delta": 0.23076923076923078,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 52,
+            "pass_delta_pp": 0.0,
+            "passed": 32,
+            "rescued_forward_mean": null,
+            "total_forward_delta": 12,
+            "total_remaining_forwards": 499,
+            "wins": 0
+          },
+          "scores": {
+            "commit_count": 32,
+            "forwards_per_net_rescue": null,
+            "losses": 0,
+            "mean_forward_delta": 0.38461538461538464,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 52,
+            "pass_delta_pp": 0.0,
+            "passed": 32,
+            "rescued_forward_mean": null,
+            "total_forward_delta": 20,
+            "total_remaining_forwards": 507,
+            "wins": 0
+          },
+          "scores_context": {
+            "commit_count": 36,
+            "forwards_per_net_rescue": null,
+            "losses": 0,
+            "mean_forward_delta": 0.46153846153846156,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 52,
+            "pass_delta_pp": 0.0,
+            "passed": 32,
+            "rescued_forward_mean": null,
+            "total_forward_delta": 24,
+            "total_remaining_forwards": 511,
+            "wins": 0
+          }
+        },
+        "2": {
+          "B": {
+            "commit_count": 32,
+            "forwards_per_net_rescue": null,
+            "losses": 0,
+            "mean_forward_delta": 0.0,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 64,
+            "pass_delta_pp": 0.0,
+            "passed": 57,
+            "rescued_forward_mean": null,
+            "total_forward_delta": 0,
+            "total_remaining_forwards": 319,
+            "wins": 0
+          },
+          "always_commit": {
+            "commit_count": 64,
+            "forwards_per_net_rescue": null,
+            "losses": 1,
+            "mean_forward_delta": -0.5625,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 64,
+            "pass_delta_pp": 0.0,
+            "passed": 57,
+            "rescued_forward_mean": 7.0,
+            "total_forward_delta": -36,
+            "total_remaining_forwards": 283,
+            "wins": 1
+          },
+          "always_defer": {
+            "commit_count": 0,
+            "forwards_per_net_rescue": null,
+            "losses": 0,
+            "mean_forward_delta": 0.4375,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 64,
+            "pass_delta_pp": 0.0,
+            "passed": 57,
+            "rescued_forward_mean": null,
+            "total_forward_delta": 28,
+            "total_remaining_forwards": 347,
+            "wins": 0
+          },
+          "p_threshold": {
+            "commit_count": 16,
+            "forwards_per_net_rescue": null,
+            "losses": 0,
+            "mean_forward_delta": 0.0625,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 64,
+            "pass_delta_pp": 0.0,
+            "passed": 57,
+            "rescued_forward_mean": null,
+            "total_forward_delta": 4,
+            "total_remaining_forwards": 323,
+            "wins": 0
+          },
+          "scores": {
+            "commit_count": 60,
+            "forwards_per_net_rescue": null,
+            "losses": 1,
+            "mean_forward_delta": -0.5,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 64,
+            "pass_delta_pp": 0.0,
+            "passed": 57,
+            "rescued_forward_mean": 7.0,
+            "total_forward_delta": -32,
+            "total_remaining_forwards": 287,
+            "wins": 1
+          },
+          "scores_context": {
+            "commit_count": 56,
+            "forwards_per_net_rescue": null,
+            "losses": 1,
+            "mean_forward_delta": -0.5,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 64,
+            "pass_delta_pp": 0.0,
+            "passed": 57,
+            "rescued_forward_mean": 7.0,
+            "total_forward_delta": -32,
+            "total_remaining_forwards": 287,
+            "wins": 1
+          }
+        },
+        "3": {
+          "B": {
+            "commit_count": 32,
+            "forwards_per_net_rescue": null,
+            "losses": 0,
+            "mean_forward_delta": 0.0,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 56,
+            "pass_delta_pp": 0.0,
+            "passed": 52,
+            "rescued_forward_mean": null,
+            "total_forward_delta": 0,
+            "total_remaining_forwards": 158,
+            "wins": 0
+          },
+          "always_commit": {
+            "commit_count": 56,
+            "forwards_per_net_rescue": null,
+            "losses": 0,
+            "mean_forward_delta": -0.32142857142857145,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 56,
+            "pass_delta_pp": 0.0,
+            "passed": 52,
+            "rescued_forward_mean": null,
+            "total_forward_delta": -18,
+            "total_remaining_forwards": 140,
+            "wins": 0
+          },
+          "always_defer": {
+            "commit_count": 0,
+            "forwards_per_net_rescue": null,
+            "losses": 0,
+            "mean_forward_delta": 0.3392857142857143,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 56,
+            "pass_delta_pp": 0.0,
+            "passed": 52,
+            "rescued_forward_mean": null,
+            "total_forward_delta": 19,
+            "total_remaining_forwards": 177,
+            "wins": 0
+          },
+          "p_threshold": {
+            "commit_count": 4,
+            "forwards_per_net_rescue": null,
+            "losses": 0,
+            "mean_forward_delta": 0.23214285714285715,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 56,
+            "pass_delta_pp": 0.0,
+            "passed": 52,
+            "rescued_forward_mean": null,
+            "total_forward_delta": 13,
+            "total_remaining_forwards": 171,
+            "wins": 0
+          },
+          "scores": {
+            "commit_count": 16,
+            "forwards_per_net_rescue": null,
+            "losses": 0,
+            "mean_forward_delta": 0.26785714285714285,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 56,
+            "pass_delta_pp": 0.0,
+            "passed": 52,
+            "rescued_forward_mean": null,
+            "total_forward_delta": 15,
+            "total_remaining_forwards": 173,
+            "wins": 0
+          },
+          "scores_context": {
+            "commit_count": 28,
+            "forwards_per_net_rescue": null,
+            "losses": 0,
+            "mean_forward_delta": 0.017857142857142856,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 56,
+            "pass_delta_pp": 0.0,
+            "passed": 52,
+            "rescued_forward_mean": null,
+            "total_forward_delta": 1,
+            "total_remaining_forwards": 159,
+            "wins": 0
+          }
+        },
+        "4": {
+          "B": {
+            "commit_count": 8,
+            "forwards_per_net_rescue": null,
+            "losses": 0,
+            "mean_forward_delta": 0.0,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 40,
+            "pass_delta_pp": 0.0,
+            "passed": 32,
+            "rescued_forward_mean": null,
+            "total_forward_delta": 0,
+            "total_remaining_forwards": 194,
+            "wins": 0
+          },
+          "always_commit": {
+            "commit_count": 40,
+            "forwards_per_net_rescue": null,
+            "losses": 0,
+            "mean_forward_delta": -1.25,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 40,
+            "pass_delta_pp": 0.0,
+            "passed": 32,
+            "rescued_forward_mean": null,
+            "total_forward_delta": -50,
+            "total_remaining_forwards": 144,
+            "wins": 0
+          },
+          "always_defer": {
+            "commit_count": 0,
+            "forwards_per_net_rescue": null,
+            "losses": 0,
+            "mean_forward_delta": 0.2,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 40,
+            "pass_delta_pp": 0.0,
+            "passed": 32,
+            "rescued_forward_mean": null,
+            "total_forward_delta": 8,
+            "total_remaining_forwards": 202,
+            "wins": 0
+          },
+          "p_threshold": {
+            "commit_count": 12,
+            "forwards_per_net_rescue": null,
+            "losses": 0,
+            "mean_forward_delta": -0.65,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 40,
+            "pass_delta_pp": 0.0,
+            "passed": 32,
+            "rescued_forward_mean": null,
+            "total_forward_delta": -26,
+            "total_remaining_forwards": 168,
+            "wins": 0
+          },
+          "scores": {
+            "commit_count": 40,
+            "forwards_per_net_rescue": null,
+            "losses": 0,
+            "mean_forward_delta": -1.25,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 40,
+            "pass_delta_pp": 0.0,
+            "passed": 32,
+            "rescued_forward_mean": null,
+            "total_forward_delta": -50,
+            "total_remaining_forwards": 144,
+            "wins": 0
+          },
+          "scores_context": {
+            "commit_count": 32,
+            "forwards_per_net_rescue": null,
+            "losses": 0,
+            "mean_forward_delta": -0.5,
+            "net": 0,
+            "net_harmed": 0,
+            "pairs": 40,
+            "pass_delta_pp": 0.0,
+            "passed": 32,
+            "rescued_forward_mean": null,
+            "total_forward_delta": -20,
+            "total_remaining_forwards": 174,
+            "wins": 0
+          }
+        }
+      },
+      "harmed_forward_delta": {
+        "mean": -8.0,
+        "median": -8.0,
+        "n": 1,
+        "total": -8
+      },
+      "observed_oracle": {
+        "delta_pp_ci": {
+          "ci95": [
+            0.0,
+            1.171875
+          ],
+          "mean": 0.390625
+        },
+        "rescues": 1,
+        "total_forward_delta": 7
+      },
+      "pair_outcome_pct_ci": {
+        "both_fail": {
+          "ci95": [
+            7.03125,
+            23.4375
+          ],
+          "mean": 14.84375
+        },
+        "both_pass": {
+          "ci95": [
+            75.0,
+            92.1875
+          ],
+          "mean": 84.375
+        },
+        "commit_only": {
+          "ci95": [
+            0.0,
+            1.171875
+          ],
+          "mean": 0.390625
+        },
+        "defer_only": {
+          "ci95": [
+            0.0,
+            1.171875
+          ],
+          "mean": 0.390625
+        }
+      },
+      "pair_outcomes": {
+        "both_fail": 38,
+        "both_pass": 216,
+        "commit_only": 1,
+        "defer_only": 1
+      },
+      "pairs": 256,
+      "policies": {
+        "B": {
+          "commit_count": 148,
+          "forwards_per_net_rescue": null,
+          "losses": 0,
+          "mean_forward_delta": 0.0,
+          "mean_forward_delta_ci": [
+            0.0,
+            0.0
+          ],
+          "net": 0,
+          "net_harmed": 0,
+          "pairs": 256,
+          "pass_delta_pp": 0.0,
+          "pass_delta_pp_ci": [
+            0.0,
+            0.0
+          ],
+          "passed": 217,
+          "rescued_forward_mean": null,
+          "total_forward_delta": 0,
+          "total_remaining_forwards": 1250,
+          "wins": 0
+        },
+        "always_commit": {
+          "commit_count": 256,
+          "forwards_per_net_rescue": null,
+          "losses": 1,
+          "mean_forward_delta": -0.359375,
+          "mean_forward_delta_ci": [
+            -0.65625,
+            -0.1015625
+          ],
+          "net": 0,
+          "net_harmed": 0,
+          "pairs": 256,
+          "pass_delta_pp": 0.0,
+          "pass_delta_pp_ci": [
+            0.0,
+            0.0
+          ],
+          "passed": 217,
+          "rescued_forward_mean": 7.0,
+          "total_forward_delta": -92,
+          "total_remaining_forwards": 1158,
+          "wins": 1
+        },
+        "always_defer": {
+          "commit_count": 0,
+          "forwards_per_net_rescue": null,
+          "losses": 0,
+          "mean_forward_delta": 0.5,
+          "mean_forward_delta_ci": [
+            0.25,
+            0.8671875
+          ],
+          "net": 0,
+          "net_harmed": 0,
+          "pairs": 256,
+          "pass_delta_pp": 0.0,
+          "pass_delta_pp_ci": [
+            0.0,
+            0.0
+          ],
+          "passed": 217,
+          "rescued_forward_mean": null,
+          "total_forward_delta": 128,
+          "total_remaining_forwards": 1378,
+          "wins": 0
+        },
+        "p_threshold": {
+          "commit_count": 60,
+          "forwards_per_net_rescue": null,
+          "losses": 0,
+          "mean_forward_delta": 0.04296875,
+          "mean_forward_delta_ci": [
+            -0.24609375,
+            0.26953125
+          ],
+          "net": 0,
+          "net_harmed": 0,
+          "pairs": 256,
+          "pass_delta_pp": 0.0,
+          "pass_delta_pp_ci": [
+            0.0,
+            0.0
+          ],
+          "passed": 217,
+          "rescued_forward_mean": null,
+          "total_forward_delta": 11,
+          "total_remaining_forwards": 1261,
+          "wins": 0
+        },
+        "scores": {
+          "commit_count": 180,
+          "forwards_per_net_rescue": null,
+          "losses": 1,
+          "mean_forward_delta": -0.16796875,
+          "mean_forward_delta_ci": [
+            -0.4765625,
+            0.10546875
+          ],
+          "net": 0,
+          "net_harmed": 0,
+          "pairs": 256,
+          "pass_delta_pp": 0.0,
+          "pass_delta_pp_ci": [
+            0.0,
+            0.0
+          ],
+          "passed": 217,
+          "rescued_forward_mean": 7.0,
+          "total_forward_delta": -43,
+          "total_remaining_forwards": 1207,
+          "wins": 1
+        },
+        "scores_context": {
+          "commit_count": 180,
+          "forwards_per_net_rescue": null,
+          "losses": 1,
+          "mean_forward_delta": -0.10546875,
+          "mean_forward_delta_ci": [
+            -0.328125,
+            0.11328125
+          ],
+          "net": 0,
+          "net_harmed": 0,
+          "pairs": 256,
+          "pass_delta_pp": 0.0,
+          "pass_delta_pp_ci": [
+            0.0,
+            0.0
+          ],
+          "passed": 217,
+          "rescued_forward_mean": 7.0,
+          "total_forward_delta": -27,
+          "total_remaining_forwards": 1223,
+          "wins": 1
+        }
+      },
+      "rescued_by_original_action": {
+        "accept": {
+          "mean": null,
+          "median": null,
+          "n": 0,
+          "total": 0
+        },
+        "defer": {
+          "mean": 7.0,
+          "median": 7.0,
+          "n": 1,
+          "total": 7
+        }
+      },
+      "rescued_forward_delta": {
+        "mean": 7.0,
+        "mean_ci95": [
+          7.0,
+          7.0
+        ],
+        "median": 7.0,
+        "n": 1,
+        "total": 7
+      },
+      "state_directions": {
+        "both_directions": 1,
+        "none": 63
+      },
+      "states": 64
+    }
+  },
+  "sha256": {
+    "branches.jsonl.gz": "c0f8b5c3c04860ea4887ffca99b5c5777357dc8ef2ebbfa71d17a30dbdccad58",
+    "folds.json": "3dde3bc5ac326fe394ed14c9645afb6c6c0fab5f1585c91cb8b112e6c8b62655",
+    "out_of_fold_predictions.jsonl.gz": "cb522108524abcca9b9b642b84fd5e3faad3f722b860fc7846527cdf1c9d988b",
+    "scores.jsonl.gz": "634f73f6e0ba9a6baac459cc6f97febac4b50ef159015295aeaab4e12e1d17a8",
+    "seed42_restoration.jsonl.gz": "4cda8fa9ffa78017456d53450deb688e06482ec443f6a0f766b721340609a1e4",
+    "states.jsonl.gz": "937d2be28b8463898cd00d7e631cbb740707dde957ef4c6f5d5cfbcb1af9fe9a"
+  }
+}
