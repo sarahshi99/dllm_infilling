@@ -1,0 +1,38 @@
+{
+  "anchor_quality": {
+    "forward_count": 6036,
+    "head_calls": 6769,
+    "passed": 955
+  },
+  "anchor_sha256": "12110d08aadad2cb0fad67d4e80f719b40b563011f7c83cd5c2fffb55c4b6614",
+  "base_tasks": 164,
+  "candidates": 6769,
+  "eligible_base_tasks": 164,
+  "main": 164,
+  "no_opportunity": [],
+  "protocol_sha256": "fdfcc1dc8606e526318e4558a95486db679cab112d9ebcaa7763d6993dda8cb1",
+  "recaptured_natural": {
+    "forward_count": 6036,
+    "head_calls": 6769,
+    "passed": 955
+  },
+  "seed": 20261208,
+  "sha256": {
+    "candidate_pool.jsonl.gz": "78b4cc56f1604a9b6a132b86f5f9fb6cf2a3d0b1788575f85ff66839fb09bd1f",
+    "main_manifest.jsonl.gz": "5fbeaea63865f2a0c25d6a735960af021698ea473fb51f6ccd98109004e94ea2",
+    "targeted_manifest.jsonl.gz": "ad9d7f4178977d6078f135495650a969c170a5f74d02b6db211b7d765a163575"
+  },
+  "targeted": 64,
+  "targeted_supply": {
+    "disagreement": {
+      "eligible_bases": 153,
+      "eligible_states": 1378,
+      "selected": 32
+    },
+    "same_near_threshold": {
+      "eligible_bases": 116,
+      "eligible_states": 779,
+      "selected": 32
+    }
+  }
+}

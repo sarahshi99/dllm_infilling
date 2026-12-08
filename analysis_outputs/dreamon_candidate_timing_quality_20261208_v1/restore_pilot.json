@@ -1,0 +1,44 @@
+[
+  {
+    "b_accept": true,
+    "delete_count": 58,
+    "expand_count": 0,
+    "matched": true,
+    "passed": true,
+    "pilot": "natural_accept",
+    "remaining_forwards": 2,
+    "remaining_head_calls": 4,
+    "remaining_normal_submissions": 5,
+    "remaining_rounds": 3,
+    "skipped_same_chain": 0,
+    "state_id": "B_9:SingleLineInfilling/HumanEval/0/L4:0:1:156"
+  },
+  {
+    "b_accept": false,
+    "delete_count": 42,
+    "expand_count": 0,
+    "matched": true,
+    "passed": false,
+    "pilot": "natural_reject",
+    "remaining_forwards": 15,
+    "remaining_head_calls": 12,
+    "remaining_normal_submissions": 21,
+    "remaining_rounds": 16,
+    "skipped_same_chain": 0,
+    "state_id": "B_9:SingleLineInfilling/HumanEval/100/L0:0:1:129"
+  },
+  {
+    "b_accept": false,
+    "delete_count": 2,
+    "expand_count": 0,
+    "matched": true,
+    "passed": true,
+    "pilot": "natural_reject_skips_same_chain",
+    "remaining_forwards": 1,
+    "remaining_head_calls": 0,
+    "remaining_normal_submissions": 1,
+    "remaining_rounds": 2,
+    "skipped_same_chain": 2,
+    "state_id": "B_9:SingleLineInfilling/HumanEval/102/L5:2:1:130"
+  }
+]
