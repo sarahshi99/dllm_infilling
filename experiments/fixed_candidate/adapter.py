@@ -32,7 +32,18 @@ class Engine(ReferenceEngine):
     @torch.inference_mode()
     def decode(self, prefix_ids, suffix_ids, case, method, order='global', requested_k=4,
                threshold=None, observer=None, detailed=False, record_trace=True,
-               score_with_p=False, head_timing=None):
+               score_with_p=False, head_timing=None, decision_hook=None,
+               resume=None, forced_accept=None, continuation_seed=42):
+        if decision_hook is not None or resume is not None:
+            if (method, order, requested_k, threshold) != ('fixed', 'global', 4, .9):
+                raise ValueError('decision snapshots require B_9')
+            if observer is not None or detailed or not record_trace or score_with_p or head_timing is not None:
+                raise ValueError('decision snapshots require the plain traced B_9 path')
+        if resume is not None:
+            from experiments.threshold_trace_fork.engine import clone_state
+            resume = clone_state(resume, self.device)
+            if resume['case'] != case or type(forced_accept) is not bool:
+                raise ValueError('continuation requires a case-matched snapshot and one forced action')
         if requested_k not in (1, 2, 4):
             raise ValueError('requested_k must be 1, 2 or 4')
         if method not in ('nohead', 'trained', 'zero', 'fixed'):
@@ -56,7 +67,11 @@ class Engine(ReferenceEngine):
         stats = Counter({k: 0 for k in ('selected_candidates','evaluated_candidates','chain_skipped','extra_ordinary_attempted','extra_ordinary_accepted','extra_ordinary_rejected','mask_noop','special_nonstructural','base_structure_rounds','corrected_structure_rounds')})
         submission_histogram = Counter()
         round_count = 0
-        for step in range(256):
+        first_round = resume['round'] if resume is not None else 0
+        if resume is not None:
+            x = resume['x']
+            dynamic, expansion_budget = resume['dynamic'], resume['expansion_budget']
+        for step in range(first_round, 256):
             self.check()
             real = p + dynamic + len(suffix_ids)
             active = torch.arange(maximum, device=x.device)[None, :] < real
@@ -67,38 +82,58 @@ class Engine(ReferenceEngine):
             time_ids = active.long().cumsum(-1)-1
             time_ids.masked_fill_(~active, 1)
             attention = active[:, None, None, :] & active[:, None, :, None]
-            raw, hidden = self.forward(x, attention, time_ids)
-            full_old = self.action_mask(raw[0, (allpos-1).clamp_min(0)].float(), real == maximum or expansion_budget == 0)
-            deploy = distribution(full_old)
-            probability = deploy.exp()
-            confidence = (probability * torch.log(probability + 1e-10)).sum(-1)
-            selected_positions = select_positions(allpos.tolist(), confidence.tolist(), requested_k=requested_k,
-                policy=GLOBAL_CONFIDENCE if order == 'global' else LEFT_TO_RIGHT_FRONTIER)
-            selected_positions.sort()
-            ranks = [allpos.tolist().index(v) for v in selected_positions]
-            pos = torch.tensor([selected_positions], device=x.device)
-            chains = torch.tensor([chain_ids(selected_positions)], device=x.device)
-            selected = torch.ones_like(pos, dtype=torch.bool)
-            old_hidden = aligned_hidden(hidden, pos[0])
-            old_all = full_old[ranks].unsqueeze(0)
-            tokens = torch.zeros_like(pos)
-            states = torch.zeros_like(pos)
-            branch_logp = torch.full_like(old_all, -torch.inf) if observer is not None else None
-            x0 = x.clone() if detailed or observer is not None else x
-            committed, events = [], []
-            barrier = None
-            memory_floor = -1
-            rejected_chain = None
+            restoring = resume is not None and step == first_round
+            slot_start = 0
+            if restoring:
+                selected_positions = resume['positions']
+                pos, chains, selected = (resume[k] for k in ('pos', 'chains', 'selected'))
+                old_hidden, old_all, deploy = (resume[k] for k in ('old_hidden', 'old_all', 'deploy'))
+                ranks = list(range(len(selected_positions)))
+                tokens, states = resume['tokens'], resume['states']
+                committed, events = resume['committed'], resume['events']
+                rejected_chain, memory_floor = resume['rejected_chain'], resume['memory_floor']
+                assert allpos.numel() == resume['round_masks']
+                slot_start = resume['slot']
+                branch_logp, x0, barrier = None, x, None
+            else:
+                raw, hidden = self.forward(x, attention, time_ids)
+                full_old = self.action_mask(raw[0, (allpos-1).clamp_min(0)].float(), real == maximum or expansion_budget == 0)
+                deploy = distribution(full_old)
+                probability = deploy.exp()
+                confidence = (probability * torch.log(probability + 1e-10)).sum(-1)
+                selected_positions = select_positions(allpos.tolist(), confidence.tolist(), requested_k=requested_k,
+                    policy=GLOBAL_CONFIDENCE if order == 'global' else LEFT_TO_RIGHT_FRONTIER)
+                selected_positions.sort()
+                ranks = [allpos.tolist().index(v) for v in selected_positions]
+                pos = torch.tensor([selected_positions], device=x.device)
+                chains = torch.tensor([chain_ids(selected_positions)], device=x.device)
+                selected = torch.ones_like(pos, dtype=torch.bool)
+                old_hidden = aligned_hidden(hidden, pos[0])
+                old_all = full_old[ranks].unsqueeze(0)
+                tokens = torch.zeros_like(pos)
+                states = torch.zeros_like(pos)
+                branch_logp = torch.full_like(old_all, -torch.inf) if observer is not None else None
+                x0 = x.clone() if detailed or observer is not None else x
+                committed, events = [], []
+                barrier = None
+                memory_floor = -1
+                rejected_chain = None
             stats["selected_candidates"] += len(selected_positions)
             # This distribution chooses coverage from X0 and remains fixed for the round.
-            for slot, target in enumerate(selected_positions):
+            for slot in range(slot_start, len(selected_positions)):
+                target = selected_positions[slot]
+                at_intervention = restoring and slot == slot_start
                 if rejected_chain == int(chains[0, slot]):
                     stats['chain_skipped'] += 1
                     continue
                 key = sample_key(case, step, target)
+                if resume is not None and not at_intervention:
+                    key[1] = continuation_seed
+                if at_intervention:
+                    assert key == resume['key']
                 if record_trace:
                     key_digest.update(json.dumps(key, separators=(',', ':')).encode())
-                base = int(inverse_cdf(deploy[ranks[slot]], uniform(key)))
+                base = resume['candidate'] if at_intervention else int(inverse_cdf(deploy[ranks[slot]], uniform(key)))
                 stats['evaluated_candidates'] += 1
                 query = torch.tensor([[slot]], device=x.device)
                 hm = history_mask(pos, chains, selected, states, query)
@@ -114,7 +149,10 @@ class Engine(ReferenceEngine):
                     observer('query', state)
                 visible = int(hm.sum())
                 final, used = base, 'anchor' if visible == 0 else 'stale'
-                if base in (expand, eos):
+                if at_intervention:
+                    assert visible and base not in self.special and slot > 0
+                    used = 'fixed_score'
+                elif base in (expand, eos):
                     barrier = dict(position=target, token=base, reason='base_structure')
                     if base == expand and (real == maximum or expansion_budget == 0):
                         final = mask
@@ -158,7 +196,9 @@ class Engine(ReferenceEngine):
                 if slot > 0 and final not in self.special:
                     stats['extra_ordinary_attempted'] += 1
                     if threshold is not None:
-                        if head_timing is not None and used == 'fixed_score':
+                        if at_intervention:
+                            candidate_probability = resume['q']
+                        elif head_timing is not None and used == 'fixed_score':
                             begin, end = head_timing['threshold'].pair()
                             begin.record()
                             score = torch.softmax(corrected.float(), -1)[final]
@@ -166,7 +206,30 @@ class Engine(ReferenceEngine):
                             candidate_probability = float(score)
                         else:
                             candidate_probability = float(torch.softmax(corrected.float(), -1)[final])
-                    if threshold is not None and candidate_probability < threshold:
+                    if decision_hook is not None and used == 'fixed_score':
+                        chain = int(chains[0, slot])
+                        prior_slots = hm[0, 0].nonzero().flatten().tolist()
+                        row = dict(case=case, round=step, slot=slot, target=target, chain=chain,
+                            key=key, candidate=base,
+                            p=float(torch.softmax(old_all[0, slot].float(), -1)[base]),
+                            q=candidate_probability, b_accept=candidate_probability >= threshold,
+                            chain_prefix=[(i, selected_positions[i], int(tokens[0, i])) for i in prior_slots],
+                            predecessor_distance=target-selected_positions[prior_slots[-1]],
+                            prior_count=visible, remaining_masks=int(allpos.numel())-len(committed),
+                            round_masks=int(allpos.numel()),
+                            later_same_chain=sum(int(c) == chain for c in chains[0, slot+1:].tolist()))
+                        if decision_hook(row):
+                            from experiments.threshold_trace_fork.engine import clone_state
+                            snapshot = dict(row, x=x, dynamic=dynamic, expansion_budget=expansion_budget,
+                                positions=selected_positions, pos=pos, chains=chains, selected=selected,
+                                old_hidden=old_hidden, old_all=old_all, deploy=deploy[ranks],
+                                tokens=tokens, states=states, committed=committed, events=events,
+                                rejected_chain=rejected_chain, memory_floor=memory_floor)
+                            decision_hook(row, clone_state(snapshot))
+                    rejected = threshold is not None and candidate_probability < threshold
+                    if at_intervention:
+                        rejected = not forced_accept
+                    if rejected:
                         stats['extra_ordinary_rejected'] += 1
                         rejected_chain = int(chains[0, slot])
                         if tracing:
