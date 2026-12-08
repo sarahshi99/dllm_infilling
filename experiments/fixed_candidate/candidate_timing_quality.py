@@ -9,7 +9,7 @@ from experiments.fixed_candidate import run
 
 OUT = run.ROOT / 'analysis_outputs/dreamon_candidate_timing_quality_20261208_v1'
 LOCAL = OUT / 'local'
-ANCHORS = run.OUT / 'quality.jsonl.gz'
+ANCHORS = run.ROOT / 'analysis_outputs/dreamon_fixed_candidate_20261201_v1/quality.jsonl.gz'
 SEED = 20261208
 CONTINUATIONS = (42, 43, 44, 45)
 CONFIG = next(c for c in run.configs() if c['id'] == 'B_9')
@@ -143,6 +143,12 @@ def main():
     run.status('loading_one_model', anchor_cases=len(anchors), anchor_passes=955, anchor_forwards=6036, anchor_head_calls=6769)
     engine, cases = run.load()
     assert cases.keys() == anchors.keys()
+    source_rows = [{k: v for k, v in row.items() if k not in ('prefix_ids', 'suffix_ids')}
+                   for row in cases.values()]
+    data_sha = hashlib.sha256(json.dumps(source_rows, ensure_ascii=False, sort_keys=True,
+                                        separators=(',', ':')).encode()).hexdigest()
+    expected = json.loads((ANCHORS.parent/'weights_data_provenance.json').read_text())
+    assert data_sha == expected['dataset']['all_fields_sorted_json_sha256']
     try:
         capture(engine, cases, anchors, db)
         natural = db.rows('natural')

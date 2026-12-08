@@ -1,0 +1,18 @@
+{
+  "rows": 1033,
+  "base_tasks": 164,
+  "all_loader_fields_equal_to_cached_official_arrow": true,
+  "data_revision": "ad46002f24b153968a3d0949e6fa9576780530ba",
+  "data_arrow_sha256": "19df2dd03104633f162826f893a1e87da0f3aa9bbde8879ec7ff2ed9dba675fa",
+  "data_sorted_rows_compact_sha256": "d83068c234fa23ebf24661e72ab6495c24aaeeb5c77e586c0d72593a1c99a14e",
+  "evaluator": {
+    "evaluator_revision": "88062ff9859c875d04db115b698ed4b0f0395170",
+    "evaluator_source_sha256": "b96a5b82c45ed0a8a275b1988965b6e0d8fab872a2d4bdc0e26ab8b8fec6d7cb",
+    "evaluator_enabled_source_sha256": "06c25200bd38da7938c70f1115c36215940868cf57fd089a9a0326d29efb2359",
+    "evaluator_mode": "upstream_documented_local_enablement_overlay"
+  },
+  "model_revision": "8ccc74750e43177327f29dab9e91882ba759e194",
+  "model_blob_names_and_sizes_equal_historical": true,
+  "head_sha256": "58fd352ef12ff57fa0eec47a94047559f9dfd84b5ba4478dca3395089c87265a",
+  "historical_data_sha256_matched": true
+}
