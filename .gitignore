@@ -74,3 +74,6 @@ analysis_outputs/dreamon_fixed_candidate_20261201_v1/local/
 
 # Shared paired timing local ledger and logs.
 analysis_outputs/dreamon_shared_paired_timing_20261204_v1/local/
+
+# Fixed B score replay local traces and ledgers.
+analysis_outputs/dreamon_b_score_replay_20261208_v1/local/

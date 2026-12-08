@@ -164,12 +164,12 @@ def checked(engine, row, config, old, session, dataset, stage, **kw):
     return result
 
 
-def load_inputs(manifest, mbpp_rows, protocol):
+def load_inputs(manifest, mbpp_rows, protocol, local=LOCAL):
     from experiments.fixed_candidate.adapter import Engine
     from experiments.threshold_eval import runner as historical
 
     # Reuse the original model/data loader with only this run's spec and output directory.
-    with patch.object(historical, 'SHARED', LOCAL), patch.object(historical, 'spec', return_value=protocol):
+    with patch.object(historical, 'SHARED', local), patch.object(historical, 'spec', return_value=protocol):
         old = historical.load_engine(True)
         old.hook.remove()
         engine = Engine(old.model, old.tokenizer, old.head, old.special)
@@ -217,14 +217,14 @@ def read_blocks(db):
     return [json.loads(payload) for (payload,) in db.execute('SELECT payload FROM blocks ORDER BY idx')]
 
 
-def run_formal(db, measure, manifest, session):
+def run_formal(db, measure, manifest, session, report_progress=progress):
     done = {idx for (idx,) in db.execute('SELECT idx FROM blocks')}
     for idx, group in enumerate(manifest['schedule']):
         if idx in done:
             continue
         dataset, tid, rep = (group[k] for k in ('dataset', 'task_id', 'repetition'))
         if idx == 0 or dataset != manifest['schedule'][idx - 1]['dataset']:
-            progress('formal_started', dataset=dataset, blocks=idx)
+            report_progress('formal_started', dataset=dataset, blocks=idx)
         before = gpu_observation()
         results = [dict(measure(dataset, tid, cid, 'formal'), repetition=rep, order=order,
                         case_index=group['case_index'], group_index=idx)
@@ -233,13 +233,13 @@ def run_formal(db, measure, manifest, session):
         environment = dict(group, group_index=idx, session_id=session['id'], process_id=os.getpid(),
                            before=before, after=after, foreign_pids_before=foreign_pids(before),
                            foreign_pids_after=foreign_pids(after))
-        # The three results and both snapshots commit together; an interrupted block stays absent.
+        # All results and both snapshots commit together; an interrupted block stays absent.
         with db:
             db.execute('INSERT INTO blocks VALUES (?, ?)', (idx, json.dumps(
                 dict(environment=environment, results=results), ensure_ascii=False, allow_nan=False)))
         if (idx + 1) % 20 == 0 or group['case_index'] == len(manifest['cases'][dataset]) - 1:
-            progress('formal', dataset=dataset, repetition=rep + 1, task_id=tid, rows=3 * (idx + 1),
-                     foreign_pids=environment['foreign_pids_after'])
+            report_progress('formal', dataset=dataset, repetition=rep + 1, task_id=tid,
+                            rows=len(results) * (idx + 1), foreign_pids=environment['foreign_pids_after'])
 
 
 def run(manifest, expected, mbpp_rows, protocol):

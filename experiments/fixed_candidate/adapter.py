@@ -32,13 +32,17 @@ class Engine(ReferenceEngine):
     @torch.inference_mode()
     def decode(self, prefix_ids, suffix_ids, case, method, order='global', requested_k=4,
                threshold=None, observer=None, detailed=False, record_trace=True,
-               score_with_p=False, head_timing=None):
+               score_with_p=False, head_timing=None, replay_scores=None, score_log=None):
         if requested_k not in (1, 2, 4):
             raise ValueError('requested_k must be 1, 2 or 4')
         if method not in ('nohead', 'trained', 'zero', 'fixed'):
             raise ValueError('unknown method')
         if threshold is not None and not 0 <= threshold <= 1:
             raise ValueError('unknown threshold')
+        if replay_scores is not None and (
+                method != 'fixed' or threshold is None or observer is not None
+                or score_with_p or head_timing is not None):
+            raise ValueError('score replay requires fixed threshold decoding')
         tracing = record_trace or observer is not None
         arm = {'nohead':'nohead', 'trained':'H4-old', 'zero':'Z4', 'fixed':'fixed'}[method]
         p = len(prefix_ids)
@@ -51,6 +55,7 @@ class Engine(ReferenceEngine):
         dynamic, expansion_budget = 64, 64
         start_nfe = self.nfe
         head_calls = self.call_count()
+        replayed = 0
         traces, total_normal, total_expand, total_delete = [], 0, 0, 0
         key_digest = hashlib.sha256()
         stats = Counter({k: 0 for k in ('selected_candidates','evaluated_candidates','chain_skipped','extra_ordinary_attempted','extra_ordinary_accepted','extra_ordinary_rejected','mask_noop','special_nonstructural','base_structure_rounds','corrected_structure_rounds')})
@@ -127,15 +132,16 @@ class Engine(ReferenceEngine):
                         break
                 elif visible and base not in self.special:
                     if arm == 'fixed':
-                        if head_timing is not None:
-                            begin, end = head_timing['correction'].pair()
-                            begin.record()
-                        corrected = old_all[0, slot] + self.correction(state)
-                        if head_timing is not None:
-                            end.record()
-                        # Test-only identity intervention still executes the old head.
-                        if score_with_p:
-                            corrected = old_all[0, slot]
+                        if replay_scores is None:
+                            if head_timing is not None:
+                                begin, end = head_timing['correction'].pair()
+                                begin.record()
+                            corrected = old_all[0, slot] + self.correction(state)
+                            if head_timing is not None:
+                                end.record()
+                            # Test-only identity intervention still executes the old head.
+                            if score_with_p:
+                                corrected = old_all[0, slot]
                         used = 'fixed_score'
                     elif arm in ('Z4', 'H4-old'):
                         corrected = old_all[0, slot] + self.correction(state, zero=arm == 'Z4')
@@ -158,14 +164,23 @@ class Engine(ReferenceEngine):
                 if slot > 0 and final not in self.special:
                     stats['extra_ordinary_attempted'] += 1
                     if threshold is not None:
-                        if head_timing is not None and used == 'fixed_score':
+                        if used == 'fixed_score' and replay_scores is not None:
+                            score = replay_scores[replayed]
+                            replayed += 1
+                        elif head_timing is not None and used == 'fixed_score':
                             begin, end = head_timing['threshold'].pair()
                             begin.record()
                             score = torch.softmax(corrected.float(), -1)[final]
                             end.record()
-                            candidate_probability = float(score)
                         else:
-                            candidate_probability = float(torch.softmax(corrected.float(), -1)[final])
+                            score = torch.softmax(corrected.float(), -1)[final]
+                        candidate_probability = float(score)
+                        if score_log is not None and used == 'fixed_score':
+                            visible_slots = hm[0, 0].nonzero().flatten()
+                            score_log.append(dict(round=step, position=target, slot=slot,
+                                candidate=final, visible_positions=pos[0, visible_slots].tolist(),
+                                visible_tokens=tokens[0, visible_slots].tolist(),
+                                q=candidate_probability))
                     if threshold is not None and candidate_probability < threshold:
                         stats['extra_ordinary_rejected'] += 1
                         rejected_chain = int(chains[0, slot])
@@ -234,10 +249,13 @@ class Engine(ReferenceEngine):
                     observer('round', trace)
         completion = x[0, p:p+dynamic].tolist()
         remaining = completion.count(mask)
-        return dict(output=self.tokenizer.decode(completion, skip_special_tokens=True), completion_token_ids=completion,
+        result = dict(output=self.tokenizer.decode(completion, skip_special_tokens=True), completion_token_ids=completion,
             forward_count=self.nfe-start_nfe, head_calls=self.call_count()-head_calls,
             outer_rounds=round_count, actual_submitted_count=total_normal+stats['special_nonstructural']+stats['base_structure_rounds'],
             statistics=dict(stats), normal_submissions_histogram=dict(submission_histogram),
             normal_token_count=total_normal, expand_count=total_expand, delete_count=total_delete,
             final_remaining_masks=remaining, stop_reason='complete' if not remaining else 'step_budget',
             sampling_key_sha256=key_digest.hexdigest(), action_trace=traces)
+        if replay_scores is not None:
+            result['replayed_scores'] = replayed
+        return result
