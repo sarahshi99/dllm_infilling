@@ -182,6 +182,17 @@ def main():
     checks = check_events(folder, refs)
     if args.archive:
         checks.update(check_database(folder, controls, refs))
+        seen = set()
+        for r in read_jsonl(folder / 'quality.jsonl.gz'):
+            key = (r['config'], r['task_id'])
+            assert key not in seen
+            seen.add(key)
+            old = controls[key[0]][key[1]]
+            assert all(r[k] == old[k] for k in ('output','completion_token_ids','passed','head_calls',
+                        'forward_count','O','S','Z','expand_count','delete_count'))
+            assert r['O'] - r['S'] + r['Z'] == r['forward_count']
+        assert len(seen) == len(CONTROLS)*1033
+        checks['historical_quality_records'] = len(seen)
     if (folder / 'scoring_fused.jsonl.gz').exists():
         totals = check_scores(folder, refs)
         checks.update(scoring_calls_per_implementation=1281*25)

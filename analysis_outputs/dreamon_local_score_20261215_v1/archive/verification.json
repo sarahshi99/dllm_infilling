@@ -7,6 +7,7 @@
   },
   "exact_event_identities": 6769,
   "first_disagreement_records": 744,
+  "historical_quality_records": 5165,
   "independent_fold_fits": 5,
   "previous_natural_score_actions": 6769,
   "previous_natural_trajectories": 1033,

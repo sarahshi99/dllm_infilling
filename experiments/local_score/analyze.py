@@ -327,7 +327,14 @@ def main():
     if (folder / 'scoring_fused.jsonl.gz').exists():
         costs = scoring_summary(folder)
         print('Panel scoring ms', {k:round(v['panel_seconds']*1000,3) for k,v in costs['fused'].items()})
-    if args.archive or not (OUT / 'selection.json').exists():
+    if args.archive:
+        from .common import compact, history
+        controls, _ = history()
+        write_gzip(folder / 'quality.jsonl.gz', (compact(r) for group in controls.values()
+                                                 for r in group.values()))
+        quality_analysis(controls, None, folder)
+        return
+    if not (OUT / 'selection.json').exists():
         return
     lock = json.loads((OUT / 'selection.json').read_text())
     from .timing import choose
