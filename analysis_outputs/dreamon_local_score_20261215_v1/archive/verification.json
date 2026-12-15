@@ -10,5 +10,6 @@
   "independent_fold_fits": 5,
   "previous_natural_score_actions": 6769,
   "previous_natural_trajectories": 1033,
-  "scope": "archived tensors only"
+  "scope": "archived tensors only",
+  "scoring_calls_per_implementation": 32025
 }
