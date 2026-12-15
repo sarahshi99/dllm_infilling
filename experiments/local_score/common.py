@@ -2,16 +2,17 @@
 from collections import defaultdict
 import json
 import os
+from pathlib import Path
 
 from experiments.context_foundation.common import REPO, atomic_json, read_jsonl, utc
 from experiments.fixed_candidate import run as fixed
 from experiments.fixed_candidate.candidate_timing_quality import write_gzip
 from experiments.fixed_candidate.finish import timing_differences
 
-OUT = REPO / 'analysis_outputs/dreamon_local_score_20261215_v1'
+OUT = Path(os.getenv('DREAMON_LOCAL_SCORE_OUT', REPO / 'analysis_outputs/dreamon_local_score_20261215_v1'))
 LOCAL = OUT / 'local'
-HISTORY = OUT.with_name('dreamon_fixed_candidate_20261201_v1')
-POOL = OUT.with_name('dreamon_candidate_timing_quality_20261208_v1')
+HISTORY = REPO / 'analysis_outputs/dreamon_fixed_candidate_20261201_v1'
+POOL = REPO / 'analysis_outputs/dreamon_candidate_timing_quality_20261208_v1'
 PROTOCOL = json.loads((HISTORY / 'protocol.json').read_text())
 PANEL = PROTOCOL['timing_cases']
 PILOT = ['SingleLineInfilling/HumanEval/' + s

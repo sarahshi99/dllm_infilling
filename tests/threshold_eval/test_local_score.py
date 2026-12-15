@@ -217,3 +217,18 @@ def test_report_respects_uncertainty():
     assert '更慢' in speed_verdict(dict(lo=.01, hi=.02))
     assert '证据不足' in margin_verdict(dict(lo=-1.05, hi=.12))
     assert '支持' in margin_verdict(dict(lo=-.99, hi=.3))
+
+
+def test_fresh_output_does_not_redirect_history(tmp_path):
+    import os
+    import subprocess
+    import sys
+    env = dict(os.environ, DREAMON_LOCAL_SCORE_OUT=str(tmp_path))
+    subprocess.run([sys.executable, '-c', """
+from experiments.local_score.common import HISTORY, POOL, OUT, LOCAL
+import os
+assert str(OUT) == os.environ['DREAMON_LOCAL_SCORE_OUT']
+assert LOCAL.parent == OUT
+assert (HISTORY/'quality.jsonl.gz').is_file()
+assert (POOL/'folds.json').is_file()
+"""], env=env, check=True)

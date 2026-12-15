@@ -112,6 +112,41 @@ def check_decisions(folder, selected):
                 reproduced_first_divergences=len(first))
 
 
+def check_intervals(folder, data, timed, selected, repetitions):
+    """Independently weight whole tasks by multiplicity, without indexing scored rows."""
+    rng = np.random.default_rng(20261215)
+    weights = np.array([np.bincount(rng.choice(164,164), minlength=164) for _ in range(10000)])
+    errors = []
+
+    def compare(point, samples, published):
+        actual = [point, *np.percentile(samples, [2.5, 97.5])]
+        errors.append(float(np.max(np.abs(np.array(actual) - [published[k] for k in ('estimate','lo','hi')]))))
+
+    costs = defaultdict(lambda: np.zeros(164))
+    for r in timed:
+        costs[r['config']][int(base(r['task_id']))] += r['generation_sec']/repetitions
+    times = json.loads((folder/'timing_summary.json').read_text())['methods']
+    for cid in ([selected] if selected else []) + [REPLAY]:
+        for ref, pair in times[cid]['vs'].items():
+            x, y = costs[cid], costs[ref]
+            a, b = weights @ x, weights @ y
+            compare(x.sum()-y.sum(), a-b, pair['delta_sec'])
+            compare(y.sum()/x.sum(), b/a, pair['speedup'])
+    if selected:
+        rates = {}
+        for cid, group in data.items():
+            sums = np.zeros((164,2))
+            for t,r in group.items():
+                sums[int(base(t))] += [int(r['passed']),1]
+            rates[cid] = sums[:,0]/sums[:,1]
+        paired = json.loads((folder/'quality_summary.json').read_text())['selected_minus_reference']
+        for ref, pair in paired.items():
+            diff = 100*(rates[selected]-rates[ref])
+            compare(diff.mean(), (weights @ diff)/164, pair['quality_pp'])
+    assert max(errors) < 1e-10
+    return dict(independent_intervals=len(errors), max_interval_roundoff=max(errors))
+
+
 def check_generation(folder, controls, check, scores):
     lock = json.loads((folder / 'selection.json').read_text())
     assert lock['wall_ns'] == scores['fused'] and lock['plain_ns'] == scores['plain']
@@ -168,6 +203,7 @@ def check_generation(folder, controls, check, scores):
         assert (r['task_id'],r['config'],r['rep'],r['position']) == (PANEL[j],expected,rep,pos)
         assert r['generation_sec'] > 0
         assert r['completion_token_ids'] == data[B if expected == REPLAY else expected][PANEL[j]]['completion_token_ids']
+    check.update(check_intervals(folder, data, timed, chosen, window['repetitions']))
     return dict(selected=chosen, quality_rows=sum(map(len, data.values())), new_B_cases=len(natural),
                 replay_cases=len(replay), timed_rows=len(timed), score_selection_recomputed=True)
 

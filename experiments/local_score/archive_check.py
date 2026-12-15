@@ -10,11 +10,11 @@ from experiments.context_foundation.common import sha
 from experiments.train_dreamon_markov_head import make_head
 from experiments.threshold_eval.common import gpu_observation
 from .capture import inspect, pack, verify
-from .common import (B, LOCAL, OUT, PANEL, PILOT, POOL, PROTOCOL, atomic_json, compact,
+from .common import (B, LOCAL, PANEL, PILOT, POOL, PROTOCOL, REPO, atomic_json, compact,
                      history, progress, write_gzip)
 from .score import distribution_ranked
 
-SOURCE = Path.home() / '.codex/worktrees/dreamon-candidate-timing-quality-20261208-v1/dllm_infilling' / POOL.relative_to(OUT.parents[1]) / 'local/snapshots'
+SOURCE = Path.home() / '.codex/worktrees/dreamon-candidate-timing-quality-20261208-v1/dllm_infilling' / POOL.relative_to(REPO) / 'local/snapshots'
 DEST = LOCAL / 'archive_check'
 
 

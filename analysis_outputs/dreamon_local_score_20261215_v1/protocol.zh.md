@@ -55,3 +55,19 @@ OMP_NUM_THREADS=1 /home/shx/projects/dllm_infilling/.venvs/dreamon-repro/bin/pyt
 OMP_NUM_THREADS=1 /home/shx/projects/dllm_infilling/.venvs/dreamon-repro/bin/python -m experiments.local_score.verify
 OMP_NUM_THREADS=1 /home/shx/projects/dllm_infilling/.venvs/dreamon-repro/bin/python -m experiments.local_score.report
 ```
+
+## 从已发布分支重新生成
+
+默认目录已有全量时间记录时，run 直接退出。重新生成时在同一服务器的实验工作树根目录执行下列命令，使用新的服务器本地目录。中断后继续使用同一个 DREAMON_LOCAL_SCORE_OUT。归档快照复核是可选的独立诊断。正式复现只依赖固定的本机权重、环境、数据和仓库内的历史精简文件。
+
+```bash
+mkdir -p analysis_outputs/dreamon_local_score_20261215_v1/local
+export DREAMON_LOCAL_SCORE_OUT="$(mktemp -d "$PWD/analysis_outputs/dreamon_local_score_20261215_v1/local/rerun-XXXXXXXX")"
+cp analysis_outputs/dreamon_local_score_20261215_v1/protocol.zh.md "$DREAMON_LOCAL_SCORE_OUT/"
+CUDA_VISIBLE_DEVICES=0 TOKENIZERS_PARALLELISM=false OMP_NUM_THREADS=1 /home/shx/projects/dllm_infilling/.venvs/dreamon-repro/bin/python -u -m experiments.local_score.run
+OMP_NUM_THREADS=1 /home/shx/projects/dllm_infilling/.venvs/dreamon-repro/bin/python -m experiments.local_score.analyze
+OMP_NUM_THREADS=1 /home/shx/projects/dllm_infilling/.venvs/dreamon-repro/bin/python -m experiments.local_score.verify
+OMP_NUM_THREADS=1 /home/shx/projects/dllm_infilling/.venvs/dreamon-repro/bin/python -m experiments.local_score.report
+```
+
+推理代码见 b8d8f56。模型等待前的进程版本为 b8d8f56，environment.json 的 execution_commit 是装载时查询的 b61b11a，期间的改动只涉及分析、核验、报告、文档与历史记录。正式运行后新增了输出重定向和复核、报告细节。正式推理、计时、阈值及选择实现均未改变。
