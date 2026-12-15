@@ -504,3 +504,5 @@ DLLM 代码 infilling 的 inference-time length control 不能简化为单一长
 恢复时先检查 tmux、日志尾部和 GPU 负载，复用专用 SQLite，避免重复启动。下一步为自然复现、独立计时选择、按条件生成并复核。无训练或合并授权。reviewer_gate_disabled，采用本地差异检查和复测。
 
 进展 10:17 UTC。已复核 600 余个快照填空。CPU 24 项通过，GPU 融合测试与官方评测器标准答案检查通过。已实现按题配对统计、五折对照、组件计时与首分歧追踪，正式结果待单卡显存。
+
+2026-12-15 10:24 UTC。已完成[历史快照与逐事件复核](../../analysis_outputs/dreamon_local_score_20261215_v1/archive/report.zh.md)，四档分歧 829/97/55/31。tmux local_score_full_1215，Python PID 1787757，正在单独计时归档输入。正式生成须待显存足够。通过率及前向均无新结论。

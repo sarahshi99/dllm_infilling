@@ -1,0 +1,14 @@
+{
+  "disagreements": {
+    "M0": 829,
+    "M128": 31,
+    "M32": 55,
+    "M8": 97
+  },
+  "exact_event_identities": 6769,
+  "first_disagreement_records": 744,
+  "independent_fold_fits": 5,
+  "previous_natural_score_actions": 6769,
+  "previous_natural_trajectories": 1033,
+  "scope": "archived tensors only"
+}

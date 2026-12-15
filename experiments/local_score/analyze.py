@@ -318,6 +318,8 @@ def main():
     parser.add_argument('--archive', action='store_true', help='separate historical tensor check only')
     args = parser.parse_args()
     folder = LOCAL / 'archive_check' if args.archive else OUT
+    if args.archive and not (folder / 'events.jsonl.gz').exists():
+        folder = OUT / 'archive'
     events = sorted(read_jsonl(folder / 'events.jsonl.gz'), key=lambda r: (r['case'],r['round'],r['slot']))
     accuracy = event_analysis(events, folder)
     print('Disagreements', {k:v['all']['disagreements'] for k,v in accuracy.items()})
