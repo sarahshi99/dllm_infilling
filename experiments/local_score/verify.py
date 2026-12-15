@@ -79,6 +79,39 @@ def check_scores(folder, refs):
     return totals
 
 
+def check_decisions(folder, selected):
+    """Compare only the common prefix. Audit independent calls beyond it without B inputs."""
+    expected = {(r['case'],r['round'],r['slot']): r for r in read_jsonl(folder/'events.jsonl.gz')}
+    local = {r['task_id']: r for r in read_jsonl(folder/'quality.jsonl.gz') if r['config'] == selected}
+    first = {r['case']:r['state_id'] for r in read_jsonl(folder/'first_disagreements.jsonl.gz')
+             if r['method'] == selected}
+    prefix = beyond = 0
+    actual = {}
+    for row in read_jsonl(folder/'local_actions.jsonl.gz'):
+        t = row['task_id']
+        calls = 0
+        for turn in row['trace']:
+            for e in turn['events']:
+                assert e['raw'] == e['final']
+                if e['mode'] != 'fixed_score':
+                    continue
+                calls += 1
+                assert e['visible_slots'] and e['committed'] == (e['candidate_probability'] >= .9)
+                if t in actual:
+                    beyond += 1
+                    continue
+                ref = expected[t, turn['round'], e['slot']]
+                assert (ref['candidate'],ref['target'],ref['key']) == (e['raw'],e['position'],e['key'])
+                assert e['candidate_probability'] == ref[selected]['score']
+                prefix += 1
+                if e['committed'] != ref['b_accept']:
+                    actual[t] = ref['state_id']
+        assert calls == local[t]['local_calls'] and len(row['trace']) == local[t]['forward_count']
+    assert actual == first and prefix+beyond == sum(x['local_calls'] for x in local.values())
+    return dict(local_score_prefix_matches=prefix, independent_post_split_calls=beyond,
+                reproduced_first_divergences=len(first))
+
+
 def check_generation(folder, controls, check, scores):
     lock = json.loads((folder / 'selection.json').read_text())
     assert lock['wall_ns'] == scores['fused'] and lock['plain_ns'] == scores['plain']
@@ -110,6 +143,7 @@ def check_generation(folder, controls, check, scores):
         rates = [np.mean([r['passed'] for t,r in group.items() if base(t) == str(i)]) for i in range(164)]
         assert abs(np.mean(rates)-summary['methods'][cid]['base_rate']['estimate']) < 1e-12
     if chosen:
+        check.update(check_decisions(folder, chosen))
         changes = list(read_jsonl(folder / 'propagation.jsonl.gz'))
         assert len(changes) == summary_count(folder, chosen)
         diff = {r['task_id'] for r in changes}

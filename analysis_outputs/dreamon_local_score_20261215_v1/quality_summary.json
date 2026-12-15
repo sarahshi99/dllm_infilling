@@ -1,0 +1,486 @@
+{
+  "methods": {
+    "A_9": {
+      "O": 8744,
+      "S": 3376,
+      "Z": 1393,
+      "base_rate": {
+        "estimate": 0.8567515541440446,
+        "hi": 0.8982147181284696,
+        "lo": 0.81227368471993
+      },
+      "changed_scores": 0,
+      "delete_count": 58612,
+      "expand_count": 1244,
+      "forward_count": 6761,
+      "harm": 8,
+      "head_calls": 0,
+      "infill_rate": 0.9186834462729913,
+      "local_calls": 0,
+      "passed": 949,
+      "rescue": 2,
+      "same_tokens": 992,
+      "slow_tail": {
+        "maximum": 75.0,
+        "mean": 6.545014520813165,
+        "p95": 15.399999999999977,
+        "p99": 59.3599999999999
+      },
+      "slowest": [
+        [
+          "SingleLineInfilling/HumanEval/91/L1",
+          75
+        ],
+        [
+          "SingleLineInfilling/HumanEval/126/L0",
+          73
+        ],
+        [
+          "SingleLineInfilling/HumanEval/83/L1",
+          73
+        ],
+        [
+          "SingleLineInfilling/HumanEval/111/L0",
+          71
+        ],
+        [
+          "SingleLineInfilling/HumanEval/151/L0",
+          62
+        ],
+        [
+          "SingleLineInfilling/HumanEval/152/L0",
+          62
+        ],
+        [
+          "SingleLineInfilling/HumanEval/99/L13",
+          62
+        ],
+        [
+          "SingleLineInfilling/HumanEval/134/L1",
+          61
+        ],
+        [
+          "SingleLineInfilling/HumanEval/160/L3",
+          61
+        ],
+        [
+          "SingleLineInfilling/HumanEval/49/L3",
+          61
+        ]
+      ]
+    },
+    "B_9": {
+      "O": 8750,
+      "S": 4098,
+      "Z": 1384,
+      "base_rate": {
+        "estimate": 0.8620390650036028,
+        "hi": 0.9029426404610936,
+        "lo": 0.8182011208152494
+      },
+      "changed_scores": 0,
+      "delete_count": 58495,
+      "expand_count": 1133,
+      "forward_count": 6036,
+      "harm": 0,
+      "head_calls": 6769,
+      "infill_rate": 0.9244917715392061,
+      "local_calls": 0,
+      "passed": 955,
+      "rescue": 0,
+      "same_tokens": 1033,
+      "slow_tail": {
+        "maximum": 75.0,
+        "mean": 5.843175217812197,
+        "p95": 14.0,
+        "p99": 56.67999999999995
+      },
+      "slowest": [
+        [
+          "SingleLineInfilling/HumanEval/91/L1",
+          75
+        ],
+        [
+          "SingleLineInfilling/HumanEval/126/L0",
+          73
+        ],
+        [
+          "SingleLineInfilling/HumanEval/83/L1",
+          73
+        ],
+        [
+          "SingleLineInfilling/HumanEval/99/L13",
+          62
+        ],
+        [
+          "SingleLineInfilling/HumanEval/49/L3",
+          61
+        ],
+        [
+          "SingleLineInfilling/HumanEval/88/L0",
+          61
+        ],
+        [
+          "SingleLineInfilling/HumanEval/151/L0",
+          60
+        ],
+        [
+          "SingleLineInfilling/HumanEval/154/L4",
+          60
+        ],
+        [
+          "SingleLineInfilling/HumanEval/134/L1",
+          59
+        ],
+        [
+          "SingleLineInfilling/HumanEval/111/L9",
+          58
+        ]
+      ]
+    },
+    "C_9": {
+      "O": 8750,
+      "S": 4102,
+      "Z": 1383,
+      "base_rate": {
+        "estimate": 0.8620390650036028,
+        "hi": 0.9029426404610936,
+        "lo": 0.8182011208152494
+      },
+      "changed_scores": 0,
+      "delete_count": 58490,
+      "expand_count": 1128,
+      "forward_count": 6031,
+      "harm": 0,
+      "head_calls": 6769,
+      "infill_rate": 0.9244917715392061,
+      "local_calls": 0,
+      "passed": 955,
+      "rescue": 0,
+      "same_tokens": 1033,
+      "slow_tail": {
+        "maximum": 75.0,
+        "mean": 5.838334946757018,
+        "p95": 14.0,
+        "p99": 56.67999999999995
+      },
+      "slowest": [
+        [
+          "SingleLineInfilling/HumanEval/91/L1",
+          75
+        ],
+        [
+          "SingleLineInfilling/HumanEval/126/L0",
+          73
+        ],
+        [
+          "SingleLineInfilling/HumanEval/83/L1",
+          73
+        ],
+        [
+          "SingleLineInfilling/HumanEval/99/L13",
+          62
+        ],
+        [
+          "SingleLineInfilling/HumanEval/49/L3",
+          61
+        ],
+        [
+          "SingleLineInfilling/HumanEval/88/L0",
+          61
+        ],
+        [
+          "SingleLineInfilling/HumanEval/151/L0",
+          60
+        ],
+        [
+          "SingleLineInfilling/HumanEval/154/L4",
+          60
+        ],
+        [
+          "SingleLineInfilling/HumanEval/111/L9",
+          58
+        ],
+        [
+          "SingleLineInfilling/HumanEval/134/L1",
+          58
+        ]
+      ]
+    },
+    "K1": {
+      "O": 9111,
+      "S": 0,
+      "Z": 1055,
+      "base_rate": {
+        "estimate": 0.8573910929856052,
+        "hi": 0.8991975421681975,
+        "lo": 0.8124835655113858
+      },
+      "changed_scores": 0,
+      "delete_count": 57003,
+      "expand_count": 2,
+      "forward_count": 10166,
+      "harm": 12,
+      "head_calls": 0,
+      "infill_rate": 0.9186834462729913,
+      "local_calls": 0,
+      "passed": 949,
+      "rescue": 6,
+      "same_tokens": 929,
+      "slow_tail": {
+        "maximum": 56.0,
+        "mean": 9.841239109390125,
+        "p95": 21.0,
+        "p99": 34.0
+      },
+      "slowest": [
+        [
+          "SingleLineInfilling/HumanEval/26/L0",
+          56
+        ],
+        [
+          "SingleLineInfilling/HumanEval/38/L0",
+          45
+        ],
+        [
+          "SingleLineInfilling/HumanEval/95/L16",
+          42
+        ],
+        [
+          "SingleLineInfilling/HumanEval/124/L10",
+          41
+        ],
+        [
+          "SingleLineInfilling/HumanEval/153/L3",
+          40
+        ],
+        [
+          "SingleLineInfilling/HumanEval/87/L0",
+          40
+        ],
+        [
+          "SingleLineInfilling/HumanEval/128/L1",
+          38
+        ],
+        [
+          "SingleLineInfilling/HumanEval/113/L3",
+          37
+        ],
+        [
+          "SingleLineInfilling/HumanEval/148/L0",
+          37
+        ],
+        [
+          "SingleLineInfilling/HumanEval/156/L0",
+          35
+        ]
+      ]
+    },
+    "K2_9": {
+      "O": 8817,
+      "S": 3057,
+      "Z": 776,
+      "base_rate": {
+        "estimate": 0.8516724414510036,
+        "hi": 0.8939788510101011,
+        "lo": 0.8062903488164239
+      },
+      "changed_scores": 0,
+      "delete_count": 57545,
+      "expand_count": 250,
+      "forward_count": 6536,
+      "harm": 15,
+      "head_calls": 0,
+      "infill_rate": 0.9157792836398838,
+      "local_calls": 0,
+      "passed": 946,
+      "rescue": 6,
+      "same_tokens": 942,
+      "slow_tail": {
+        "maximum": 76.0,
+        "mean": 6.3272023233301065,
+        "p95": 14.0,
+        "p99": 22.67999999999995
+      },
+      "slowest": [
+        [
+          "SingleLineInfilling/HumanEval/85/L0",
+          76
+        ],
+        [
+          "SingleLineInfilling/HumanEval/152/L0",
+          62
+        ],
+        [
+          "SingleLineInfilling/HumanEval/91/L2",
+          62
+        ],
+        [
+          "SingleLineInfilling/HumanEval/62/L0",
+          53
+        ],
+        [
+          "SingleLineInfilling/HumanEval/83/L1",
+          52
+        ],
+        [
+          "SingleLineInfilling/HumanEval/124/L10",
+          30
+        ],
+        [
+          "SingleLineInfilling/HumanEval/113/L3",
+          28
+        ],
+        [
+          "SingleLineInfilling/HumanEval/95/L16",
+          28
+        ],
+        [
+          "SingleLineInfilling/HumanEval/38/L0",
+          27
+        ],
+        [
+          "SingleLineInfilling/HumanEval/128/L1",
+          25
+        ]
+      ]
+    },
+    "M128": {
+      "O": 8749,
+      "S": 4089,
+      "Z": 1390,
+      "base_rate": {
+        "estimate": 0.8620390650036028,
+        "hi": 0.9029426404610936,
+        "lo": 0.8182011208152494
+      },
+      "changed_scores": 1,
+      "delete_count": 58496,
+      "expand_count": 1133,
+      "forward_count": 6050,
+      "harm": 0,
+      "head_calls": 0,
+      "infill_rate": 0.9244917715392061,
+      "local_calls": 6773,
+      "passed": 955,
+      "rescue": 0,
+      "retained": 0.9806896551724138,
+      "same_tokens": 1032,
+      "slow_tail": {
+        "maximum": 75.0,
+        "mean": 5.856727976766699,
+        "p95": 14.0,
+        "p99": 56.67999999999995
+      },
+      "slowest": [
+        [
+          "SingleLineInfilling/HumanEval/91/L1",
+          75
+        ],
+        [
+          "SingleLineInfilling/HumanEval/126/L0",
+          73
+        ],
+        [
+          "SingleLineInfilling/HumanEval/83/L1",
+          73
+        ],
+        [
+          "SingleLineInfilling/HumanEval/99/L13",
+          62
+        ],
+        [
+          "SingleLineInfilling/HumanEval/49/L3",
+          61
+        ],
+        [
+          "SingleLineInfilling/HumanEval/88/L0",
+          61
+        ],
+        [
+          "SingleLineInfilling/HumanEval/151/L0",
+          60
+        ],
+        [
+          "SingleLineInfilling/HumanEval/154/L4",
+          60
+        ],
+        [
+          "SingleLineInfilling/HumanEval/134/L1",
+          59
+        ],
+        [
+          "SingleLineInfilling/HumanEval/111/L9",
+          58
+        ]
+      ]
+    }
+  },
+  "selected_minus_reference": {
+    "A_9": {
+      "forwards": {
+        "estimate": -711.0,
+        "hi": -529.0,
+        "lo": -920.0
+      },
+      "margin": "within_margin",
+      "quality_pp": {
+        "estimate": 0.5287510859558356,
+        "hi": 1.2884976408825095,
+        "lo": 0.03310544469081061
+      }
+    },
+    "B_9": {
+      "forwards": {
+        "estimate": 14.0,
+        "hi": 25.0,
+        "lo": 4.0
+      },
+      "margin": "within_margin",
+      "quality_pp": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0
+      }
+    },
+    "C_9": {
+      "forwards": {
+        "estimate": 19.0,
+        "hi": 33.0,
+        "lo": 7.0
+      },
+      "margin": "within_margin",
+      "quality_pp": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0
+      }
+    },
+    "K1": {
+      "forwards": {
+        "estimate": -4116.0,
+        "hi": -3302.0,
+        "lo": -4935.0
+      },
+      "margin": "insufficient",
+      "quality_pp": {
+        "estimate": 0.4647972017997693,
+        "hi": 2.2926819138107652,
+        "lo": -1.395137592225204
+      }
+    },
+    "K2_9": {
+      "forwards": {
+        "estimate": -486.0,
+        "hi": 2.0,
+        "lo": -937.025
+      },
+      "margin": "within_margin",
+      "quality_pp": {
+        "estimate": 1.0366623552599163,
+        "hi": 3.0465304724069946,
+        "lo": -0.9481341617393446
+      }
+    }
+  }
+}
