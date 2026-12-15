@@ -502,3 +502,5 @@ DLLM 代码 infilling 的 inference-time length control 不能简化为单一长
 
 分支 exp/dreamon-local-score-20261215-v1，起点 4ee74bf，第一阶段推理，研究问题是局部归一化能否保留质量并加速。见[协议和命令](../../analysis_outputs/dreamon_local_score_20261215_v1/protocol.zh.md)。CPU 测试 19 通过，CUDA 融合内核单测通过，指定六例快照评分核对通过。单卡 H200 0 被其他服务占用大部分显存，尚无正式新生成结论。tmux local_score_archive_1215（PID 1735632，10:08:37 UTC），随后 local_score_full_1215。日志和进度在实验目录 local/{archive.log,run.log,progress.json}。
 恢复时先检查 tmux、日志尾部和 GPU 负载，复用专用 SQLite，避免重复启动。下一步为自然复现、独立计时选择、按条件生成并复核。无训练或合并授权。reviewer_gate_disabled，采用本地差异检查和复测。
+
+进展 10:17 UTC。已复核 600 余个快照填空。CPU 24 项通过，GPU 融合测试与官方评测器标准答案检查通过。已实现按题配对统计、五折对照、组件计时与首分歧追踪，正式结果待单卡显存。

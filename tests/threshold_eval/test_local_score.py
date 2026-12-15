@@ -159,3 +159,51 @@ def test_history_anchors():
     assert sum(r['forward_count'] for r in controls[B].values()) == 6036
     assert all(r['completion_token_ids'] == controls['C_9'][t]['completion_token_ids']
                for t, r in controls[B].items())
+
+
+def test_fold_isolation():
+    from experiments.local_score.analyze import oof
+    folds = {str(i): i for i in range(5)}
+    rows = [dict(p=p, b_accept=p >= .7, base_task_id=str(i))
+            for i in range(5) for p in (.4, .6, .7, .85, .9)]
+    decisions, thresholds = oof(rows, folds)
+    assert all(t['threshold'] == .7 for t in thresholds)
+    assert decisions.tolist() == [r['b_accept'] for r in rows]
+    for row in rows[:5]:
+        row['b_accept'] = not row['b_accept']
+    decisions2, thresholds2 = oof(rows, folds)
+    assert thresholds2[0]['threshold'] == .7
+    assert decisions2[:5].tolist() == decisions[:5].tolist()
+
+
+def test_paired_intervals_and_equal_tasks():
+    import numpy as np
+    from experiments.local_score.analyze import interval, task_means, time_pair
+    values = task_means([0, 0, 0, 1], ['0', '0', '0', '1'], ['0', '1'])
+    assert np.mean(values) == .5
+    assert interval(np.ones(164)) == dict(estimate=1., lo=1., hi=1.)
+    pair = time_pair(np.full(164, .5), np.full(164, 1.))
+    assert pair['speedup']['estimate'] == 2.
+    assert pair['delta_sec']['estimate'] == -82.
+    assert pair['delta_sec']['hi'] == -82.
+
+
+def test_portable_historical_counters(tmp_path):
+    from experiments.local_score.common import history
+    from experiments.local_score.analyze import quality_analysis
+    controls, _ = history()
+    results = quality_analysis(controls, None, tmp_path)
+    assert results['B_9']['head_calls'] == 6769
+    assert results['A_9']['passed'] == 949
+    assert results['C_9']['forward_count'] == 6031
+
+
+@pytest.mark.parametrize('k', [2, 4])
+def test_nohead_timing_matches_reference(k):
+    from experiments.local_score.decoder import Engine
+    from experiments.fixed_candidate.adapter import Engine as Old
+    from experiments.fixed_candidate.finish import timing_differences
+    args = ([0], [1], 'case', 'nohead', 'global', k, .9)
+    result = engine(Engine).decode(*args, record_trace=False)
+    ref = engine(Old).decode(*args, record_trace=True)
+    assert not timing_differences(result, ref)

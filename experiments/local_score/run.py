@@ -19,7 +19,7 @@ from .decoder import Engine
 from .timing import generation_benchmark, lock_selection
 
 
-def resources():
+def resources(session):
     while True:
         obs = gpu_observation()
         if len(obs['devices']) != 1 or os.environ.get('CUDA_VISIBLE_DEVICES') != '0':
@@ -30,6 +30,16 @@ def resources():
         # The matching historical run reserved ~17 GB plus CUDA context and scorer buffers.
         if total-used >= 19*1024:
             return obs
+        # If only the head fits, use the waiting period to exercise the benchmark
+        # on verified historical tensors. These outputs have a separate directory.
+        archive = LOCAL / 'archive_check'
+        if (total-used >= 2048 and (archive/'audit.json').exists()
+                and not (archive/'scoring_environment.json').exists()):
+            from .archive_check import measure_archive
+            progress('standby_score_timing', session=session.name)
+            measure_archive(session)
+            torch.cuda.empty_cache()
+            continue
         progress('waiting_for_memory', free_mib=total-used, required_mib=19*1024)
         time.sleep(30)
 
@@ -93,7 +103,7 @@ def main():
         session = LOCAL / f"session-{time.time_ns()}-{os.getpid()}"
         session.mkdir()
         controls, pool = history()
-        initial = resources()
+        initial = resources(session)
         progress('loading', session=session.name, commit=commit)
         start = utc()
         engine = None

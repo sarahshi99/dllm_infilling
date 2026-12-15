@@ -31,6 +31,53 @@ def read_inputs(path):
     return [(s, s.pop('order').view(1, -1)) for s in states]
 
 
+def components(engine, by_case, path_for, folder, fused):
+    """Separate diagnostic on the first 64 real calls. CUDA intervals can include stalls."""
+    from contextlib import ExitStack
+    from . import score, kernels
+    records = []
+    original = engine.head.head.output
+    with ExitStack() as stack:
+        def instrument(owner, attr, label):
+            fn = getattr(owner, attr)
+
+            def measure(*args, **kwargs):
+                a, b = torch.cuda.Event(enable_timing=True), torch.cuda.Event(enable_timing=True)
+                a.record()
+                value = fn(*args, **kwargs)
+                b.record()
+                segments[label] = (a, b)
+                return value
+
+            stack.enter_context(patch.object(owner, attr, measure))
+
+        instrument(original, 'forward', 'dense_output')
+        instrument(engine, 'correction', 'old_interface')
+        if fused:
+            instrument(kernels, 'fused_terms', 'select_and_project')
+            instrument(kernels, 'normalize', 'normalize_and_return')
+        else:
+            instrument(score, 'selected_ids', 'select')
+            instrument(score, 'project', 'predecessor_and_project')
+        for tid in PANEL:
+            for (s, ranked), ref in zip(read_inputs(path_for(tid)), by_case[tid]):
+                for m in (None, *MS):
+                    segments = {}
+                    torch.cuda.synchronize()
+                    start = time.perf_counter_ns()
+                    v = decoder.score(engine, s, ranked, 0, m, fused, None, 0)
+                    accept = v >= .9
+                    wall = time.perf_counter_ns() - start
+                    torch.cuda.synchronize()
+                    records.append(dict(state_id=ref['state_id'], method=B if m is None else f'M{m}',
+                                        wall_ns=wall, accept=accept,
+                                        cuda_ms={k:a.elapsed_time(b) for k,(a,b) in segments.items()}))
+                if len(records) == 64 * (len(MS)+1):
+                    variant = 'fused' if fused else 'plain'
+                    write_gzip(folder / f'components_{variant}.jsonl.gz', records)
+                    return
+
+
 @torch.inference_mode()
 def scorer_benchmark(engine, by_case, path_for, folder, fused):
     """The common deployed sort already returns ids. Retain by reference, slice inside score."""
@@ -81,6 +128,7 @@ def scorer_benchmark(engine, by_case, path_for, folder, fused):
     assert engine.head.calls - original_calls - warmed_calls == len(measurements) == 1281 * 5
     write_gzip(folder / f'scoring_{variant}.jsonl.gz', measurements)
     atomic_json(folder / f'gpu_{variant}.json', observations)
+    components(engine, by_case, path_for, folder, fused)
     return totals
 
 
@@ -93,7 +141,7 @@ def lock_selection(engine, natural, events, session):
     fast = scorer_benchmark(engine, by_case, panel_path, session, True)
     choice = choose(events, fast)
     for variant in ('plain', 'fused'):
-        for file in (f'scoring_{variant}.jsonl.gz', f'gpu_{variant}.json'):
+        for file in (f'scoring_{variant}.jsonl.gz', f'gpu_{variant}.json', f'components_{variant}.jsonl.gz'):
             (OUT / file).write_bytes((session / file).read_bytes())
     choice.update(locked_at=utc(), session=session.name, plain_ns=dict(plain),
                   calls_per_round=1281, rounds=5, events=len(events))

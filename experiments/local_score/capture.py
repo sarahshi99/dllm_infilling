@@ -22,7 +22,7 @@ def pack(state, order):
                 base_candidate=state['base_candidate'], order=order[:129].cpu().clone())
 
 
-def inspect(head, s, order, delta, q, reference):
+def inspect(head, s, order, delta, q, reference, pending=None):
     z, y = s['old_logits'][0, 0], s['base_candidate']
     p = z.float().softmax(0)
     slot = int(s['query_indices'][0, 0])
@@ -44,12 +44,20 @@ def inspect(head, s, order, delta, q, reference):
         assert math.isfinite(fast) and 0 <= fast <= 1
         assert abs(plain-fast) < 2e-6 and (plain >= .9) == (fast >= .9), (identity, m, plain, fast)
         row[f'M{m}'] = dict(score=fast, plain=plain, accept=fast >= .9)
-    # Separate oracle decomposition. T is computed by summing the complement,
-    # never by subtracting near-equal totals and never used in an action.
-    pd = p.double()
-    corrected = pd * delta.double().exp()
     ids = selected_ids(order, y, max(MS))
     local = project(head, s, ids)
+    if pending is None:  # already offline, e.g. historical snapshots
+        diagnose(row, p, ids, local, delta)
+    else:
+        pending.append((row, p, ids, local, delta))
+    return row
+
+
+def diagnose(row, p, ids, local, delta):
+    # Compute T only after generation. Sum the complement to avoid cancellation.
+    y = row['candidate']
+    pd = p.double()
+    corrected = pd * delta.double().exp()
     full = delta.index_select(0, ids)
     assert torch.allclose(local, full, atol=2e-5, rtol=1e-5)
     row['max_projection_error'] = float((local-full).abs().max())
@@ -66,7 +74,6 @@ def inspect(head, s, order, delta, q, reference):
         assert abs(row['N']/(d+r) - v['score']) < 2e-6
         v.update(D=d, R=r, T=t, coverage=float(pd[ix].sum()), oracle=row['N']/(d+t))
     row['p_sum'] = float(pd.sum())
-    return row
 
 
 def verify(rows):
@@ -98,15 +105,18 @@ def natural(engine, cases, anchors, history, db, commit):
     order = PILOT + [t for t in PROTOCOL['cases'] if t not in PILOT]
     for index, tid in enumerate(order, 1):
         if not db.has('natural', B, tid):
-            events, inputs = [], []
+            events, inputs, pending = [], [], []
 
             def audit(s, ranked, delta, q):
-                events.append(inspect(engine.head.head, s, ranked, delta, q, history[tid][len(events)]))
+                events.append(inspect(engine.head.head, s, ranked, delta, q, history[tid][len(events)], pending))
                 if tid in PANEL:
                     inputs.append(pack(s, ranked))
 
             row = generate(engine, cases[tid], B, commit, trace=True, audit=audit, detailed=tid in PANEL)
             compare(row, anchors[tid])
+            for args in pending:
+                diagnose(*args)
+            pending.clear()
             assert row['head_calls'] == len(events) == len(history[tid])
             if tid in PANEL:
                 torch.save(inputs, panel_path(tid))

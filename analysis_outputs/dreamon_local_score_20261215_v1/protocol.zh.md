@@ -32,3 +32,9 @@ OMP_NUM_THREADS=1 /home/shx/projects/dllm_infilling/.venvs/dreamon-repro/bin/pyt
 CUDA_VISIBLE_DEVICES=0 TOKENIZERS_PARALLELISM=false OMP_NUM_THREADS=1 /home/shx/projects/dllm_infilling/.venvs/dreamon-repro/bin/python -u -m experiments.local_score.archive_check
 CUDA_VISIBLE_DEVICES=0 TOKENIZERS_PARALLELISM=false OMP_NUM_THREADS=1 /home/shx/projects/dllm_infilling/.venvs/dreamon-repro/bin/python -m pytest -q tests/threshold_eval/test_local_score.py
 ```
+
+若快照复核已完成且仅能容纳头，run 会先在同一进程中对这些输入做独立附加计时，原始文件仅存 local/archive_check/。主模型可加载时，另做正式复现和计时。两组从不合并。T 在自然生成结束后逐填空计算。两种实现分别在独立正式计时之后对前 64 次评分另插 CUDA 事件，记录组件耗时。组件间存在嵌套，不能简单相加。回放读本题按实际调用顺序保存的 Python 浮点 q，不执行头投影。
+
+```bash
+OMP_NUM_THREADS=1 /home/shx/projects/dllm_infilling/.venvs/dreamon-repro/bin/python -m experiments.local_score.analyze --archive
+```

@@ -74,5 +74,34 @@ def main():
     progress('archive_check_complete', **totals)
 
 
+@torch.inference_mode()
+def measure_archive(session):
+    """Extra standby diagnostic. Never used for selection or as part of a generation window."""
+    from experiments.context_foundation.common import read_jsonl
+    from .common import fixed, utc
+    from .timing import scorer_benchmark
+
+    class HeadOnly:
+        correction = Engine.correction
+
+    session = session / 'archive'
+    session.mkdir()
+    engine = HeadOnly()
+    engine.head = load_head()
+    rows = {t: [] for t in PANEL}
+    for r in read_jsonl(DEST / 'events.jsonl.gz'):
+        if r['case'] in rows:
+            rows[r['case']].append(r)
+    meta = dict(start=utc(), gpu=gpu_observation(), torch=torch.__version__, cuda=torch.version.cuda,
+                commit=fixed.version(), source=str(SOURCE), scoring_only=True, used_for_selection=False)
+    for fused in (False, True):
+        scorer_benchmark(engine, rows, lambda t: DEST / (t.split('/')[-2]+'.pt'), session, fused)
+    meta.update(end=utc(), final_gpu=gpu_observation())
+    for file in ('scoring_plain.jsonl.gz', 'scoring_fused.jsonl.gz', 'gpu_plain.json', 'gpu_fused.json',
+                 'components_plain.jsonl.gz', 'components_fused.jsonl.gz'):
+        (DEST / file).write_bytes((session / file).read_bytes())
+    atomic_json(DEST / 'scoring_environment.json', meta)
+
+
 if __name__ == '__main__':
     main()
