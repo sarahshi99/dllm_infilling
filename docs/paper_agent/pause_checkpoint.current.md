@@ -892,3 +892,5 @@ Dream Base和DiffuCoder Base均因持续下载错误、0完整shard停在GPU前�
 历史真实张量上两个版本的计时已完成，[结果](../../analysis_outputs/dreamon_local_score_20261215_v1/archive/report.zh.md)已推送 b74b066。融合 M128 每轮 3.074 秒，同窗 B 9.150 秒。重负载共享卡，不能推断端到端。单卡唯一 H200 GPU0 当时只余约 2.5 GiB，装不下 BF16 模型。无其他映射设备，不抢占。
 
 local_score_full_1215 的 PID 1787757 每 30 秒复查，实际命令见协议，进度 local/run.log，local/ 下有 run.exit 和 allocation.jsonl。local_score_report_1215 的 PID 1875171 等待退出 0 后执行 analyze、verify、report，结果在 local/postprocess.log 和正式目录。只读查看 tmux 与日志，未退出时不要再启动模型。恢复提示为先检查显存和最新阶段，再核对复现与选择，最后复核正式报告并单独提交。若未获得显存，必要条件为同机单卡腾出模型空间或获准等价节点。禁止拼接计时或自行训练。
+
+2026-12-15 11:57 UTC。显存阻塞已解除。真实自然 B_9 完整复现。正式评分计时锁定 M128，单调用 125.47 微秒，B 为 343.49 微秒。正在从头生成，随后回放、五轮端到端计时、单独插桩和复核。以 local/run.log 和 local/postprocess.log 为准，不重复启动。

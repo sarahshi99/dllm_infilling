@@ -1,0 +1,19 @@
+{
+  "accepts": 3996,
+  "bases": 164,
+  "calls": 6769,
+  "cases": 1033,
+  "cases_with_calls": 1027,
+  "defers": 2773,
+  "exact_history_events": 6769,
+  "exact_token_cases": 1033,
+  "forwards": 6036,
+  "max_fused_difference": 2.967166856659986e-07,
+  "max_p_mass_roundoff": 3.965024516938698e-06,
+  "max_projection_error": 7.152557373046875e-07,
+  "p_extra_accept": 83,
+  "p_extra_defer": 1320,
+  "panel_calls": 1281,
+  "panel_forwards": 1395,
+  "passed": 955
+}

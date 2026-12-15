@@ -1,0 +1,403 @@
+[
+  {
+    "at": "2026-12-15T11:56:24Z",
+    "case_index": 0,
+    "compute_processes": [
+      "1787757, GPU-c55d478c-6944-066f-7e9a-8af248e4f6f1, 17462"
+    ],
+    "cuda_visible_devices": "0",
+    "devices": [
+      "0, GPU-c55d478c-6944-066f-7e9a-8af248e4f6f1, NVIDIA H200 NVL, 143771, 17473, 3"
+    ],
+    "rep": 0,
+    "variant": "plain"
+  },
+  {
+    "at": "2026-12-15T11:56:25Z",
+    "case_index": 30,
+    "compute_processes": [
+      "1787757, GPU-c55d478c-6944-066f-7e9a-8af248e4f6f1, 17462"
+    ],
+    "cuda_visible_devices": "0",
+    "devices": [
+      "0, GPU-c55d478c-6944-066f-7e9a-8af248e4f6f1, NVIDIA H200 NVL, 143771, 17473, 28"
+    ],
+    "rep": 0,
+    "variant": "plain"
+  },
+  {
+    "at": "2026-12-15T11:56:25Z",
+    "case_index": 60,
+    "compute_processes": [
+      "1787757, GPU-c55d478c-6944-066f-7e9a-8af248e4f6f1, 17462"
+    ],
+    "cuda_visible_devices": "0",
+    "devices": [
+      "0, GPU-c55d478c-6944-066f-7e9a-8af248e4f6f1, NVIDIA H200 NVL, 143771, 17473, 26"
+    ],
+    "rep": 0,
+    "variant": "plain"
+  },
+  {
+    "at": "2026-12-15T11:56:26Z",
+    "case_index": 90,
+    "compute_processes": [
+      "1787757, GPU-c55d478c-6944-066f-7e9a-8af248e4f6f1, 17462"
+    ],
+    "cuda_visible_devices": "0",
+    "devices": [
+      "0, GPU-c55d478c-6944-066f-7e9a-8af248e4f6f1, NVIDIA H200 NVL, 143771, 17473, 26"
+    ],
+    "rep": 0,
+    "variant": "plain"
+  },
+  {
+    "at": "2026-12-15T11:56:27Z",
+    "case_index": 120,
+    "compute_processes": [
+      "1787757, GPU-c55d478c-6944-066f-7e9a-8af248e4f6f1, 17462"
+    ],
+    "cuda_visible_devices": "0",
+    "devices": [
+      "0, GPU-c55d478c-6944-066f-7e9a-8af248e4f6f1, NVIDIA H200 NVL, 143771, 17473, 28"
+    ],
+    "rep": 0,
+    "variant": "plain"
+  },
+  {
+    "at": "2026-12-15T11:56:28Z",
+    "case_index": 150,
+    "compute_processes": [
+      "1787757, GPU-c55d478c-6944-066f-7e9a-8af248e4f6f1, 17462"
+    ],
+    "cuda_visible_devices": "0",
+    "devices": [
+      "0, GPU-c55d478c-6944-066f-7e9a-8af248e4f6f1, NVIDIA H200 NVL, 143771, 17473, 28"
+    ],
+    "rep": 0,
+    "variant": "plain"
+  },
+  {
+    "at": "2026-12-15T11:56:28Z",
+    "case_index": 0,
+    "compute_processes": [
+      "1787757, GPU-c55d478c-6944-066f-7e9a-8af248e4f6f1, 17462"
+    ],
+    "cuda_visible_devices": "0",
+    "devices": [
+      "0, GPU-c55d478c-6944-066f-7e9a-8af248e4f6f1, NVIDIA H200 NVL, 143771, 17473, 28"
+    ],
+    "rep": 1,
+    "variant": "plain"
+  },
+  {
+    "at": "2026-12-15T11:56:29Z",
+    "case_index": 30,
+    "compute_processes": [
+      "1787757, GPU-c55d478c-6944-066f-7e9a-8af248e4f6f1, 17462"
+    ],
+    "cuda_visible_devices": "0",
+    "devices": [
+      "0, GPU-c55d478c-6944-066f-7e9a-8af248e4f6f1, NVIDIA H200 NVL, 143771, 17473, 28"
+    ],
+    "rep": 1,
+    "variant": "plain"
+  },
+  {
+    "at": "2026-12-15T11:56:30Z",
+    "case_index": 60,
+    "compute_processes": [
+      "1787757, GPU-c55d478c-6944-066f-7e9a-8af248e4f6f1, 17462"
+    ],
+    "cuda_visible_devices": "0",
+    "devices": [
+      "0, GPU-c55d478c-6944-066f-7e9a-8af248e4f6f1, NVIDIA H200 NVL, 143771, 17473, 29"
+    ],
+    "rep": 1,
+    "variant": "plain"
+  },
+  {
+    "at": "2026-12-15T11:56:30Z",
+    "case_index": 90,
+    "compute_processes": [
+      "1787757, GPU-c55d478c-6944-066f-7e9a-8af248e4f6f1, 17462"
+    ],
+    "cuda_visible_devices": "0",
+    "devices": [
+      "0, GPU-c55d478c-6944-066f-7e9a-8af248e4f6f1, NVIDIA H200 NVL, 143771, 17473, 31"
+    ],
+    "rep": 1,
+    "variant": "plain"
+  },
+  {
+    "at": "2026-12-15T11:56:31Z",
+    "case_index": 120,
+    "compute_processes": [
+      "1787757, GPU-c55d478c-6944-066f-7e9a-8af248e4f6f1, 17462"
+    ],
+    "cuda_visible_devices": "0",
+    "devices": [
+      "0, GPU-c55d478c-6944-066f-7e9a-8af248e4f6f1, NVIDIA H200 NVL, 143771, 17473, 29"
+    ],
+    "rep": 1,
+    "variant": "plain"
+  },
+  {
+    "at": "2026-12-15T11:56:32Z",
+    "case_index": 150,
+    "compute_processes": [
+      "1787757, GPU-c55d478c-6944-066f-7e9a-8af248e4f6f1, 17462"
+    ],
+    "cuda_visible_devices": "0",
+    "devices": [
+      "0, GPU-c55d478c-6944-066f-7e9a-8af248e4f6f1, NVIDIA H200 NVL, 143771, 17473, 28"
+    ],
+    "rep": 1,
+    "variant": "plain"
+  },
+  {
+    "at": "2026-12-15T11:56:32Z",
+    "case_index": 0,
+    "compute_processes": [
+      "1787757, GPU-c55d478c-6944-066f-7e9a-8af248e4f6f1, 17462"
+    ],
+    "cuda_visible_devices": "0",
+    "devices": [
+      "0, GPU-c55d478c-6944-066f-7e9a-8af248e4f6f1, NVIDIA H200 NVL, 143771, 17473, 24"
+    ],
+    "rep": 2,
+    "variant": "plain"
+  },
+  {
+    "at": "2026-12-15T11:56:33Z",
+    "case_index": 30,
+    "compute_processes": [
+      "1787757, GPU-c55d478c-6944-066f-7e9a-8af248e4f6f1, 17462"
+    ],
+    "cuda_visible_devices": "0",
+    "devices": [
+      "0, GPU-c55d478c-6944-066f-7e9a-8af248e4f6f1, NVIDIA H200 NVL, 143771, 17473, 29"
+    ],
+    "rep": 2,
+    "variant": "plain"
+  },
+  {
+    "at": "2026-12-15T11:56:34Z",
+    "case_index": 60,
+    "compute_processes": [
+      "1787757, GPU-c55d478c-6944-066f-7e9a-8af248e4f6f1, 17462"
+    ],
+    "cuda_visible_devices": "0",
+    "devices": [
+      "0, GPU-c55d478c-6944-066f-7e9a-8af248e4f6f1, NVIDIA H200 NVL, 143771, 17473, 29"
+    ],
+    "rep": 2,
+    "variant": "plain"
+  },
+  {
+    "at": "2026-12-15T11:56:35Z",
+    "case_index": 90,
+    "compute_processes": [
+      "1787757, GPU-c55d478c-6944-066f-7e9a-8af248e4f6f1, 17462"
+    ],
+    "cuda_visible_devices": "0",
+    "devices": [
+      "0, GPU-c55d478c-6944-066f-7e9a-8af248e4f6f1, NVIDIA H200 NVL, 143771, 17473, 29"
+    ],
+    "rep": 2,
+    "variant": "plain"
+  },
+  {
+    "at": "2026-12-15T11:56:35Z",
+    "case_index": 120,
+    "compute_processes": [
+      "1787757, GPU-c55d478c-6944-066f-7e9a-8af248e4f6f1, 17462"
+    ],
+    "cuda_visible_devices": "0",
+    "devices": [
+      "0, GPU-c55d478c-6944-066f-7e9a-8af248e4f6f1, NVIDIA H200 NVL, 143771, 17473, 29"
+    ],
+    "rep": 2,
+    "variant": "plain"
+  },
+  {
+    "at": "2026-12-15T11:56:36Z",
+    "case_index": 150,
+    "compute_processes": [
+      "1787757, GPU-c55d478c-6944-066f-7e9a-8af248e4f6f1, 17462"
+    ],
+    "cuda_visible_devices": "0",
+    "devices": [
+      "0, GPU-c55d478c-6944-066f-7e9a-8af248e4f6f1, NVIDIA H200 NVL, 143771, 17473, 29"
+    ],
+    "rep": 2,
+    "variant": "plain"
+  },
+  {
+    "at": "2026-12-15T11:56:36Z",
+    "case_index": 0,
+    "compute_processes": [
+      "1787757, GPU-c55d478c-6944-066f-7e9a-8af248e4f6f1, 17462"
+    ],
+    "cuda_visible_devices": "0",
+    "devices": [
+      "0, GPU-c55d478c-6944-066f-7e9a-8af248e4f6f1, NVIDIA H200 NVL, 143771, 17473, 31"
+    ],
+    "rep": 3,
+    "variant": "plain"
+  },
+  {
+    "at": "2026-12-15T11:56:37Z",
+    "case_index": 30,
+    "compute_processes": [
+      "1787757, GPU-c55d478c-6944-066f-7e9a-8af248e4f6f1, 17462"
+    ],
+    "cuda_visible_devices": "0",
+    "devices": [
+      "0, GPU-c55d478c-6944-066f-7e9a-8af248e4f6f1, NVIDIA H200 NVL, 143771, 17473, 32"
+    ],
+    "rep": 3,
+    "variant": "plain"
+  },
+  {
+    "at": "2026-12-15T11:56:38Z",
+    "case_index": 60,
+    "compute_processes": [
+      "1787757, GPU-c55d478c-6944-066f-7e9a-8af248e4f6f1, 17462"
+    ],
+    "cuda_visible_devices": "0",
+    "devices": [
+      "0, GPU-c55d478c-6944-066f-7e9a-8af248e4f6f1, NVIDIA H200 NVL, 143771, 17473, 31"
+    ],
+    "rep": 3,
+    "variant": "plain"
+  },
+  {
+    "at": "2026-12-15T11:56:39Z",
+    "case_index": 90,
+    "compute_processes": [
+      "1787757, GPU-c55d478c-6944-066f-7e9a-8af248e4f6f1, 17462"
+    ],
+    "cuda_visible_devices": "0",
+    "devices": [
+      "0, GPU-c55d478c-6944-066f-7e9a-8af248e4f6f1, NVIDIA H200 NVL, 143771, 17473, 29"
+    ],
+    "rep": 3,
+    "variant": "plain"
+  },
+  {
+    "at": "2026-12-15T11:56:39Z",
+    "case_index": 120,
+    "compute_processes": [
+      "1787757, GPU-c55d478c-6944-066f-7e9a-8af248e4f6f1, 17462"
+    ],
+    "cuda_visible_devices": "0",
+    "devices": [
+      "0, GPU-c55d478c-6944-066f-7e9a-8af248e4f6f1, NVIDIA H200 NVL, 143771, 17473, 27"
+    ],
+    "rep": 3,
+    "variant": "plain"
+  },
+  {
+    "at": "2026-12-15T11:56:40Z",
+    "case_index": 150,
+    "compute_processes": [
+      "1787757, GPU-c55d478c-6944-066f-7e9a-8af248e4f6f1, 17462"
+    ],
+    "cuda_visible_devices": "0",
+    "devices": [
+      "0, GPU-c55d478c-6944-066f-7e9a-8af248e4f6f1, NVIDIA H200 NVL, 143771, 17473, 26"
+    ],
+    "rep": 3,
+    "variant": "plain"
+  },
+  {
+    "at": "2026-12-15T11:56:40Z",
+    "case_index": 0,
+    "compute_processes": [
+      "1787757, GPU-c55d478c-6944-066f-7e9a-8af248e4f6f1, 17462"
+    ],
+    "cuda_visible_devices": "0",
+    "devices": [
+      "0, GPU-c55d478c-6944-066f-7e9a-8af248e4f6f1, NVIDIA H200 NVL, 143771, 17473, 27"
+    ],
+    "rep": 4,
+    "variant": "plain"
+  },
+  {
+    "at": "2026-12-15T11:56:41Z",
+    "case_index": 30,
+    "compute_processes": [
+      "1787757, GPU-c55d478c-6944-066f-7e9a-8af248e4f6f1, 17462"
+    ],
+    "cuda_visible_devices": "0",
+    "devices": [
+      "0, GPU-c55d478c-6944-066f-7e9a-8af248e4f6f1, NVIDIA H200 NVL, 143771, 17473, 27"
+    ],
+    "rep": 4,
+    "variant": "plain"
+  },
+  {
+    "at": "2026-12-15T11:56:42Z",
+    "case_index": 60,
+    "compute_processes": [
+      "1787757, GPU-c55d478c-6944-066f-7e9a-8af248e4f6f1, 17462"
+    ],
+    "cuda_visible_devices": "0",
+    "devices": [
+      "0, GPU-c55d478c-6944-066f-7e9a-8af248e4f6f1, NVIDIA H200 NVL, 143771, 17473, 33"
+    ],
+    "rep": 4,
+    "variant": "plain"
+  },
+  {
+    "at": "2026-12-15T11:56:43Z",
+    "case_index": 90,
+    "compute_processes": [
+      "1787757, GPU-c55d478c-6944-066f-7e9a-8af248e4f6f1, 17462"
+    ],
+    "cuda_visible_devices": "0",
+    "devices": [
+      "0, GPU-c55d478c-6944-066f-7e9a-8af248e4f6f1, NVIDIA H200 NVL, 143771, 17473, 28"
+    ],
+    "rep": 4,
+    "variant": "plain"
+  },
+  {
+    "at": "2026-12-15T11:56:43Z",
+    "case_index": 120,
+    "compute_processes": [
+      "1787757, GPU-c55d478c-6944-066f-7e9a-8af248e4f6f1, 17462"
+    ],
+    "cuda_visible_devices": "0",
+    "devices": [
+      "0, GPU-c55d478c-6944-066f-7e9a-8af248e4f6f1, NVIDIA H200 NVL, 143771, 17473, 27"
+    ],
+    "rep": 4,
+    "variant": "plain"
+  },
+  {
+    "at": "2026-12-15T11:56:44Z",
+    "case_index": 150,
+    "compute_processes": [
+      "1787757, GPU-c55d478c-6944-066f-7e9a-8af248e4f6f1, 17462"
+    ],
+    "cuda_visible_devices": "0",
+    "devices": [
+      "0, GPU-c55d478c-6944-066f-7e9a-8af248e4f6f1, NVIDIA H200 NVL, 143771, 17473, 25"
+    ],
+    "rep": 4,
+    "variant": "plain"
+  },
+  {
+    "at": "2026-12-15T11:56:44Z",
+    "compute_processes": [
+      "1787757, GPU-c55d478c-6944-066f-7e9a-8af248e4f6f1, 17462"
+    ],
+    "cuda_visible_devices": "0",
+    "devices": [
+      "0, GPU-c55d478c-6944-066f-7e9a-8af248e4f6f1, NVIDIA H200 NVL, 143771, 17473, 33"
+    ],
+    "variant": "plain"
+  }
+]

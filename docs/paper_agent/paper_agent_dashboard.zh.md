@@ -508,3 +508,5 @@ DLLM 代码 infilling 的 inference-time length control 不能简化为单一长
 2026-12-15 10:24 UTC。已完成[历史快照与逐事件复核](../../analysis_outputs/dreamon_local_score_20261215_v1/archive/report.zh.md)，四档分歧 829/97/55/31。tmux local_score_full_1215，Python PID 1787757，正在单独计时归档输入。正式生成须待显存足够。通过率及前向均无新结论。
 
 2026-12-15 10:46 UTC，归档评分完成，M128 评分 2.98 倍，属于满负载共享窗口。完整生成尚受单卡显存限制。自动恢复与分析命令见[检查点](pause_checkpoint.current.md)和[协议](../../analysis_outputs/dreamon_local_score_20261215_v1/protocol.zh.md)。
+
+2026-12-15 11:57 UTC。显存阻塞已解除。真实自然 B_9 完整复现。正式评分计时锁定 M128，单调用 125.47 微秒，B 为 343.49 微秒。正在从头生成，随后回放、五轮端到端计时、单独插桩和复核。以 local/run.log 和 local/postprocess.log 为准，不重复启动。
