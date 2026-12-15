@@ -1,3 +1,7 @@
+# 2026-12-15 第一阶段局部评分 v1
+
+执行[研究协议](../../analysis_outputs/dreamon_local_score_20261215_v1/protocol.zh.md)和[分步计划](../superpowers/plans/2026-12-15-dreamon-local-score.md)。当前实现、测试、复原与计时。命令、环境、风险、判据及预期见协议。日志在实验目录 local/，更新 checkpoint、dashboard 和中文报告。reviewer_gate_disabled，串行本地差异检查和复测，残余风险为缺少独立复核。
+
 # 已完成：有限阈值轨迹回放与受控分叉
 
 2026-11-16，用户固定清单已完成，status=delivery_completed、交付验收passed。

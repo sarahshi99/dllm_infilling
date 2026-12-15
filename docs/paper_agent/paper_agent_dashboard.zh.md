@@ -498,3 +498,7 @@ DLLM 代码 infilling 的 inference-time length control 不能简化为单一长
 - 总主前向108241、物理头33570、记录6.335小时；共享H200 GPU0，无重试、无他人任务干预，不以日志时间宣称加速。执行未完成项无，六条顺序2×2及139 .90无扩展为N/A。
 - 分支codex/dreamon-threshold-trace-fork-20261112-v1；回放418e73e、分叉4e48940、技术复核b743a41。仅完成用户有限清单，无训练/阈值搜索/扩大面板/主分支合并。
 - [五问与完整报告](../../analysis_outputs/dreamon_threshold_trace_fork_20261112_v1/report.zh.md)、[恢复/证据入口](../../analysis_outputs/dreamon_threshold_trace_fork_20261112_v1/resume.md)；status=delivery_completed、delivery_verification=passed，模型与本任务tmux已退出。
+## 2026-12-15 局部评分 v1 · 执行中
+
+分支 exp/dreamon-local-score-20261215-v1，起点 4ee74bf，第一阶段推理，研究问题是局部归一化能否保留质量并加速。见[协议和命令](../../analysis_outputs/dreamon_local_score_20261215_v1/protocol.zh.md)。CPU 测试 19 通过，CUDA 融合内核单测通过，指定六例快照评分核对通过。单卡 H200 0 被其他服务占用大部分显存，尚无正式新生成结论。tmux local_score_archive_1215（PID 1735632，10:08:37 UTC），随后 local_score_full_1215。日志和进度在实验目录 local/{archive.log,run.log,progress.json}。
+恢复时先检查 tmux、日志尾部和 GPU 负载，复用专用 SQLite，避免重复启动。下一步为自然复现、独立计时选择、按条件生成并复核。无训练或合并授权。reviewer_gate_disabled，采用本地差异检查和复测。
