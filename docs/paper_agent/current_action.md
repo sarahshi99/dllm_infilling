@@ -1,6 +1,6 @@
-# 2026-12-15 第一阶段局部评分 v1
+# 2026-12-15 第一阶段局部评分 v1 已完成
 
-执行[研究协议](../../analysis_outputs/dreamon_local_score_20261215_v1/protocol.zh.md)和[分步计划](../superpowers/plans/2026-12-15-dreamon-local-score.md)。当前实现、测试、复原与计时。命令、环境、风险、判据及预期见协议。日志在实验目录 local/，更新 checkpoint、dashboard 和中文报告。reviewer_gate_disabled，串行本地差异检查和复测，残余风险为缺少独立复核。
+按[协议](../../analysis_outputs/dreamon_local_score_20261215_v1/protocol.zh.md)和[计划](../superpowers/plans/2026-12-15-dreamon-local-score.md)执行完毕。[报告](../../analysis_outputs/dreamon_local_score_20261215_v1/report.zh.md)记录 M128 的独立质量、评分及端到端数据。[复核](../../analysis_outputs/dreamon_local_score_20261215_v1/verification.json)通过。推理与后处理均已退出，不启动第二阶段。
 
 # 已完成：有限阈值轨迹回放与受控分叉
 

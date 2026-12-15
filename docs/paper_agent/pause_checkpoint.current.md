@@ -1,3 +1,11 @@
+## 2026-12-15 局部评分 v1 已完成
+
+分支 `exp/dreamon-local-score-20261215-v1` 从 `4ee74bf` 建立。正式推理版本 `b8d8f56`。见[中文报告](../../analysis_outputs/dreamon_local_score_20261215_v1/report.zh.md)、[协议与复现命令](../../analysis_outputs/dreamon_local_score_20261215_v1/protocol.zh.md)和[逐项复核](../../analysis_outputs/dreamon_local_score_20261215_v1/verification.json)。
+
+- H200 NVL 单卡，DreamOn-v0-7B，HumanEval 单行。自然 B_9 完整复现，6769 个事件全部核对。独立生成前锁定 M128，955/1033 通过，题等权 86.204%，相对 B_9 救回和改错均为 0。6050 次前向保留 98.07% 的前向收益。
+- 同窗 164 题五轮，M128 评分加速 2.738 倍，端到端相对 B_9 每轮省 0.195 秒，配对 95% 区间为 [0.106, 0.289] 秒。相对 K2_9 的耗时差和质量差区间均含零。相对 K1 无足够证据支持 1 个百分点质量容差。
+- 运行和后处理均以 0 退出。27 项测试通过，17 个配对区间复算通过。reviewer_gate_disabled，采用本地差异检查和复算。服务器实验目录的 `local/` 保留原始张量、运行账本和日志。第一阶段结束，无在跑任务或待续步骤。未训练、未修改权重或正式阈值、未合并主分支。
+
 <!-- dreamon_threshold_20261104_v1 -->
 # dreamon_threshold_20261104_v1 checkpoint
 
@@ -880,17 +888,3 @@ Dream Base和DiffuCoder Base均因持续下载错误、0完整shard停在GPU前�
 ## 2026-10-15 并行扩删坐标补验 v2 自动完成记录
 
 状态complete；新生成126，有证明复用37596；修补评分救回/改错5/2。证据analysis_outputs/structure_coordinate_fix_20261015_v2/report.zh.md。旧v1表不改，旧单行K2仅历史参照，修补贡献与学习贡献分开；无思维导图修改或后续四头训练。
-## 2026-12-15 局部评分 v1 · 执行中
-
-分支 exp/dreamon-local-score-20261215-v1，起点 4ee74bf，第一阶段推理，研究问题是局部归一化能否保留质量并加速。见[协议和命令](../../analysis_outputs/dreamon_local_score_20261215_v1/protocol.zh.md)。CPU 测试 19 通过，CUDA 融合内核单测通过，指定六例快照评分核对通过。单卡 H200 0 被其他服务占用大部分显存，尚无正式新生成结论。tmux local_score_archive_1215（PID 1735632，10:08:37 UTC），随后 local_score_full_1215。日志和进度在实验目录 local/{archive.log,run.log,progress.json}。
-恢复时先检查 tmux、日志尾部和 GPU 负载，复用专用 SQLite，避免重复启动。下一步为自然复现、独立计时选择、按条件生成并复核。无训练或合并授权。reviewer_gate_disabled，采用本地差异检查和复测。
-
-2026-12-15 10:24 UTC。已完成[历史快照与逐事件复核](../../analysis_outputs/dreamon_local_score_20261215_v1/archive/report.zh.md)，四档分歧 829/97/55/31。tmux local_score_full_1215，Python PID 1787757，正在单独计时归档输入。正式生成须待显存足够。通过率及前向均无新结论。
-
-## 2026-12-15 10:46 UTC 等待显存
-
-历史真实张量上两个版本的计时已完成，[结果](../../analysis_outputs/dreamon_local_score_20261215_v1/archive/report.zh.md)已推送 b74b066。融合 M128 每轮 3.074 秒，同窗 B 9.150 秒。重负载共享卡，不能推断端到端。单卡唯一 H200 GPU0 当时只余约 2.5 GiB，装不下 BF16 模型。无其他映射设备，不抢占。
-
-local_score_full_1215 的 PID 1787757 每 30 秒复查，实际命令见协议，进度 local/run.log，local/ 下有 run.exit 和 allocation.jsonl。local_score_report_1215 的 PID 1875171 等待退出 0 后执行 analyze、verify、report，结果在 local/postprocess.log 和正式目录。只读查看 tmux 与日志，未退出时不要再启动模型。恢复提示为先检查显存和最新阶段，再核对复现与选择，最后复核正式报告并单独提交。若未获得显存，必要条件为同机单卡腾出模型空间或获准等价节点。禁止拼接计时或自行训练。
-
-2026-12-15 11:57 UTC。显存阻塞已解除。真实自然 B_9 完整复现。正式评分计时锁定 M128，单调用 125.47 微秒，B 为 343.49 微秒。正在从头生成，随后回放、五轮端到端计时、单独插桩和复核。以 local/run.log 和 local/postprocess.log 为准，不重复启动。

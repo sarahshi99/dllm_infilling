@@ -1,0 +1,24 @@
+{
+  "disagreements": {
+    "M0": 829,
+    "M128": 31,
+    "M32": 55,
+    "M8": 97
+  },
+  "exact_event_identities": 6769,
+  "first_disagreement_records": 744,
+  "independent_fold_fits": 5,
+  "independent_intervals": 17,
+  "independent_post_split_calls": 169,
+  "local_score_prefix_matches": 6604,
+  "max_interval_roundoff": 1.0658141036401503e-14,
+  "new_B_cases": 1033,
+  "quality_rows": 6198,
+  "replay_cases": 164,
+  "reproduced_first_divergences": 31,
+  "scope": "new generation and paired timing",
+  "score_selection_recomputed": true,
+  "scoring_calls_per_implementation": 32025,
+  "selected": "M128",
+  "timed_rows": 4100
+}

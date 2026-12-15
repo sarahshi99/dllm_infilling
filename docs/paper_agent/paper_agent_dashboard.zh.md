@@ -1,3 +1,11 @@
+## 2026-12-15 局部评分 v1 已完成
+
+分支 `exp/dreamon-local-score-20261215-v1` 从 `4ee74bf` 建立。正式推理版本 `b8d8f56`。见[中文报告](../../analysis_outputs/dreamon_local_score_20261215_v1/report.zh.md)、[协议与复现命令](../../analysis_outputs/dreamon_local_score_20261215_v1/protocol.zh.md)和[逐项复核](../../analysis_outputs/dreamon_local_score_20261215_v1/verification.json)。
+
+- H200 NVL 单卡，DreamOn-v0-7B，HumanEval 单行。自然 B_9 完整复现，6769 个事件全部核对。独立生成前锁定 M128，955/1033 通过，题等权 86.204%，相对 B_9 救回和改错均为 0。6050 次前向保留 98.07% 的前向收益。
+- 同窗 164 题五轮，M128 评分加速 2.738 倍，端到端相对 B_9 每轮省 0.195 秒，配对 95% 区间为 [0.106, 0.289] 秒。相对 K2_9 的耗时差和质量差区间均含零。相对 K1 无足够证据支持 1 个百分点质量容差。
+- 运行和后处理均以 0 退出。27 项测试通过，17 个配对区间复算通过。reviewer_gate_disabled，采用本地差异检查和复算。服务器实验目录的 `local/` 保留原始张量、运行账本和日志。第一阶段结束，无在跑任务或待续步骤。未训练、未修改权重或正式阈值、未合并主分支。
+
 <!-- dreamon_threshold_20261104_v1 -->
 # dreamon_threshold_20261104_v1 checkpoint
 
@@ -498,15 +506,3 @@ DLLM 代码 infilling 的 inference-time length control 不能简化为单一长
 - 总主前向108241、物理头33570、记录6.335小时；共享H200 GPU0，无重试、无他人任务干预，不以日志时间宣称加速。执行未完成项无，六条顺序2×2及139 .90无扩展为N/A。
 - 分支codex/dreamon-threshold-trace-fork-20261112-v1；回放418e73e、分叉4e48940、技术复核b743a41。仅完成用户有限清单，无训练/阈值搜索/扩大面板/主分支合并。
 - [五问与完整报告](../../analysis_outputs/dreamon_threshold_trace_fork_20261112_v1/report.zh.md)、[恢复/证据入口](../../analysis_outputs/dreamon_threshold_trace_fork_20261112_v1/resume.md)；status=delivery_completed、delivery_verification=passed，模型与本任务tmux已退出。
-## 2026-12-15 局部评分 v1 · 执行中
-
-分支 exp/dreamon-local-score-20261215-v1，起点 4ee74bf，第一阶段推理，研究问题是局部归一化能否保留质量并加速。见[协议和命令](../../analysis_outputs/dreamon_local_score_20261215_v1/protocol.zh.md)。CPU 测试 19 通过，CUDA 融合内核单测通过，指定六例快照评分核对通过。单卡 H200 0 被其他服务占用大部分显存，尚无正式新生成结论。tmux local_score_archive_1215（PID 1735632，10:08:37 UTC），随后 local_score_full_1215。日志和进度在实验目录 local/{archive.log,run.log,progress.json}。
-恢复时先检查 tmux、日志尾部和 GPU 负载，复用专用 SQLite，避免重复启动。下一步为自然复现、独立计时选择、按条件生成并复核。无训练或合并授权。reviewer_gate_disabled，采用本地差异检查和复测。
-
-进展 10:17 UTC。已复核 600 余个快照填空。CPU 24 项通过，GPU 融合测试与官方评测器标准答案检查通过。已实现按题配对统计、五折对照、组件计时与首分歧追踪，正式结果待单卡显存。
-
-2026-12-15 10:24 UTC。已完成[历史快照与逐事件复核](../../analysis_outputs/dreamon_local_score_20261215_v1/archive/report.zh.md)，四档分歧 829/97/55/31。tmux local_score_full_1215，Python PID 1787757，正在单独计时归档输入。正式生成须待显存足够。通过率及前向均无新结论。
-
-2026-12-15 10:46 UTC，归档评分完成，M128 评分 2.98 倍，属于满负载共享窗口。完整生成尚受单卡显存限制。自动恢复与分析命令见[检查点](pause_checkpoint.current.md)和[协议](../../analysis_outputs/dreamon_local_score_20261215_v1/protocol.zh.md)。
-
-2026-12-15 11:57 UTC。显存阻塞已解除。真实自然 B_9 完整复现。正式评分计时锁定 M128，单调用 125.47 微秒，B 为 343.49 微秒。正在从头生成，随后回放、五轮端到端计时、单独插桩和复核。以 local/run.log 和 local/postprocess.log 为准，不重复启动。

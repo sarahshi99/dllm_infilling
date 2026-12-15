@@ -1,5 +1,9 @@
 # Experiment Results
 
+## 2026-12-15 DreamOn local scoring, phase one complete
+
+HumanEval single-line infilling on one H200 NVL at threshold 0.90. M128 disagreed with B_9 on 31 of 6,769 decisions. Independent generation passed 955/1,033 cases with 86.204% task-weighted accuracy, zero wins or losses against B_9 and 6,050 forwards. Scoring was 2.738 times as fast. Over 164 tasks the mean end-to-end saving per round was 0.195 s against B_9 (paired 95% interval 0.106 to 0.289 s). Neither quality nor speed was demonstrably better than K2_9. No training or threshold changes. See the [report](../../analysis_outputs/dreamon_local_score_20261215_v1/report.zh.md) and [protocol and commands](../../analysis_outputs/dreamon_local_score_20261215_v1/protocol.zh.md).
+
 Updated: 2026-07-12 UTC
 
 ## Cross-Experiment Validity Boundary

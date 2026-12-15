@@ -1,5 +1,9 @@
 # Experiment Results
 
+## 2026-12-15 DreamOn 第一阶段局部评分
+
+HumanEval 单行，阈值 0.90，单卡 H200 NVL。M128 在 6769 次评分中与 B_9 分歧 31 次。独立生成 955/1033 通过，题等权 86.204%，救回和改错均为 0，前向 6050 次。评分加速 2.738 倍，164 题面板端到端相对 B_9 平均省 0.195 秒，配对 95% 区间为 [0.106, 0.289] 秒。无法确认优于 K2_9。详见[结果和分组](../../analysis_outputs/dreamon_local_score_20261215_v1/report.zh.md)与[协议及命令](../../analysis_outputs/dreamon_local_score_20261215_v1/protocol.zh.md)。
+
 更新时间：2026-07-31 UTC
 
 ## DreamOn SingleLine order × parallelism × Markov premise diagnostic（2026-08-23）
