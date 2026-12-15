@@ -506,3 +506,5 @@ DLLM 代码 infilling 的 inference-time length control 不能简化为单一长
 进展 10:17 UTC。已复核 600 余个快照填空。CPU 24 项通过，GPU 融合测试与官方评测器标准答案检查通过。已实现按题配对统计、五折对照、组件计时与首分歧追踪，正式结果待单卡显存。
 
 2026-12-15 10:24 UTC。已完成[历史快照与逐事件复核](../../analysis_outputs/dreamon_local_score_20261215_v1/archive/report.zh.md)，四档分歧 829/97/55/31。tmux local_score_full_1215，Python PID 1787757，正在单独计时归档输入。正式生成须待显存足够。通过率及前向均无新结论。
+
+2026-12-15 10:46 UTC，归档评分完成，M128 评分 2.98 倍，属于满负载共享窗口。完整生成尚受单卡显存限制。自动恢复与分析命令见[检查点](pause_checkpoint.current.md)和[协议](../../analysis_outputs/dreamon_local_score_20261215_v1/protocol.zh.md)。

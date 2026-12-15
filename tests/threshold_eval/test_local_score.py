@@ -207,3 +207,13 @@ def test_nohead_timing_matches_reference(k):
     result = engine(Engine).decode(*args, record_trace=False)
     ref = engine(Old).decode(*args, record_trace=True)
     assert not timing_differences(result, ref)
+
+
+def test_report_respects_uncertainty():
+    from experiments.local_score.report import speed_verdict, margin_verdict
+    assert '不能' in speed_verdict(dict(lo=-1., hi=.01))
+    assert '不能' in speed_verdict(dict(lo=-1., hi=0.))
+    assert '更快' in speed_verdict(dict(lo=-1., hi=-.01))
+    assert '更慢' in speed_verdict(dict(lo=.01, hi=.02))
+    assert '证据不足' in margin_verdict(dict(lo=-1.05, hi=.12))
+    assert '支持' in margin_verdict(dict(lo=-.99, hi=.3))

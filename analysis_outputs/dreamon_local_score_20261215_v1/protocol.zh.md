@@ -47,3 +47,11 @@ OMP_NUM_THREADS=1 /home/shx/projects/dllm_infilling/.venvs/dreamon-repro/bin/pyt
 ```
 
 复核脚本直接从压缩数据重算。按 p 整组由低到高移动阈值检查五折拟合，核对四种局部集合嵌套、历史键、分子分母与首次动作分歧。计时完成时再校验每次调用配置次序及汇总耗时，重新选择并核对已锁定结果，逐行核对词元、官方判定、前向恒等式、回放和轮换。
+
+正式运行退出 0 后按下列顺序从本目录的可移植结果生成报告。若中断则先重跑同一 run 命令，检查 local/progress.json 和 local/run.log。不要同时启动第二个模型。
+
+```bash
+OMP_NUM_THREADS=1 /home/shx/projects/dllm_infilling/.venvs/dreamon-repro/bin/python -m experiments.local_score.analyze
+OMP_NUM_THREADS=1 /home/shx/projects/dllm_infilling/.venvs/dreamon-repro/bin/python -m experiments.local_score.verify
+OMP_NUM_THREADS=1 /home/shx/projects/dllm_infilling/.venvs/dreamon-repro/bin/python -m experiments.local_score.report
+```
