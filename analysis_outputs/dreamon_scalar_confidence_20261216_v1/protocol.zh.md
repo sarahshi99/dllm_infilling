@@ -49,3 +49,11 @@ CUDA_VISIBLE_DEVICES=0 TOKENIZERS_PARALLELISM=false OMP_NUM_THREADS=1 /home/shx/
 ```
 
 第二行由第一行内部执行，勿在模型运行时另起一份。聚类抽样按基础题编号升序，时长五轮合并与每轮平均同时报告。慢例另报 R≥20，和相对 B_9 多用至少三轮的净贡献。等放行数诊断按分数从高到低排列，相同分数沿用已固定的组和事件顺序，不借用教师标签排序。错放、错拒均以所在分组全部合格事件为分母。
+
+### 首次分歧状态的独立复核
+
+为避免把全程教师已分岔后的 f 误配给学生，窗口结束并通过 verify 后，从 4ee74bf 的 natural B_9 快照恢复相对 B_9 的救回、改错和多用至少三轮案例首次分歧处的实际状态。验证采样键、候选、链历史、p、q，按唯一状态重算 f。全程教师有共同前缀时再次逐值核验。此时所有学生选择、生成、判定和计时已结束。单独报告这些诊断调用，不计入任何正式轨迹的 R、J 或墙钟。结果只用于定位，不能单独归因为首次动作。
+
+```bash
+CUDA_VISIBLE_DEVICES=0 TOKENIZERS_PARALLELISM=false OMP_NUM_THREADS=1 /home/shx/projects/dllm_infilling/.venvs/dreamon-repro/bin/python -u -m experiments.scalar_confidence.focus >> analysis_outputs/dreamon_scalar_confidence_20261216_v1/local/focus.log 2>&1
+```

@@ -273,3 +273,17 @@ def test_progress_redirect(tmp_path,monkeypatch):
     monkeypatch.setattr(common,'LOCAL',tmp_path)
     common.progress('smoke',done=0)
     assert json.loads((tmp_path/'progress.json').read_text())['done']==0
+
+
+def test_same_prefix_teacher_is_state_matched():
+    from experiments.scalar_confidence.focus import same_prefix
+    def t(commit,score):
+        return dict(selected=[6,7],events=[dict(slot=0,raw=4,final=4,committed=True),
+             dict(slot=1,key=[42],position=7,raw=5,final=5,committed=commit,
+                  visible_slots=[0],mode='fixed_score',candidate_probability=score)],
+             submitted=[[6,4]]+([[7,5]] if commit else []),expand=[],delete=[],dynamic_length=64)
+    ev = dict(round=1,slot=1,key=[42],candidate=5,target=7)
+    history = [t(True,.94),t(False,.6)]
+    assert same_prefix(history,[t(True,.97),t(True,.98)],ev)==.98
+    assert same_prefix(history,[t(False,.80),t(True,.98)],ev) is None
+    assert same_prefix(history,[t(True,.98)],ev) is None
