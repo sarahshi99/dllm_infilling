@@ -1,0 +1,153 @@
+{
+  "audits": 124,
+  "by_bucket": {
+    "train|H4-old|1": {
+      "excluded": {
+        "special_candidate": 516
+      },
+      "groups": 2496,
+      "kept": 5734,
+      "raw": 6250,
+      "raw_accept": 4466,
+      "raw_groups": 2513,
+      "teacher_accept": 4909
+    },
+    "train|H4-old|2": {
+      "excluded": {
+        "special_candidate": 733
+      },
+      "groups": 2947,
+      "kept": 5517,
+      "raw": 6250,
+      "raw_accept": 1137,
+      "raw_groups": 2988,
+      "teacher_accept": 4888
+    },
+    "train|H4-old|3": {
+      "excluded": {
+        "special_candidate": 642
+      },
+      "groups": 3516,
+      "kept": 5608,
+      "raw": 6250,
+      "raw_accept": 728,
+      "raw_groups": 3550,
+      "teacher_accept": 4945
+    },
+    "train|Z4|1": {
+      "excluded": {
+        "special_candidate": 505
+      },
+      "groups": 2486,
+      "kept": 5745,
+      "raw": 6250,
+      "raw_accept": 4609,
+      "raw_groups": 2487,
+      "teacher_accept": 5055
+    },
+    "train|Z4|2": {
+      "excluded": {
+        "special_candidate": 769
+      },
+      "groups": 2870,
+      "kept": 5481,
+      "raw": 6250,
+      "raw_accept": 1159,
+      "raw_groups": 2882,
+      "teacher_accept": 4880
+    },
+    "train|Z4|3": {
+      "excluded": {
+        "special_candidate": 627
+      },
+      "groups": 3511,
+      "kept": 5623,
+      "raw": 6250,
+      "raw_accept": 766,
+      "raw_groups": 3538,
+      "teacher_accept": 5040
+    },
+    "validation|H4-old|1": {
+      "excluded": {
+        "special_candidate": 51
+      },
+      "groups": 256,
+      "kept": 574,
+      "raw": 625,
+      "raw_accept": 446,
+      "raw_groups": 256,
+      "teacher_accept": 488
+    },
+    "validation|H4-old|2": {
+      "excluded": {
+        "special_candidate": 84
+      },
+      "groups": 305,
+      "kept": 541,
+      "raw": 625,
+      "raw_accept": 106,
+      "raw_groups": 311,
+      "teacher_accept": 488
+    },
+    "validation|H4-old|3": {
+      "excluded": {
+        "special_candidate": 60
+      },
+      "groups": 360,
+      "kept": 565,
+      "raw": 625,
+      "raw_accept": 71,
+      "raw_groups": 369,
+      "teacher_accept": 507
+    },
+    "validation|Z4|1": {
+      "excluded": {
+        "special_candidate": 50
+      },
+      "groups": 244,
+      "kept": 575,
+      "raw": 625,
+      "raw_accept": 468,
+      "raw_groups": 244,
+      "teacher_accept": 509
+    },
+    "validation|Z4|2": {
+      "excluded": {
+        "special_candidate": 69
+      },
+      "groups": 280,
+      "kept": 556,
+      "raw": 625,
+      "raw_accept": 116,
+      "raw_groups": 280,
+      "teacher_accept": 498
+    },
+    "validation|Z4|3": {
+      "excluded": {
+        "special_candidate": 70
+      },
+      "groups": 339,
+      "kept": 555,
+      "raw": 625,
+      "raw_accept": 68,
+      "raw_groups": 344,
+      "teacher_accept": 491
+    }
+  },
+  "excluded": {
+    "special_candidate": 4176
+  },
+  "groups": {
+    "calibration": 360,
+    "selection": 361,
+    "train": 7255
+  },
+  "kept": 37074,
+  "protected_p": 3,
+  "raw": 41250,
+  "states": {
+    "calibration": 1767,
+    "selection": 1599,
+    "train": 33708
+  }
+}

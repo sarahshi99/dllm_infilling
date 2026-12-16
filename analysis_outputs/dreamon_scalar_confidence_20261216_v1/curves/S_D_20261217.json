@@ -1,0 +1,65 @@
+{
+  "batches_per_epoch": 263,
+  "best": 5,
+  "curve": [
+    {
+      "disagreements": 827,
+      "epoch": 0,
+      "loss": 0.26259750798509573,
+      "loss_event": 0.26548296213150024,
+      "max_p_error": 5.960464477539063e-08,
+      "train_loss": null,
+      "updates": 0
+    },
+    {
+      "disagreements": 190,
+      "epoch": 1,
+      "loss": 0.13925071709528244,
+      "loss_event": 0.15937183797359467,
+      "max_p_error": 0.5150976181030273,
+      "train_loss": 0.19040293991565704,
+      "updates": 263
+    },
+    {
+      "disagreements": 162,
+      "epoch": 2,
+      "loss": 0.13400012057998398,
+      "loss_event": 0.15485933423042297,
+      "max_p_error": 0.7252633571624756,
+      "train_loss": 0.1627146452665329,
+      "updates": 263
+    },
+    {
+      "disagreements": 165,
+      "epoch": 3,
+      "loss": 0.13213088059190506,
+      "loss_event": 0.15170389413833618,
+      "max_p_error": 0.8126345872879028,
+      "train_loss": 0.15805889666080475,
+      "updates": 263
+    },
+    {
+      "disagreements": 159,
+      "epoch": 4,
+      "loss": 0.13184769218288947,
+      "loss_event": 0.15092235803604126,
+      "max_p_error": 0.8849617838859558,
+      "train_loss": 0.15321500599384308,
+      "updates": 263
+    },
+    {
+      "disagreements": 145,
+      "epoch": 5,
+      "loss": 0.12984894315189577,
+      "loss_event": 0.14925943315029144,
+      "max_p_error": 0.9007003307342529,
+      "train_loss": 0.14899224042892456,
+      "updates": 263
+    }
+  ],
+  "name": "S_D",
+  "no_gain": false,
+  "parameters": 142753,
+  "seed": 20261217,
+  "tail_omitted_per_epoch": 44
+}

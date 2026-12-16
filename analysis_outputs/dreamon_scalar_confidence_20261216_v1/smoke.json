@@ -1,0 +1,52 @@
+{
+  "features": [
+    "p",
+    "ids",
+    "valid",
+    "h",
+    "comp"
+  ],
+  "frozen_no_grad": true,
+  "logit_protection": "clamp p in float64 to [1e-12,1-1e-12], logit then FP32",
+  "loss": "BCEWithLogits(logit(p)+d,f)",
+  "overfit_final": 0.05302023887634277,
+  "overfit_initial": 0.250546395778656,
+  "reset": true,
+  "zero": {
+    "S_A": {
+      "online": 0.9986361861228943,
+      "raw": 0.9986361861228943,
+      "zero_max": 0.0
+    },
+    "S_B": {
+      "online": 0.9986361861228943,
+      "raw": 0.9986361861228943,
+      "zero_max": 0.0
+    },
+    "S_C": {
+      "online": 0.9986361861228943,
+      "raw": 0.9986361861228943,
+      "zero_max": 0.0
+    },
+    "S_C0": {
+      "online": 0.9986361861228943,
+      "raw": 0.9986361861228943,
+      "zero_max": 0.0
+    },
+    "S_C1": {
+      "online": 0.9986361861228943,
+      "raw": 0.9986361861228943,
+      "zero_max": 0.0
+    },
+    "S_D": {
+      "online": 0.9986361861228943,
+      "raw": 0.9986361861228943,
+      "zero_max": 0.0
+    },
+    "S_E": {
+      "online": 0.9986361861228943,
+      "raw": 0.9986361861228943,
+      "zero_max": 0.0
+    }
+  }
+}

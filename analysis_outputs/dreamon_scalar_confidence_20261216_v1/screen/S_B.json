@@ -1,0 +1,14 @@
+{
+  "best": 3,
+  "disagreements": 216,
+  "events": 2492,
+  "loss": 0.11679070240071425,
+  "loss_event": 0.12867382168769836,
+  "max_p_error": 0.8912382125854492,
+  "name": "S_B",
+  "online_max_error": 0.0,
+  "parameters": 140449,
+  "seed": 20261216,
+  "timed": 128,
+  "wall_ns": 291636485
+}
