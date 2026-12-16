@@ -1,0 +1,16 @@
+{
+  "R": 3369,
+  "eligible_groups": {
+    "calibration": 362,
+    "selection": 363
+  },
+  "groups": {
+    "calibration": 362,
+    "selection": 363
+  },
+  "label_forwards": 4719,
+  "states": {
+    "calibration": 2497,
+    "selection": 2222
+  }
+}

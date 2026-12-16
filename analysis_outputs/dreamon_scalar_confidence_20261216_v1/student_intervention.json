@@ -1,0 +1,366 @@
+{
+  "S_C_20261216": {
+    "main": {
+      "changed_outputs": 19,
+      "changes": 37,
+      "ci_R": [
+        -1.0168064024390244,
+        0.16310975609756098
+      ],
+      "ci_pass": [
+        -0.018292682926829267,
+        0.018292682926829267
+      ],
+      "extra_accept": 35,
+      "extra_defer": 2,
+      "losses": 4,
+      "max_delta": 40,
+      "mean_R": -0.28353658536585363,
+      "mean_pass": 0.0,
+      "min_delta": -51,
+      "pairs": 656,
+      "states": 164,
+      "sum_R": -186,
+      "tail_ge3": 5,
+      "tail_sum": 80,
+      "wins": 4
+    },
+    "targeted": {
+      "changed_outputs": 5,
+      "changes": 26,
+      "ci_R": [
+        -0.4140625,
+        0.3984375
+      ],
+      "ci_pass": [
+        0.0,
+        0.0
+      ],
+      "extra_accept": 22,
+      "extra_defer": 4,
+      "losses": 0,
+      "max_delta": 38,
+      "mean_R": -0.046875,
+      "mean_pass": 0.0,
+      "min_delta": -7,
+      "pairs": 256,
+      "states": 64,
+      "sum_R": -12,
+      "tail_ge3": 5,
+      "tail_sum": 54,
+      "wins": 0
+    }
+  },
+  "S_D1_20261216": {
+    "main": {
+      "changed_outputs": 11,
+      "changes": 39,
+      "ci_R": [
+        -1.0015243902439024,
+        0.17530487804878048
+      ],
+      "ci_pass": [
+        0.0,
+        0.0
+      ],
+      "extra_accept": 36,
+      "extra_defer": 3,
+      "losses": 0,
+      "max_delta": 40,
+      "mean_R": -0.2698170731707317,
+      "mean_pass": 0.0,
+      "min_delta": -51,
+      "pairs": 656,
+      "states": 164,
+      "sum_R": -177,
+      "tail_ge3": 5,
+      "tail_sum": 80,
+      "wins": 0
+    },
+    "targeted": {
+      "changed_outputs": 0,
+      "changes": 26,
+      "ci_R": [
+        -0.65625,
+        -0.15625
+      ],
+      "ci_pass": [
+        0.0,
+        0.0
+      ],
+      "extra_accept": 23,
+      "extra_defer": 3,
+      "losses": 0,
+      "max_delta": 1,
+      "mean_R": -0.375,
+      "mean_pass": 0.0,
+      "min_delta": -7,
+      "pairs": 256,
+      "states": 64,
+      "sum_R": -96,
+      "tail_ge3": 0,
+      "tail_sum": 0,
+      "wins": 0
+    }
+  },
+  "S_D1_20261217": {
+    "main": {
+      "changed_outputs": 11,
+      "changes": 40,
+      "ci_R": [
+        -1.0015243902439024,
+        0.17530487804878048
+      ],
+      "ci_pass": [
+        0.0,
+        0.0
+      ],
+      "extra_accept": 36,
+      "extra_defer": 4,
+      "losses": 0,
+      "max_delta": 40,
+      "mean_R": -0.2698170731707317,
+      "mean_pass": 0.0,
+      "min_delta": -51,
+      "pairs": 656,
+      "states": 164,
+      "sum_R": -177,
+      "tail_ge3": 5,
+      "tail_sum": 80,
+      "wins": 0
+    },
+    "targeted": {
+      "changed_outputs": 4,
+      "changes": 24,
+      "ci_R": [
+        -0.59375,
+        -0.0390625
+      ],
+      "ci_pass": [
+        0.0,
+        0.0
+      ],
+      "extra_accept": 22,
+      "extra_defer": 2,
+      "losses": 0,
+      "max_delta": 4,
+      "mean_R": -0.296875,
+      "mean_pass": 0.0,
+      "min_delta": -7,
+      "pairs": 256,
+      "states": 64,
+      "sum_R": -76,
+      "tail_ge3": 4,
+      "tail_sum": 16,
+      "wins": 0
+    }
+  },
+  "S_D1_20261218": {
+    "main": {
+      "changed_outputs": 11,
+      "changes": 40,
+      "ci_R": [
+        -1.0076219512195121,
+        0.16920731707317074
+      ],
+      "ci_pass": [
+        0.0,
+        0.0
+      ],
+      "extra_accept": 37,
+      "extra_defer": 3,
+      "losses": 0,
+      "max_delta": 40,
+      "mean_R": -0.2759146341463415,
+      "mean_pass": 0.0,
+      "min_delta": -51,
+      "pairs": 656,
+      "states": 164,
+      "sum_R": -181,
+      "tail_ge3": 5,
+      "tail_sum": 80,
+      "wins": 0
+    },
+    "targeted": {
+      "changed_outputs": 0,
+      "changes": 26,
+      "ci_R": [
+        -0.65625,
+        -0.15625
+      ],
+      "ci_pass": [
+        0.0,
+        0.0
+      ],
+      "extra_accept": 23,
+      "extra_defer": 3,
+      "losses": 0,
+      "max_delta": 1,
+      "mean_R": -0.375,
+      "mean_pass": 0.0,
+      "min_delta": -7,
+      "pairs": 256,
+      "states": 64,
+      "sum_R": -96,
+      "tail_ge3": 0,
+      "tail_sum": 0,
+      "wins": 0
+    }
+  },
+  "S_D_20261216": {
+    "main": {
+      "changed_outputs": 7,
+      "changes": 38,
+      "ci_R": [
+        -1.0183307926829268,
+        0.08384146341463415
+      ],
+      "ci_pass": [
+        0.0,
+        0.0
+      ],
+      "extra_accept": 34,
+      "extra_defer": 4,
+      "losses": 0,
+      "max_delta": 40,
+      "mean_R": -0.3246951219512195,
+      "mean_pass": 0.0,
+      "min_delta": -51,
+      "pairs": 656,
+      "states": 164,
+      "sum_R": -213,
+      "tail_ge3": 1,
+      "tail_sum": 40,
+      "wins": 0
+    },
+    "targeted": {
+      "changed_outputs": 0,
+      "changes": 26,
+      "ci_R": [
+        -0.6015625,
+        -0.09375
+      ],
+      "ci_pass": [
+        0.0,
+        0.0
+      ],
+      "extra_accept": 21,
+      "extra_defer": 5,
+      "losses": 0,
+      "max_delta": 1,
+      "mean_R": -0.3125,
+      "mean_pass": 0.0,
+      "min_delta": -7,
+      "pairs": 256,
+      "states": 64,
+      "sum_R": -80,
+      "tail_ge3": 0,
+      "tail_sum": 0,
+      "wins": 0
+    }
+  },
+  "S_D_20261217": {
+    "main": {
+      "changed_outputs": 11,
+      "changes": 38,
+      "ci_R": [
+        -0.9969893292682926,
+        0.18140243902439024
+      ],
+      "ci_pass": [
+        0.0,
+        0.0
+      ],
+      "extra_accept": 34,
+      "extra_defer": 4,
+      "losses": 0,
+      "max_delta": 40,
+      "mean_R": -0.26371951219512196,
+      "mean_pass": 0.0,
+      "min_delta": -51,
+      "pairs": 656,
+      "states": 164,
+      "sum_R": -173,
+      "tail_ge3": 5,
+      "tail_sum": 80,
+      "wins": 0
+    },
+    "targeted": {
+      "changed_outputs": 0,
+      "changes": 24,
+      "ci_R": [
+        -0.625,
+        -0.1328125
+      ],
+      "ci_pass": [
+        0.0,
+        0.0
+      ],
+      "extra_accept": 21,
+      "extra_defer": 3,
+      "losses": 0,
+      "max_delta": 1,
+      "mean_R": -0.34375,
+      "mean_pass": 0.0,
+      "min_delta": -7,
+      "pairs": 256,
+      "states": 64,
+      "sum_R": -88,
+      "tail_ge3": 0,
+      "tail_sum": 0,
+      "wins": 0
+    }
+  },
+  "S_D_20261218": {
+    "main": {
+      "changed_outputs": 11,
+      "changes": 41,
+      "ci_R": [
+        -0.9939024390243902,
+        0.1875
+      ],
+      "ci_pass": [
+        0.0,
+        0.0
+      ],
+      "extra_accept": 36,
+      "extra_defer": 5,
+      "losses": 0,
+      "max_delta": 40,
+      "mean_R": -0.2576219512195122,
+      "mean_pass": 0.0,
+      "min_delta": -51,
+      "pairs": 656,
+      "states": 164,
+      "sum_R": -169,
+      "tail_ge3": 5,
+      "tail_sum": 80,
+      "wins": 0
+    },
+    "targeted": {
+      "changed_outputs": 0,
+      "changes": 24,
+      "ci_R": [
+        -0.59375,
+        -0.1015625
+      ],
+      "ci_pass": [
+        0.0,
+        0.0
+      ],
+      "extra_accept": 21,
+      "extra_defer": 3,
+      "losses": 0,
+      "max_delta": 1,
+      "mean_R": -0.3125,
+      "mean_pass": 0.0,
+      "min_delta": -7,
+      "pairs": 256,
+      "states": 64,
+      "sum_R": -80,
+      "tail_ge3": 0,
+      "tail_sum": 0,
+      "wins": 0
+    }
+  }
+}

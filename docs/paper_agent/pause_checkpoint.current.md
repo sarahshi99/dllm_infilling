@@ -3,8 +3,9 @@
 工作树 /home/shx/.codex/worktrees/dreamon-scalar-confidence-20261216-v1/dllm_infilling，分支 exp/dreamon-scalar-confidence-20261216-v1，基点 b59d0ca。教师 e25a7ac，训练入口 eee0f81。[实验说明和恢复命令](../../analysis_outputs/dreamon_scalar_confidence_20261216_v1/protocol.zh.md)与[决定](../../analysis_outputs/dreamon_scalar_confidence_20261216_v1/decision.json)。
 
 - 1033 行 B_9、6769 个事件、228 个快照均核对通过。主面板单次干预 4 救回、4 改错、少 263 次剩余前向，111/L9 占其中 203 次。全程教师 954 通过，Q 86.588%，相对 B_9 救回 3、改错 4，ΔQ 95% 区间 [−0.539,1.821] pp。R 5327，J 6131，实际 11458。ΔR 每行 −0.686 [−0.898,−0.490]。否决不成立。共享 H200，无教师加速推断。
-- 23:21 上海时间，47 项回归通过。监督会话 dreamon_scalar_20261216_follow，学生会话 dreamon_scalar_20261216_student，进程 2090550。先看 local/progress.json 和 local/student.log，勿另起第二进程。后续完成自生成、独立生成与计时、复算和中文结论。遇错误按协议同命令恢复。reviewer_gate_disabled，采用本地差异和独立复算。
-- 23:48 上海时间，H1 过滤后训练 33708、验证 3366，124 次模型重算逐值相等。363 个选型组 2492 次 B 决策选 S_D、简化 S_D1。13 次训练完成，首种子 20261216。362 个校准组共 2777 事件，原分 0.6641857028007507、旧头 0.7669340372085571 各放行 2423，与学生 0.90 相同。已启动学生自生成状态采集，学生 HumanEval 尚未开始。
+- 23:21 上海时间，47 项回归通过。监督会话 dreamon_scalar_20261216_follow，学生会话 dreamon_scalar_20261216_student，进程 2090550。先看 local/progress.json 和 local/student.log，勿另起第二进程。后续完成独立生成与计时、复算和中文结论。遇错误按协议同命令恢复。reviewer_gate_disabled，采用本地差异和独立复算。
+- 23:48 上海时间，H1 过滤后训练 33708、验证 3366，124 次模型重算逐值相等。363 个选型组 2492 次 B 决策选 S_D、简化 S_D1。13 次训练完成，首种子 20261216。362 个校准组共 2777 事件，原分 0.6641857028007507、旧头 0.7669340372085571 各放行 2423，与学生 0.90 相同。选型与校准先于学生 HumanEval 固定。
+- 12 月 17 日 00:01 上海时间，自生成 4719 个事件全部动作一致。[OpenCoder 详表](../../analysis_outputs/dreamon_scalar_confidence_20261216_v1/opencoder.zh.md)。主面板学生首种子单次干预少 213 次前向，其中 203 次来自一个状态。九组全程从头生成中。
 
 ## 2026-12-15 局部评分 v1 已完成
 
