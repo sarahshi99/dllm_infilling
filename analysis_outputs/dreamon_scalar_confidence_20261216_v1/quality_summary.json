@@ -1,0 +1,717 @@
+{
+  "A_9": {
+    "J": 0,
+    "O": 8744,
+    "Q_ci": [
+      81.227368471993,
+      89.82147181284697
+    ],
+    "Q_pct": 85.67515541440446,
+    "R_ge20": 37,
+    "R_ge20_total": 1693,
+    "R_max": 75,
+    "R_mean": 6.545014520813165,
+    "R_mean_ci": [
+      5.961447835892949,
+      7.236670344456404
+    ],
+    "R_p95": 15.399999999999977,
+    "R_p99": 59.3599999999999,
+    "R_total_ci": [
+      6004.0,
+      7569.049999999999
+    ],
+    "S": 3376,
+    "Z": 1393,
+    "accepts": null,
+    "delete_count": 58612,
+    "evaluation": {
+      "historical": 1033
+    },
+    "expand_count": 1244,
+    "final_remaining_masks": 0,
+    "forward_count": 6761,
+    "fraction_retained": 0.0,
+    "head_calls": 0,
+    "n": 1033,
+    "passed": 949,
+    "release": null,
+    "scores": 0,
+    "total_nfe": 6761,
+    "unfinished": 0
+  },
+  "B_9": {
+    "J": 0,
+    "O": 8750,
+    "Q_ci": [
+      81.82011208152494,
+      90.29426404610936
+    ],
+    "Q_pct": 86.20390650036029,
+    "R_ge20": 29,
+    "R_ge20_total": 1436,
+    "R_max": 75,
+    "R_mean": 5.843175217812197,
+    "R_mean_ci": [
+      5.295754809498972,
+      6.482052516081588
+    ],
+    "R_p95": 14.0,
+    "R_p99": 56.67999999999995,
+    "R_total_ci": [
+      5330.0,
+      6784.025
+    ],
+    "S": 4098,
+    "Z": 1384,
+    "accepts": 3996,
+    "delete_count": 58495,
+    "evaluation": {
+      "historical": 1033
+    },
+    "expand_count": 1133,
+    "final_remaining_masks": 0,
+    "forward_count": 6036,
+    "fraction_retained": 1.0,
+    "head_calls": 6769,
+    "n": 1033,
+    "passed": 955,
+    "release": 0.5903383069877383,
+    "scores": 6769,
+    "total_nfe": 6036,
+    "unfinished": 0
+  },
+  "C_9": {
+    "J": 0,
+    "O": 8750,
+    "Q_ci": [
+      81.82011208152494,
+      90.29426404610936
+    ],
+    "Q_pct": 86.20390650036029,
+    "R_ge20": 29,
+    "R_ge20_total": 1435,
+    "R_max": 75,
+    "R_mean": 5.838334946757018,
+    "R_mean_ci": [
+      5.292455306074932,
+      6.472635873155692
+    ],
+    "R_p95": 14.0,
+    "R_p99": 56.67999999999995,
+    "R_total_ci": [
+      5326.975,
+      6775.0
+    ],
+    "S": 4102,
+    "Z": 1383,
+    "accepts": null,
+    "delete_count": 58490,
+    "evaluation": {
+      "historical": 1033
+    },
+    "expand_count": 1128,
+    "final_remaining_masks": 0,
+    "forward_count": 6031,
+    "fraction_retained": 1.006896551724138,
+    "head_calls": 6769,
+    "n": 1033,
+    "passed": 955,
+    "release": null,
+    "scores": 6769,
+    "total_nfe": 6031,
+    "unfinished": 0
+  },
+  "K1": {
+    "J": 0,
+    "O": 9111,
+    "Q_ci": [
+      81.24835655113858,
+      89.91975421681975
+    ],
+    "Q_pct": 85.73910929856052,
+    "R_ge20": 67,
+    "R_ge20_total": 1805,
+    "R_max": 56,
+    "R_mean": 9.841239109390125,
+    "R_mean_ci": [
+      9.441248864220372,
+      10.305212700569358
+    ],
+    "R_p95": 21.0,
+    "R_p99": 34.0,
+    "R_total_ci": [
+      9074.0,
+      11344.05
+    ],
+    "S": 0,
+    "Z": 1055,
+    "accepts": null,
+    "delete_count": 57003,
+    "evaluation": {
+      "historical": 1033
+    },
+    "expand_count": 2,
+    "final_remaining_masks": 0,
+    "forward_count": 10166,
+    "fraction_retained": -4.696551724137931,
+    "head_calls": 0,
+    "n": 1033,
+    "passed": 949,
+    "release": null,
+    "scores": 0,
+    "total_nfe": 10166,
+    "unfinished": 0
+  },
+  "K2_9": {
+    "J": 0,
+    "O": 8817,
+    "Q_ci": [
+      80.6290348816424,
+      89.3978851010101
+    ],
+    "Q_pct": 85.16724414510037,
+    "R_ge20": 17,
+    "R_ge20_total": 593,
+    "R_max": 76,
+    "R_mean": 6.3272023233301065,
+    "R_mean_ci": [
+      5.977335500901365,
+      6.745013260293031
+    ],
+    "R_p95": 14.0,
+    "R_p99": 22.67999999999995,
+    "R_total_ci": [
+      5870.975,
+      7229.0
+    ],
+    "S": 3057,
+    "Z": 776,
+    "accepts": null,
+    "delete_count": 57545,
+    "evaluation": {
+      "historical": 1033
+    },
+    "expand_count": 250,
+    "final_remaining_masks": 0,
+    "forward_count": 6536,
+    "fraction_retained": 0.3103448275862069,
+    "head_calls": 0,
+    "n": 1033,
+    "passed": 946,
+    "release": null,
+    "scores": 0,
+    "total_nfe": 6536,
+    "unfinished": 0
+  },
+  "M128": {
+    "J": 0,
+    "O": 8749,
+    "Q_ci": [
+      81.82011208152494,
+      90.29426404610936
+    ],
+    "Q_pct": 86.20390650036029,
+    "R_ge20": 29,
+    "R_ge20_total": 1437,
+    "R_max": 75,
+    "R_mean": 5.856727976766699,
+    "R_mean_ci": [
+      5.3133575069035635,
+      6.497332753794648
+    ],
+    "R_p95": 14.0,
+    "R_p99": 56.67999999999995,
+    "R_total_ci": [
+      5344.0,
+      6798.0
+    ],
+    "S": 4089,
+    "Z": 1390,
+    "accepts": 3985,
+    "delete_count": 58496,
+    "evaluation": {
+      "B_9 exact output": 1032,
+      "official 3s changed output": 1
+    },
+    "expand_count": 1133,
+    "final_remaining_masks": 0,
+    "forward_count": 6050,
+    "fraction_retained": 0.9806896551724138,
+    "head_calls": 0,
+    "n": 1033,
+    "passed": 955,
+    "release": 0.5883655691717112,
+    "scores": 6773,
+    "total_nfe": 6050,
+    "unfinished": 0
+  },
+  "P_match": {
+    "J": 0,
+    "O": 8899,
+    "Q_ci": [
+      78.26207625591852,
+      87.2998223138828
+    ],
+    "Q_pct": 82.96029205247754,
+    "R_ge20": 29,
+    "R_ge20_total": 1619,
+    "R_max": 79,
+    "R_mean": 5.253630203291384,
+    "R_mean_ci": [
+      4.685733786376583,
+      5.913456375577794
+    ],
+    "R_p95": 11.0,
+    "R_p99": 59.67999999999995,
+    "R_total_ci": [
+      4743.975,
+      6156.0
+    ],
+    "S": 5163,
+    "Z": 1691,
+    "accepts": 5074,
+    "delete_count": 58584,
+    "evaluation": {
+      "A_9 exact output": 12,
+      "B_9 exact output": 941,
+      "K1 exact output": 3,
+      "K2_9 exact output": 20,
+      "M128 exact output": 1,
+      "official 88062ff 3s": 52,
+      "official cache": 4
+    },
+    "expand_count": 1371,
+    "final_remaining_masks": 0,
+    "forward_count": 5427,
+    "fraction_retained": 1.84,
+    "head_calls": 0,
+    "n": 1033,
+    "passed": 926,
+    "release": 0.7931843051430358,
+    "scores": 6397,
+    "total_nfe": 5427,
+    "unfinished": 0
+  },
+  "Q_match": {
+    "J": 0,
+    "O": 8822,
+    "Q_ci": [
+      80.71400030355822,
+      89.45218638492267
+    ],
+    "Q_pct": 85.2683893004015,
+    "R_ge20": 28,
+    "R_ge20_total": 1445,
+    "R_max": 75,
+    "R_mean": 5.2294288480154885,
+    "R_mean_ci": [
+      4.701767526241318,
+      5.84234422143513
+    ],
+    "R_p95": 12.0,
+    "R_p99": 57.3599999999999,
+    "R_total_ci": [
+      4731.975,
+      6129.025
+    ],
+    "S": 4971,
+    "Z": 1551,
+    "accepts": 4895,
+    "delete_count": 58540,
+    "evaluation": {
+      "A_9 exact output": 5,
+      "B_9 exact output": 974,
+      "K1 exact output": 3,
+      "K2_9 exact output": 15,
+      "M128 exact output": 1,
+      "official 88062ff 3s": 17,
+      "official cache": 18
+    },
+    "expand_count": 1250,
+    "final_remaining_masks": 0,
+    "forward_count": 5402,
+    "fraction_retained": 1.8744827586206896,
+    "head_calls": 6348,
+    "n": 1033,
+    "passed": 946,
+    "release": 0.7711090107120353,
+    "scores": 6348,
+    "total_nfe": 5402,
+    "unfinished": 0
+  },
+  "S_C_20261216": {
+    "J": 0,
+    "O": 8844,
+    "Q_ci": [
+      81.23155512227106,
+      89.69713357587884
+    ],
+    "Q_pct": 85.58911239576385,
+    "R_ge20": 31,
+    "R_ge20_total": 1614,
+    "R_max": 75,
+    "R_mean": 5.530493707647628,
+    "R_mean_ci": [
+      4.958546916560324,
+      6.202123267300441
+    ],
+    "R_p95": 13.0,
+    "R_p99": 59.0,
+    "R_total_ci": [
+      5016.0,
+      6456.0
+    ],
+    "S": 4739,
+    "Z": 1608,
+    "accepts": 4647,
+    "delete_count": 58612,
+    "evaluation": {
+      "A_9 exact output": 8,
+      "B_9 exact output": 980,
+      "K1 exact output": 3,
+      "K2_9 exact output": 10,
+      "M128 exact output": 1,
+      "official 88062ff 3s": 13,
+      "official cache": 18
+    },
+    "expand_count": 1344,
+    "final_remaining_masks": 0,
+    "forward_count": 5713,
+    "fraction_retained": 1.4455172413793103,
+    "head_calls": 0,
+    "n": 1033,
+    "passed": 945,
+    "release": 0.7438770609892749,
+    "scores": 6247,
+    "total_nfe": 5713,
+    "unfinished": 0
+  },
+  "S_D1_20261216": {
+    "J": 0,
+    "O": 8807,
+    "Q_ci": [
+      79.82349023217726,
+      88.64458799517769
+    ],
+    "Q_pct": 84.43320937905344,
+    "R_ge20": 29,
+    "R_ge20_total": 1583,
+    "R_max": 78,
+    "R_mean": 5.454985479186835,
+    "R_mean_ci": [
+      4.879430171277997,
+      6.131365302628864
+    ],
+    "R_p95": 12.0,
+    "R_p99": 59.67999999999995,
+    "R_total_ci": [
+      4943.975,
+      6377.0
+    ],
+    "S": 4765,
+    "Z": 1593,
+    "accepts": 4667,
+    "delete_count": 58637,
+    "evaluation": {
+      "A_9 exact output": 11,
+      "B_9 exact output": 968,
+      "K1 exact output": 4,
+      "K2_9 exact output": 11,
+      "M128 exact output": 1,
+      "official 88062ff 3s": 13,
+      "official cache": 25
+    },
+    "expand_count": 1332,
+    "final_remaining_masks": 0,
+    "forward_count": 5635,
+    "fraction_retained": 1.553103448275862,
+    "head_calls": 0,
+    "n": 1033,
+    "passed": 943,
+    "release": 0.7554224668177404,
+    "scores": 6178,
+    "total_nfe": 5635,
+    "unfinished": 0
+  },
+  "S_D1_20261217": {
+    "J": 0,
+    "O": 8805,
+    "Q_ci": [
+      79.8020188229792,
+      88.53959812073178
+    ],
+    "Q_pct": 84.34513349829462,
+    "R_ge20": 29,
+    "R_ge20_total": 1624,
+    "R_max": 78,
+    "R_mean": 5.466602129719265,
+    "R_mean_ci": [
+      4.884258808906183,
+      6.151455345182475
+    ],
+    "R_p95": 12.0,
+    "R_p99": 59.67999999999995,
+    "R_total_ci": [
+      4958.975,
+      6374.025
+    ],
+    "S": 4812,
+    "Z": 1654,
+    "accepts": 4715,
+    "delete_count": 58696,
+    "evaluation": {
+      "A_9 exact output": 9,
+      "B_9 exact output": 967,
+      "K1 exact output": 4,
+      "K2_9 exact output": 14,
+      "M128 exact output": 1,
+      "official 88062ff 3s": 3,
+      "official cache": 35
+    },
+    "expand_count": 1389,
+    "final_remaining_masks": 0,
+    "forward_count": 5647,
+    "fraction_retained": 1.536551724137931,
+    "head_calls": 0,
+    "n": 1033,
+    "passed": 943,
+    "release": 0.7649253731343284,
+    "scores": 6164,
+    "total_nfe": 5647,
+    "unfinished": 0
+  },
+  "S_D1_20261218": {
+    "J": 0,
+    "O": 8808,
+    "Q_ci": [
+      79.70182827286285,
+      88.48589630220728
+    ],
+    "Q_pct": 84.27738282078782,
+    "R_ge20": 30,
+    "R_ge20_total": 1657,
+    "R_max": 78,
+    "R_mean": 5.457889641819942,
+    "R_mean_ci": [
+      4.873583142553042,
+      6.140646654010442
+    ],
+    "R_p95": 12.0,
+    "R_p99": 58.67999999999995,
+    "R_total_ci": [
+      4953.0,
+      6363.025
+    ],
+    "S": 4834,
+    "Z": 1664,
+    "accepts": 4739,
+    "delete_count": 58703,
+    "evaluation": {
+      "A_9 exact output": 11,
+      "B_9 exact output": 962,
+      "K1 exact output": 4,
+      "K2_9 exact output": 11,
+      "M128 exact output": 1,
+      "official 88062ff 3s": 2,
+      "official cache": 42
+    },
+    "expand_count": 1399,
+    "final_remaining_masks": 0,
+    "forward_count": 5638,
+    "fraction_retained": 1.5489655172413792,
+    "head_calls": 0,
+    "n": 1033,
+    "passed": 942,
+    "release": 0.770569105691057,
+    "scores": 6150,
+    "total_nfe": 5638,
+    "unfinished": 0
+  },
+  "S_D_20261216": {
+    "J": 0,
+    "O": 8776,
+    "Q_ci": [
+      80.18228234689641,
+      88.93879839472145
+    ],
+    "Q_pct": 84.77658213096275,
+    "R_ge20": 28,
+    "R_ge20_total": 1492,
+    "R_max": 78,
+    "R_mean": 5.364956437560504,
+    "R_mean_ci": [
+      4.7974213175858225,
+      6.029672339604903
+    ],
+    "R_p95": 12.0,
+    "R_p99": 57.67999999999995,
+    "R_total_ci": [
+      4865.95,
+      6253.025
+    ],
+    "S": 4746,
+    "Z": 1512,
+    "accepts": 4648,
+    "delete_count": 58581,
+    "evaluation": {
+      "A_9 exact output": 10,
+      "B_9 exact output": 973,
+      "K1 exact output": 4,
+      "K2_9 exact output": 11,
+      "M128 exact output": 1,
+      "official 88062ff 3s": 1,
+      "official cache": 33
+    },
+    "expand_count": 1245,
+    "final_remaining_masks": 0,
+    "forward_count": 5542,
+    "fraction_retained": 1.6813793103448276,
+    "head_calls": 0,
+    "n": 1033,
+    "passed": 947,
+    "release": 0.754055807916937,
+    "scores": 6164,
+    "total_nfe": 5542,
+    "unfinished": 0
+  },
+  "S_D_20261217": {
+    "J": 0,
+    "O": 8791,
+    "Q_ci": [
+      80.0721654989747,
+      88.83960437094463
+    ],
+    "Q_pct": 84.6669492164518,
+    "R_ge20": 27,
+    "R_ge20_total": 1464,
+    "R_max": 78,
+    "R_mean": 5.336882865440464,
+    "R_mean_ci": [
+      4.776513769077638,
+      5.994490002681844
+    ],
+    "R_p95": 12.0,
+    "R_p99": 57.0,
+    "R_total_ci": [
+      4847.0,
+      6221.0
+    ],
+    "S": 4778,
+    "Z": 1500,
+    "accepts": 4679,
+    "delete_count": 58556,
+    "evaluation": {
+      "A_9 exact output": 10,
+      "B_9 exact output": 974,
+      "K1 exact output": 4,
+      "K2_9 exact output": 11,
+      "M128 exact output": 1,
+      "official cache": 33
+    },
+    "expand_count": 1235,
+    "final_remaining_masks": 0,
+    "forward_count": 5513,
+    "fraction_retained": 1.7213793103448276,
+    "head_calls": 0,
+    "n": 1033,
+    "passed": 946,
+    "release": 0.7560187429310066,
+    "scores": 6189,
+    "total_nfe": 5513,
+    "unfinished": 0
+  },
+  "S_D_20261218": {
+    "J": 0,
+    "O": 8775,
+    "Q_ci": [
+      80.23470904260198,
+      89.0000404318755
+    ],
+    "Q_pct": 84.82330673613984,
+    "R_ge20": 28,
+    "R_ge20_total": 1440,
+    "R_max": 75,
+    "R_mean": 5.291384317521781,
+    "R_mean_ci": [
+      4.739724642846882,
+      5.933276981080754
+    ],
+    "R_p95": 12.0,
+    "R_p99": 57.0,
+    "R_total_ci": [
+      4804.0,
+      6172.074999999999
+    ],
+    "S": 4787,
+    "Z": 1478,
+    "accepts": 4694,
+    "delete_count": 58533,
+    "evaluation": {
+      "A_9 exact output": 11,
+      "B_9 exact output": 970,
+      "K1 exact output": 4,
+      "K2_9 exact output": 11,
+      "M128 exact output": 1,
+      "official 88062ff 3s": 1,
+      "official cache": 35
+    },
+    "expand_count": 1196,
+    "final_remaining_masks": 0,
+    "forward_count": 5466,
+    "fraction_retained": 1.7862068965517242,
+    "head_calls": 0,
+    "n": 1033,
+    "passed": 947,
+    "release": 0.7622604741799286,
+    "scores": 6158,
+    "total_nfe": 5466,
+    "unfinished": 0
+  },
+  "Teacher": {
+    "J": 6131,
+    "O": 8768,
+    "Q_ci": [
+      82.24401929794459,
+      90.63550410463522
+    ],
+    "Q_pct": 86.58806048287757,
+    "R_ge20": 26,
+    "R_ge20_total": 1309,
+    "R_max": 76,
+    "R_mean": 5.156824782187803,
+    "R_mean_ci": [
+      4.627843167959912,
+      5.783758506417218
+    ],
+    "R_p95": 12.0,
+    "R_p99": 55.0,
+    "R_total_ci": [
+      4673.0,
+      6032.025
+    ],
+    "S": 4779,
+    "Z": 1338,
+    "accepts": 4711,
+    "delete_count": 58394,
+    "evaluation": {
+      "A_9 exact output": 13,
+      "B_9 exact output": 993,
+      "K1 exact output": 5,
+      "K2_9 exact output": 11,
+      "M128 exact output": 1,
+      "official 88062ff 3s": 10
+    },
+    "expand_count": 1050,
+    "final_remaining_masks": 0,
+    "forward_count": 5327,
+    "fraction_retained": 1.9779310344827585,
+    "head_calls": 0,
+    "n": 1033,
+    "passed": 954,
+    "release": 0.7683901484260316,
+    "scores": 6131,
+    "total_nfe": 11458,
+    "unfinished": 0
+  }
+}

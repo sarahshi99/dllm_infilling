@@ -1,0 +1,17 @@
+{
+  "intervention_methods": 10,
+  "policies": 16,
+  "comparison_intervals": 150,
+  "rows": 16528,
+  "curves": 13,
+  "training_cache": 37074,
+  "common": 5269,
+  "calibration": 2777,
+  "qualifying_calls": 6405,
+  "decodes": 4100,
+  "timing_processes": 1,
+  "focus_records": 232,
+  "diagnostic_states": 89,
+  "teacher_matches": 190,
+  "verified": true
+}

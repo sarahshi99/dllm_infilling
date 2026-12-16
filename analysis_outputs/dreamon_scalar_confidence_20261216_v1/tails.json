@@ -1,0 +1,591 @@
+{
+  "P_match": {
+    "changed_paths": 768,
+    "directions": {
+      "extra_accept": 745,
+      "extra_defer": 23
+    },
+    "extremes": [
+      [
+        "SingleLineInfilling/HumanEval/37/L8",
+        67
+      ],
+      [
+        "SingleLineInfilling/HumanEval/40/L5",
+        60
+      ],
+      [
+        "SingleLineInfilling/HumanEval/101/L6",
+        54
+      ],
+      [
+        "SingleLineInfilling/HumanEval/113/L3",
+        54
+      ],
+      [
+        "SingleLineInfilling/HumanEval/111/L9",
+        -49
+      ],
+      [
+        "SingleLineInfilling/HumanEval/6/L0",
+        49
+      ],
+      [
+        "SingleLineInfilling/HumanEval/162/L1",
+        29
+      ],
+      [
+        "SingleLineInfilling/HumanEval/80/L5",
+        26
+      ],
+      [
+        "SingleLineInfilling/HumanEval/32/L4",
+        -23
+      ],
+      [
+        "SingleLineInfilling/HumanEval/134/L2",
+        -21
+      ]
+    ],
+    "faster_R": -1001,
+    "losses": 32,
+    "net_without_ge3": -980,
+    "slower_R": 392,
+    "structure_count_change": 97,
+    "tail_R": 371,
+    "tail_delta_pass": -1,
+    "tail_ge3": 12,
+    "tail_structural": 12,
+    "wins": 3
+  },
+  "Q_match": {
+    "changed_paths": 697,
+    "directions": {
+      "extra_accept": 697
+    },
+    "extremes": [
+      [
+        "SingleLineInfilling/HumanEval/105/L14",
+        67
+      ],
+      [
+        "SingleLineInfilling/HumanEval/37/L8",
+        67
+      ],
+      [
+        "SingleLineInfilling/HumanEval/111/L9",
+        -51
+      ],
+      [
+        "SingleLineInfilling/HumanEval/6/L0",
+        49
+      ],
+      [
+        "SingleLineInfilling/HumanEval/32/L4",
+        -23
+      ],
+      [
+        "SingleLineInfilling/HumanEval/134/L2",
+        -21
+      ],
+      [
+        "SingleLineInfilling/HumanEval/145/L0",
+        14
+      ],
+      [
+        "SingleLineInfilling/HumanEval/108/L0",
+        12
+      ],
+      [
+        "SingleLineInfilling/HumanEval/137/L4",
+        -10
+      ],
+      [
+        "SingleLineInfilling/HumanEval/38/L0",
+        -9
+      ]
+    ],
+    "faster_R": -869,
+    "losses": 12,
+    "net_without_ge3": -862,
+    "slower_R": 235,
+    "structure_count_change": 67,
+    "tail_R": 228,
+    "tail_delta_pass": 0,
+    "tail_ge3": 9,
+    "tail_structural": 9,
+    "wins": 3
+  },
+  "S_C_20261216": {
+    "changed_paths": 699,
+    "directions": {
+      "extra_accept": 628,
+      "extra_defer": 71
+    },
+    "extremes": [
+      [
+        "SingleLineInfilling/HumanEval/40/L5",
+        60
+      ],
+      [
+        "SingleLineInfilling/HumanEval/149/L5",
+        58
+      ],
+      [
+        "SingleLineInfilling/HumanEval/143/L5",
+        50
+      ],
+      [
+        "SingleLineInfilling/HumanEval/111/L9",
+        -49
+      ],
+      [
+        "SingleLineInfilling/HumanEval/6/L0",
+        49
+      ],
+      [
+        "SingleLineInfilling/HumanEval/162/L1",
+        29
+      ],
+      [
+        "SingleLineInfilling/HumanEval/32/L4",
+        -20
+      ],
+      [
+        "SingleLineInfilling/HumanEval/158/L0",
+        11
+      ],
+      [
+        "SingleLineInfilling/HumanEval/137/L4",
+        -10
+      ],
+      [
+        "SingleLineInfilling/HumanEval/109/L8",
+        9
+      ]
+    ],
+    "faster_R": -663,
+    "losses": 12,
+    "net_without_ge3": -611,
+    "slower_R": 340,
+    "structure_count_change": 61,
+    "tail_R": 288,
+    "tail_delta_pass": -1,
+    "tail_ge3": 11,
+    "tail_structural": 10,
+    "wins": 2
+  },
+  "S_D1_20261216": {
+    "changed_paths": 747,
+    "directions": {
+      "extra_accept": 666,
+      "extra_defer": 81
+    },
+    "extremes": [
+      [
+        "SingleLineInfilling/HumanEval/37/L8",
+        67
+      ],
+      [
+        "SingleLineInfilling/HumanEval/160/L3",
+        58
+      ],
+      [
+        "SingleLineInfilling/HumanEval/113/L3",
+        53
+      ],
+      [
+        "SingleLineInfilling/HumanEval/111/L9",
+        -49
+      ],
+      [
+        "SingleLineInfilling/HumanEval/6/L0",
+        49
+      ],
+      [
+        "SingleLineInfilling/HumanEval/162/L1",
+        29
+      ],
+      [
+        "SingleLineInfilling/HumanEval/32/L4",
+        -22
+      ],
+      [
+        "SingleLineInfilling/HumanEval/85/L0",
+        17
+      ],
+      [
+        "SingleLineInfilling/HumanEval/38/L0",
+        -14
+      ],
+      [
+        "SingleLineInfilling/HumanEval/158/L0",
+        11
+      ]
+    ],
+    "faster_R": -758,
+    "losses": 13,
+    "net_without_ge3": -701,
+    "slower_R": 357,
+    "structure_count_change": 61,
+    "tail_R": 300,
+    "tail_delta_pass": 0,
+    "tail_ge3": 10,
+    "tail_structural": 10,
+    "wins": 1
+  },
+  "S_D1_20261217": {
+    "changed_paths": 745,
+    "directions": {
+      "extra_accept": 678,
+      "extra_defer": 67
+    },
+    "extremes": [
+      [
+        "SingleLineInfilling/HumanEval/37/L8",
+        67
+      ],
+      [
+        "SingleLineInfilling/HumanEval/160/L3",
+        58
+      ],
+      [
+        "SingleLineInfilling/HumanEval/113/L3",
+        53
+      ],
+      [
+        "SingleLineInfilling/HumanEval/133/L3",
+        50
+      ],
+      [
+        "SingleLineInfilling/HumanEval/111/L9",
+        -49
+      ],
+      [
+        "SingleLineInfilling/HumanEval/6/L0",
+        49
+      ],
+      [
+        "SingleLineInfilling/HumanEval/162/L1",
+        29
+      ],
+      [
+        "SingleLineInfilling/HumanEval/32/L4",
+        -22
+      ],
+      [
+        "SingleLineInfilling/HumanEval/85/L0",
+        17
+      ],
+      [
+        "SingleLineInfilling/HumanEval/158/L0",
+        11
+      ]
+    ],
+    "faster_R": -791,
+    "losses": 13,
+    "net_without_ge3": -739,
+    "slower_R": 402,
+    "structure_count_change": 66,
+    "tail_R": 350,
+    "tail_delta_pass": -1,
+    "tail_ge3": 11,
+    "tail_structural": 11,
+    "wins": 1
+  },
+  "S_D1_20261218": {
+    "changed_paths": 756,
+    "directions": {
+      "extra_accept": 686,
+      "extra_defer": 70
+    },
+    "extremes": [
+      [
+        "SingleLineInfilling/HumanEval/37/L8",
+        67
+      ],
+      [
+        "SingleLineInfilling/HumanEval/160/L3",
+        58
+      ],
+      [
+        "SingleLineInfilling/HumanEval/113/L3",
+        53
+      ],
+      [
+        "SingleLineInfilling/HumanEval/133/L3",
+        50
+      ],
+      [
+        "SingleLineInfilling/HumanEval/111/L9",
+        -49
+      ],
+      [
+        "SingleLineInfilling/HumanEval/6/L0",
+        49
+      ],
+      [
+        "SingleLineInfilling/HumanEval/162/L1",
+        29
+      ],
+      [
+        "SingleLineInfilling/HumanEval/80/L5",
+        26
+      ],
+      [
+        "SingleLineInfilling/HumanEval/32/L4",
+        -22
+      ],
+      [
+        "SingleLineInfilling/HumanEval/38/L0",
+        -18
+      ]
+    ],
+    "faster_R": -823,
+    "losses": 14,
+    "net_without_ge3": -774,
+    "slower_R": 425,
+    "structure_count_change": 71,
+    "tail_R": 376,
+    "tail_delta_pass": -1,
+    "tail_ge3": 12,
+    "tail_structural": 12,
+    "wins": 1
+  },
+  "S_D_20261216": {
+    "changed_paths": 737,
+    "directions": {
+      "extra_accept": 659,
+      "extra_defer": 78
+    },
+    "extremes": [
+      [
+        "SingleLineInfilling/HumanEval/160/L3",
+        58
+      ],
+      [
+        "SingleLineInfilling/HumanEval/113/L3",
+        53
+      ],
+      [
+        "SingleLineInfilling/HumanEval/111/L9",
+        -49
+      ],
+      [
+        "SingleLineInfilling/HumanEval/6/L0",
+        49
+      ],
+      [
+        "SingleLineInfilling/HumanEval/162/L1",
+        29
+      ],
+      [
+        "SingleLineInfilling/HumanEval/32/L4",
+        -22
+      ],
+      [
+        "SingleLineInfilling/HumanEval/38/L0",
+        -13
+      ],
+      [
+        "SingleLineInfilling/HumanEval/137/L4",
+        -10
+      ],
+      [
+        "SingleLineInfilling/HumanEval/94/L1",
+        -6
+      ],
+      [
+        "SingleLineInfilling/HumanEval/127/L5",
+        -5
+      ]
+    ],
+    "faster_R": -750,
+    "losses": 10,
+    "net_without_ge3": -689,
+    "slower_R": 256,
+    "structure_count_change": 59,
+    "tail_R": 195,
+    "tail_delta_pass": 0,
+    "tail_ge3": 6,
+    "tail_structural": 6,
+    "wins": 2
+  },
+  "S_D_20261217": {
+    "changed_paths": 730,
+    "directions": {
+      "extra_accept": 659,
+      "extra_defer": 71
+    },
+    "extremes": [
+      [
+        "SingleLineInfilling/HumanEval/113/L3",
+        53
+      ],
+      [
+        "SingleLineInfilling/HumanEval/133/L3",
+        50
+      ],
+      [
+        "SingleLineInfilling/HumanEval/111/L9",
+        -49
+      ],
+      [
+        "SingleLineInfilling/HumanEval/6/L0",
+        49
+      ],
+      [
+        "SingleLineInfilling/HumanEval/162/L1",
+        29
+      ],
+      [
+        "SingleLineInfilling/HumanEval/32/L4",
+        -22
+      ],
+      [
+        "SingleLineInfilling/HumanEval/38/L0",
+        -13
+      ],
+      [
+        "SingleLineInfilling/HumanEval/137/L4",
+        -11
+      ],
+      [
+        "SingleLineInfilling/HumanEval/9/L11",
+        8
+      ],
+      [
+        "SingleLineInfilling/HumanEval/126/L3",
+        -6
+      ]
+    ],
+    "faster_R": -764,
+    "losses": 10,
+    "net_without_ge3": -715,
+    "slower_R": 241,
+    "structure_count_change": 60,
+    "tail_R": 192,
+    "tail_delta_pass": -1,
+    "tail_ge3": 6,
+    "tail_structural": 6,
+    "wins": 1
+  },
+  "S_D_20261218": {
+    "changed_paths": 748,
+    "directions": {
+      "extra_accept": 672,
+      "extra_defer": 76
+    },
+    "extremes": [
+      [
+        "SingleLineInfilling/HumanEval/160/L3",
+        58
+      ],
+      [
+        "SingleLineInfilling/HumanEval/111/L9",
+        -49
+      ],
+      [
+        "SingleLineInfilling/HumanEval/6/L0",
+        49
+      ],
+      [
+        "SingleLineInfilling/HumanEval/162/L1",
+        29
+      ],
+      [
+        "SingleLineInfilling/HumanEval/32/L4",
+        -22
+      ],
+      [
+        "SingleLineInfilling/HumanEval/38/L0",
+        -13
+      ],
+      [
+        "SingleLineInfilling/HumanEval/137/L4",
+        -10
+      ],
+      [
+        "SingleLineInfilling/HumanEval/9/L11",
+        8
+      ],
+      [
+        "SingleLineInfilling/HumanEval/94/L1",
+        -6
+      ],
+      [
+        "SingleLineInfilling/HumanEval/124/L6",
+        -5
+      ]
+    ],
+    "faster_R": -784,
+    "losses": 10,
+    "net_without_ge3": -726,
+    "slower_R": 214,
+    "structure_count_change": 65,
+    "tail_R": 156,
+    "tail_delta_pass": 0,
+    "tail_ge3": 7,
+    "tail_structural": 7,
+    "wins": 2
+  },
+  "Teacher": {
+    "changed_paths": 733,
+    "directions": {
+      "extra_accept": 687,
+      "extra_defer": 46
+    },
+    "extremes": [
+      [
+        "SingleLineInfilling/HumanEval/154/L4",
+        -52
+      ],
+      [
+        "SingleLineInfilling/HumanEval/111/L9",
+        -51
+      ],
+      [
+        "SingleLineInfilling/HumanEval/6/L0",
+        49
+      ],
+      [
+        "SingleLineInfilling/HumanEval/88/L0",
+        -37
+      ],
+      [
+        "SingleLineInfilling/HumanEval/85/L0",
+        17
+      ],
+      [
+        "SingleLineInfilling/HumanEval/96/L0",
+        13
+      ],
+      [
+        "SingleLineInfilling/HumanEval/137/L4",
+        -11
+      ],
+      [
+        "SingleLineInfilling/HumanEval/126/L3",
+        -8
+      ],
+      [
+        "SingleLineInfilling/HumanEval/95/L21",
+        -8
+      ],
+      [
+        "SingleLineInfilling/HumanEval/102/L1",
+        -7
+      ]
+    ],
+    "faster_R": -856,
+    "losses": 4,
+    "net_without_ge3": -820,
+    "slower_R": 147,
+    "structure_count_change": 55,
+    "tail_R": 111,
+    "tail_delta_pass": 0,
+    "tail_ge3": 10,
+    "tail_structural": 8,
+    "wins": 3
+  }
+}

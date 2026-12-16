@@ -1,0 +1,68 @@
+{
+  "allocated_after_warm": 16734256640,
+  "allocated_before_warm": 16732420096,
+  "batches": 820,
+  "cases": 164,
+  "configurations": [
+    "S_D_20261216",
+    "B_9",
+    "A_9",
+    "K2_9",
+    "M128"
+  ],
+  "embedding_shared": true,
+  "execution_commit": "eee0f81be47dd9357b7da43403c458f9bea37224",
+  "final": {
+    "at": "2026-12-16T19:41:15Z",
+    "compute_processes": [
+      "2090550, GPU-c55d478c-6944-066f-7e9a-8af248e4f6f1, 18670",
+      "127115, GPU-c55d478c-6944-066f-7e9a-8af248e4f6f1, 22322"
+    ],
+    "cuda_visible_devices": "0",
+    "devices": [
+      "0, GPU-c55d478c-6944-066f-7e9a-8af248e4f6f1, NVIDIA H200 NVL, 143771, 41009, 10"
+    ]
+  },
+  "finished": "2026-12-16T19:41:15Z",
+  "generation_peak_bytes": 17570135552,
+  "generation_reserved_bytes": 18719178752,
+  "generation_started": "2026-12-16T19:21:23Z",
+  "graph_input_bytes": 1825185,
+  "graph_shapes": [
+    2,
+    3,
+    4
+  ],
+  "initial": {
+    "at": "2026-12-16T19:20:23Z",
+    "compute_processes": [
+      "2090550, GPU-c55d478c-6944-066f-7e9a-8af248e4f6f1, 18998",
+      "127115, GPU-c55d478c-6944-066f-7e9a-8af248e4f6f1, 22322"
+    ],
+    "cuda_visible_devices": "0",
+    "devices": [
+      "0, GPU-c55d478c-6944-066f-7e9a-8af248e4f6f1, NVIDIA H200 NVL, 143771, 41337, 0"
+    ]
+  },
+  "model": {
+    "buffers": 7424,
+    "bytes": 15231233024,
+    "parameters": 7615616512
+  },
+  "module_peak_bytes": 16768905728,
+  "old_head": {
+    "buffers": 608256,
+    "bytes": 311427072,
+    "parameters": 77856768
+  },
+  "pid": 2090550,
+  "primary": "S_D_20261216",
+  "repetitions": 5,
+  "session": "student-1797434485163062104-2090550",
+  "started": "2026-12-16T19:20:23Z",
+  "student": {
+    "buffers": 0,
+    "bytes": 571012,
+    "parameters": 142753
+  }
+}
