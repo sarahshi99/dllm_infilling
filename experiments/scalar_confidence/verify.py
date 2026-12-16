@@ -54,9 +54,9 @@ def interventions(trained):
         for panel,stats in report.items():
             diff = []
             changes=0
-            for r in selected:
-                if r['panel']!=panel:
-                    continue
+            panel_rows = sorted((r for r in selected if r['panel']==panel),key=lambda r:int(r['base_task_id']))
+            assert len(panel_rows)==len({r['base_task_id'] for r in panel_rows})==stats['states']
+            for r in panel_rows:
                 sid = r['state_id']
                 accept = truth[sid][method]>=.9
                 changes += accept != r['b_accept']
@@ -68,7 +68,11 @@ def interventions(trained):
             assert changes==stats['changes']
             assert int(mat[:,1].sum())==stats['sum_R'] and int(mat[:,2].sum())==stats['changed_outputs']
             assert int((mat[:,0]>0).sum())==stats['wins'] and int((mat[:,0]<0).sum())==stats['losses']
-            check(mat.reshape(-1,4,3).mean(1).mean(0)[:2],[stats['mean_pass'],stats['mean_R']])
+            means = mat.reshape(-1,4,3).mean(1)[:,:2]
+            check(means.mean(0),[stats['mean_pass'],stats['mean_R']])
+            sample = weights(len(means))@means/len(means)
+            check(bounds(sample[:,0]),stats['ci_pass'])
+            check(bounds(sample[:,1]),stats['ci_R'])
     assert result['q']['main']['changes']==0 and result['p']['main']['changes']==25
     assert result['p']['main']['sum_R']==28
     return len(result)
@@ -127,6 +131,26 @@ def quality(w,trained):
             groups[label] = {r['task_id']:r for r in rows('quality_'+label)}
             traces(label,groups[label])
     assert set(groups)==set(table)
+    evaluated = {}
+    cached = []
+    old = 0
+    for name,spec in targets.items():
+        if spec.get('reuse'):
+            continue
+        for tid,r in groups[name].items():
+            key = (tid,r['output'])
+            origin = r['score_source']
+            if origin=='official 88062ff 3s':
+                assert key not in evaluated
+                evaluated[key] = r['official_evaluation']
+            elif origin=='official cache':
+                cached.append((key,r['official_evaluation']))
+            else:
+                assert origin.endswith(' exact output')
+                prior = groups[origin.removesuffix(' exact output')][tid]
+                assert r['output']==prior['output'] and r['official_evaluation']==prior['official_evaluation']
+                old+=1
+    assert all(evaluated[key]==verdict for key,verdict in cached)
     vectors = {}
     sizes = np.bincount([int(t.split('/')[-2]) for t in PROTOCOL['cases']])
     for label,group in groups.items():
@@ -168,7 +192,8 @@ def quality(w,trained):
         s = pairs['Teacher'][name]
         stop &= s['ci']['Q_pp'][1]<-1 and s['ci']['R_mean'][0]>0
     assert bool(stop) != trained
-    return dict(policies=len(groups),comparison_intervals=comparisons,rows=len(groups)*1033)
+    return dict(policies=len(groups),comparison_intervals=comparisons,rows=len(groups)*1033,
+                exact_historical=old,official_new=len(evaluated),official_reused=len(cached))
 
 
 def selection():
@@ -287,6 +312,7 @@ def check_focus():
             if r['delta_pass'] or r['delta_R']>=3:
                 expected[name,r['task_id']] = r
     unique = {}
+    assert len(expected)==info['records']
     same = 0
     counts = defaultdict(Counter)
     for r in rows('focus'):

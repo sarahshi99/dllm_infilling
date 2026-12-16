@@ -177,6 +177,7 @@ def main():
 
 
 if __name__=='__main__':
+    LOCAL.mkdir(parents=True,exist_ok=True)
     with (LOCAL/'pipeline.lock').open('a') as lock:
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
         main()
