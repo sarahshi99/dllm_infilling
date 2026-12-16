@@ -42,3 +42,14 @@ def decision(intervals, main):
             and main['mean_R'] >= 0 and all(i['Q_pp'][1] < -1 and i['R_mean'][0] > 0
                                            for i in intervals))
     return 'STOP_CURRENT_RECIPE' if veto else 'TRAIN'
+
+
+def wall_difference(new,base):
+    diff = new-base
+    assert diff.ndim==2 and new.shape==base.shape
+    per_case = diff.mean(axis=1)
+    samples = per_case[draws(len(per_case))].sum(axis=1)
+    return dict(mean_batch_delta_s=float(per_case.sum()),ci_s=ci(samples),
+                five_batch_delta_s=float(diff.sum()),ci_five_s=ci(samples*diff.shape[1]),
+                speed_ratio=float(base.sum()/new.sum()),
+                rounds_s=diff.sum(axis=0).tolist())

@@ -1,11 +1,8 @@
 """The historical modules are references. Redirect all persistent runtime writes."""
-from collections import defaultdict
-import json
 import os
-import torch
 
 from experiments.context_foundation.common import REPO, atomic_json, read_jsonl, utc
-from experiments.local_score.common import (A, B, CONFIGS, K2, PANEL, PILOT, PROTOCOL, POOL,
+from experiments.local_score.common import (A, B, CONFIGS, K2, PANEL, PILOT, PROTOCOL,
                                              fixed, history, write_gzip)
 from .split import OUT, LOCAL
 

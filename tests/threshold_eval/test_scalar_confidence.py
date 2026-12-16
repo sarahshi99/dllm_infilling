@@ -54,3 +54,171 @@ def test_cluster_unit():
     v = paired(rows([(True,4),(True,3),(False,1)]),rows([(False,1)]*3))
     assert v['Q_pp'] == 50 and v['R_total'] == 5 and v['R_mean'] == 5/3
     assert v['ci']['Q_pp'] == [0,100]
+
+
+def fake_inputs(n=5):
+    return dict(p=torch.linspace(.1,1,n), ids=torch.arange(4*n).view(n,4),
+                valid=torch.ones(n,3), h=torch.randn(n,3584), comp=torch.randn(n,18))
+
+
+def test_head_mask_zero_and_isolation():
+    from experiments.scalar_confidence.head import Scalar, VARIANTS
+    x = fake_inputs()
+    bank = torch.randn(26,3584)
+    torch.manual_seed(0)
+    for name in (*VARIANTS,'S_D0','S_D1','S_E0','S_E1'):
+        net = Scalar(name)
+        assert torch.allclose(net(x,bank).sigmoid(),x['p'],atol=2e-7)
+        torch.nn.init.normal_(net.mlp[-1].weight)
+        clean = net(x,bank)
+        alt = {k:v.clone() for k,v in x.items()}
+        alt['f'] = torch.rand(len(x['p']))
+        if name == 'S_A':
+            alt.update(ids=None,valid=None,h=None,comp=None)
+        if name.endswith('0'):
+            alt['ids'][:,1:] = 25
+        if name.endswith('1'):
+            alt['ids'][:,2:] = 25
+        if name[2] not in 'CE':
+            alt['h'] = None
+        if name[2] not in 'DE':
+            alt['comp'] = None
+        assert torch.equal(clean,net(alt,bank))
+    x['valid'][:,2] = 0
+    net = Scalar('S_C')
+    torch.nn.init.normal_(net.mlp[-1].weight)
+    clean = net(x,bank)
+    x['ids'][:,3] = 23
+    assert torch.equal(clean, net(x,bank))
+
+
+def test_feature_slots():
+    from experiments.scalar_confidence.head import features
+    pos = torch.tensor([[10,11,23,24],[13,14,15,16]])
+    token = torch.tensor([[9,8,7,6],[5,4,3,2]])
+    mask = torch.tensor([[False,False,True,False],[True,True,True,False]])
+    z = torch.arange(13.).repeat(2,1)
+    y = torch.tensor([12,11])
+    h = torch.randn(2,4,3584)
+    q = torch.tensor([3,3])
+    x = features(z,y,z.argsort(descending=True),pos,token,mask,q,h,torch.tensor([0,1]))
+    assert x['ids'].tolist() == [[12,7,0,0],[11,3,4,5]]
+    assert x['valid'].tolist() == [[1,0,0],[1,1,1]]
+    assert torch.equal(x['h'],h[:,3])
+    assert x['comp'][1,8:16].tolist() == [1.,-1.,-2.,-3.,-4.,-5.,-6.,-7.]
+    assert torch.allclose(x['comp'][:,:8].sum(1)+x['p']+x['comp'][:,16],torch.ones(2))
+    assert torch.allclose(x['comp'][:,17],z.softmax(-1)[:,:2].sum(-1))
+
+
+def test_threshold_ties_and_subset():
+    from experiments.scalar_confidence.train import match, subset
+    assert match([.8,.9,.9,.95],2) == .9
+    assert match([.8,.85,.95,.95],2) == .95
+    assert subset('S_C') == ['S_A','S_B','S_C0','S_C1']
+    assert subset('S_D') == ['S_A','S_B','S_D0','S_D1']
+    assert subset('S_B') == ['S_A']
+    assert subset('S_C0') == ['S_A']
+    assert subset('S_C1') == ['S_A','S_C0']
+
+
+def test_active_padding_and_state():
+    from experiments.scalar_confidence.data import length, state_from_arrays
+    from experiments.context_foundation.adapter import sample_key
+    from experiments.context_foundation.evidence import state_id
+    times = np.r_[np.arange(65),np.ones(3,dtype=int)]
+    assert length(times) == 65
+    r = dict(case='unit:single',sampling_key=sample_key('unit:single',2,4),
+             round_index=2,history_length=1,expand_masked=False,offset=0)
+    data = dict(audit_time_ids=times[None,:],audit_x0=np.full((1,68),9),
+                selected_mask=np.array([[1,1,0,0]],dtype=bool),
+                position_ids=np.array([[3,4,0,0]]),token_ids=np.array([[6,0,0,0]]),
+                token_state=np.array([[1,0,0,0]]),query_indices=np.array([[1]]),
+                history_mask=np.array([[[1,0,0,0]]],dtype=bool),
+                chain_ids=np.array([[0,0,-1,-1]]))
+    s = dict(x0=data['audit_x0'],time_ids=times[None,:],case=r['case'],dynamic_length=61,
+             **{k:data[k][...,:2] for k in ('position_ids','query_indices','token_ids',
+                                             'token_state','history_mask')})
+    r['state_id'] = state_id(s)
+    state = state_from_arrays(data,r,{9},9)
+    assert state['real'] == 65
+    import pytest
+    data['token_ids'][0,0] = 9
+    with pytest.raises(ValueError):
+        state_from_arrays(data,r,{9},9)
+
+
+def test_hole_and_selection_data():
+    from experiments.scalar_confidence.public import hole
+    lines = ['def f():\n','    x = 3\n','    return x\n']
+    assert hole('abc',lines) == (1,2)
+    from experiments.scalar_confidence.train import group_mean, best_epoch
+    assert group_mean(np.array([0.,0.,1.]),['x','x','y']) == .5
+    assert best_epoch([.1,.1,.2,.1]) == 0
+    assert best_epoch([.2,.1,.1]) == 1
+
+
+def test_paired_permutations_and_logits():
+    from experiments.scalar_confidence.train import batches, evaluate
+    from experiments.scalar_confidence.head import Scalar
+    a = batches(300,20261216,2)
+    b = batches(300,20261216,2)
+    assert a.shape == (2,128) and torch.equal(a,b)
+    assert len(set(a.flatten().tolist())) == 256 and not torch.equal(a,batches(300,20261217,2))
+    x = fake_inputs()
+    x['f'] = x['p'].flip(0)
+    result = evaluate(Scalar('S_A'),None,x,['a','a','b','c','d'])
+    assert result['loss'] > 0 and result['max_p_error'] < 2e-7
+
+
+def test_no_gradient_to_bank():
+    from experiments.scalar_confidence.head import Scalar
+    x = fake_inputs()
+    bank = torch.randn(24,3584)
+    net = Scalar('S_E')
+    a = net(x,bank)
+    torch.nn.BCEWithLogitsLoss()(a,x['p'].flip(0)).backward()
+    assert bank.grad is None and net.mlp[-1].weight.grad.abs().sum()>0
+
+
+def test_select_on_common_and_matching():
+    from experiments.scalar_confidence.train import rank_candidates, calibrate
+    results = {k:dict(loss=l,disagreements=d,wall_ns=w,parameters=p) for k,l,d,w,p in [
+               ('S_C',.2,3,2,999),('S_A',.2,3,2,1),('S_E',.2,3,1,1000),('S_B',.3,0,0,0)]}
+    assert rank_candidates(results,list(results)) == 'S_E'
+    assert rank_candidates(results,['S_A','S_C']) == 'S_A'
+    rows = [dict(role='calibration',p=.8,q=.9),dict(role='calibration',p=.99,q=.8),
+            dict(role='selection',p=.9,q=.97)]
+    lock = calibrate(rows,[.909,.8,.9])
+    assert lock['p']['threshold'] == .99 and lock['q']['threshold'] == .9
+    assert lock['n'] == 2 and lock['target'] == 1
+
+
+def test_graph_scorer():
+    import pytest
+    if not torch.cuda.is_available():
+        pytest.skip('requires CUDA')
+    from experiments.scalar_confidence.head import Scalar, Scorer, VARIANTS
+    bank = torch.randn(31,3584,device='cuda',dtype=torch.bfloat16)
+    for name in VARIANTS:
+        net = Scalar(name).cuda()
+        torch.nn.init.normal_(net.mlp[-1].weight)
+        scorer = Scorer(net,bank,torch.tensor([28],device='cuda'))
+        for slot in (1,2,3,1,2,3):
+            z = torch.randn(1,1,31,device='cuda')
+            s = dict(old_logits=z,base_candidate=slot,position_ids=torch.arange(4,device='cuda')[None],
+                     token_ids=torch.randint(10,(1,4),device='cuda'),old_hidden=torch.randn(1,4,3584,device='cuda'),
+                     query_indices=torch.tensor([[slot]],device='cuda'),
+                     history_mask=torch.arange(4,device='cuda').view(1,1,-1)<slot)
+            order = z[0,0].argsort(descending=True)
+            assert abs(scorer(s,order)-scorer.eager(s,order)) < 2e-6
+
+
+def test_rotation_and_paired_time():
+    from experiments.scalar_confidence.timing import names_for
+    from experiments.scalar_confidence.stats import wall_difference
+    names = ['s','B_9','M128','A_9','K2_9']
+    for i in range(6):
+        orders = [names_for('s',i,r) for r in range(5)]
+        assert all(sorted(v)==sorted(names) for v in zip(*orders))
+    result = wall_difference(np.array([[1.,1.,1.],[2.,2.,2.]]),np.array([[2.,2.,2.],[4.,4.,4.]]))
+    assert result['mean_batch_delta_s']==-3 and result['ci_s']==[-4.,-2.]
