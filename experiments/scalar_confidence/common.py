@@ -1,4 +1,5 @@
 """The historical modules are references. Redirect all persistent runtime writes."""
+import json
 import os
 
 from experiments.context_foundation.common import REPO, atomic_json, read_jsonl, utc

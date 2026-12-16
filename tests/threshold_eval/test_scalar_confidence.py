@@ -265,3 +265,11 @@ def test_readback_existing_anchors():
     changed = [r['task_id'] for r in read_jsonl(LAST/'local_actions.jsonl.gz')
                if first_action(r['trace'],old[r['task_id']])]
     assert 0 < len(changed) <= 31
+
+
+def test_progress_redirect(tmp_path,monkeypatch):
+    import json
+    from experiments.scalar_confidence import common
+    monkeypatch.setattr(common,'LOCAL',tmp_path)
+    common.progress('smoke',done=0)
+    assert json.loads((tmp_path/'progress.json').read_text())['done']==0
