@@ -1,0 +1,28 @@
+# DreamOn 单分数头实验 v1 · 2026-12-16
+
+目标是分开检验同链教师的决策价值、学生能否保留或改进前向收益、实际生成能否更快。先做教师，再对比一维校准、历史和目标隐状态，首选假设是 S_C 能减少误拒。风险包括历史无阈值分布偏移、少数慢例和共享 GPU 抖动。仅本开发集，不更改论文主张。reviewer_gate_disabled，本地 diff 与独立复算。
+
+工作树 /home/shx/.codex/worktrees/dreamon-scalar-confidence-20261216-v1/dllm_infilling，分支 exp/dreamon-scalar-confidence-20261216-v1，基点 b59d0ca1439437b1493558e87e85bfd4da9b8b95。分叉取 4ee74bf078b3fb62aa58f47bc5f4743cb4f3bd29，H1 读取参照 9aff4553c3ec955b96704e8f404a0cd785a5a272。所有新结果位于本目录，local/ 保存日志、权重、张量、SQLite 和会话。旧试验只读。单进程单卡，共享 H200 NVL 0，UUID c55d478c-6944-066f-7e9a-8af248e4f6f1。显存不足等待，遇 OOM、错位、跨组、复现漂移或异常评分保留现场，修复后续跑。正式计时同一窗口，不跨进程拼接。
+
+## 固定定义
+
+沿用 ../dreamon_fixed_candidate_20261201_v1/protocol.json 的 Dream-org/DreamOn-v0-7B @ 8ccc74750e43177327f29dab9e91882ba759e194 BF16、原分词器、KL/full/best.pt FP32 rank 256 系数 1，均冻结。单行 global entropy K4、batch 1、seed 42、T=.2、top_p=.9、64 掩码、扩展预算 64、最多 256 轮。候选固定取轮初样本，评分只替换 fixed_score，合法完整词表 T=1。可见普通同链前词 1–3 个，只把这些词写入 X0 副本，目标仍遮住。分数转 Python 标量 ≥.90 才提交。首槽豁免，其他非评分位照旧，保留结构、拒绝传播和独立新轨迹。分列常规 R、评分重算 J 与实际 R+J。核对 R=O−S+Z。
+
+1. 先测 PILOT 六例 p/q 恢复 A/B、f 重算与阈值。逐例核验 B 和 6769 次评分。复核 228 状态 1824 分支，延续 42–45 先求状态均值，主面板 164 题和针对性 64 题分开。q 回放为零，p 主面板应改 25 个、多 28 次前向且无翻转。全程教师 1033 行独立生成，复用同填空 ID 同输出的官方判定，其他用 88062ff 限 3 秒。
+2. 默认 TRAIN。仅完整核验且相对 A_9 和 B_9 均满足 ΔQ 区间上界 < −1 pp、每行 ΔR 区间下界 > 0，且主面板平均通过差 ≤ 0、平均剩余前向差 ≥ 0 时 STOP_CURRENT_RECIPE。技术故障不能否决。
+3. OpenCoder 只读 H1 队列，K4 global single、Z4/H4-old、历史 1–3，按 shard/offset 原键重抽 y，最多 37500/3750，保留两种动作。先按原 split 核对分组和排除。725 个验证源组排序后 Random(20261216) 打乱，前 363 组选轮及选型，后 362 组只校准。每组沿用原单行缺口，在真实 B_9 和入选学生上采全部合格事件。校准仅用 B_9，另报自生成状态。验证组内比较完整与最近前词的教师。训练缓存来自无阈值轨迹，需分层还原验证。
+4. S_A/B/C/D/E/C0/C1 同种子同预算。输入依次为原概率、加共享词投影和历史槽、加目标隐状态、B/C 加前八竞争摘要、C 去全部或只留最近前词身份。共享冻结嵌入投影 32，目标 64，MLP 128/64 SiLU，末层全零。FP32 BCEWithLogits(logit(p)+d, f)，AdamW 3e-4、weight decay .01、有效批 128、5 轮。以缓存选型组每源组等权损失选轮（含 0，平手早），以真实 B 公共状态同一组等权损失、动作分歧、评分耗时、参数数依次选型。D/E 胜出补对应身份消融。最简对照按同规则从指定严格子集中选，A 胜出另复核最佳其他模型。训练种子 20261216/17/18，首个为主。只在独立校准组按学生放行数选 p/q 实际分数切点，同差取最近 .90 再较大。先锁定再看学生 HumanEval。
+5. 主学生、可训练对照三种子、S_C 首种子及两匹配对照独立生成，重复配置复用。对比 K1/K2_9/A_9/B_9/C_9/M128/教师。计时独立取 timing_cases 164 行，先相同 B 输入评分，再主学生、B、融合 M128、A、K2 同进程预热后逐题轮换五轮，CUDA 同步，含全部在线开销。无简化版或匹配版速度主张。差均为新减旧。按基础题整组配对 bootstrap 10000 次，种子 20261215。Q 为题内均值再题间等权，ΔQ 下界 ≥−1 pp 才支持容差，上界 <−1 才判超出。ΔR 或整批时间差上界 <0 才称相应优势。慢尾报告分位、最长及多 ≥3 轮的贡献。
+
+## 实际命令和恢复
+
+从工作树根运行。入口持独占文件锁，逐例或阶段恢复。tmux 会话与日志按阶段命名，见 local/。命令按执行顺序保留。
+
+```bash
+CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=1 /home/shx/projects/dllm_infilling/.venvs/dreamon-repro/bin/python -m experiments.scalar_confidence.split
+CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=1 /home/shx/projects/dllm_infilling/.venvs/dreamon-repro/bin/python -m pytest -q tests/threshold_eval/test_scalar_confidence.py
+bash experiments/scalar_confidence/launch.sh teacher
+bash experiments/scalar_confidence/launch.sh student
+CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=1 /home/shx/projects/dllm_infilling/.venvs/dreamon-repro/bin/python -m experiments.scalar_confidence.analyze
+CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=1 /home/shx/projects/dllm_infilling/.venvs/dreamon-repro/bin/python -m experiments.scalar_confidence.verify
+```

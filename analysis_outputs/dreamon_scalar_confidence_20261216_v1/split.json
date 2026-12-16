@@ -1,0 +1,15 @@
+{
+  "excluded_intersection": 0,
+  "group_overlap": 0,
+  "groups": {
+    "calibration": 362,
+    "selection": 363,
+    "train": 7271
+  },
+  "manifest_membership": "verified",
+  "raw_states": {
+    "train": 37500,
+    "validation": 3750
+  },
+  "seed": 20261216
+}
