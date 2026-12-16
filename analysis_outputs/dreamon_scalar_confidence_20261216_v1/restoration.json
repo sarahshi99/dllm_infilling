@@ -1,0 +1,12 @@
+{
+  "R": 6036,
+  "accepts": 3996,
+  "cases": 1033,
+  "checked_states": 228,
+  "defers": 2773,
+  "panel_R": 1395,
+  "panel_calls": 1281,
+  "passed": 955,
+  "scores": 6769,
+  "snapshots": 228
+}

@@ -2,8 +2,8 @@
 
 分支 exp/dreamon-scalar-confidence-20261216-v1，工作树 /home/shx/.codex/worktrees/dreamon-scalar-confidence-20261216-v1/dllm_infilling。由 b59d0ca 开始，教师 e25a7ac 已推送。[协议与恢复](../../analysis_outputs/dreamon_scalar_confidence_20261216_v1/protocol.zh.md)。单卡 H200 0，dreamon-repro。运行 bash experiments/scalar_confidence/launch.sh teacher，tmux dreamon_scalar_20261216_teacher，PID 1670175，日志在实验目录 local/teacher.log。进度见 local/progress.json。先查进程与日志，勿重复启动。
 
-- 6 例恢复 A/B，35 个真实评分逐值核对。选型 363、校准 362 源组互斥。未得全程结果，不作质量或速度判断。
-- 确认全量恢复、228 干预与自主教师结果后按 decision.json 决定训练。若 TRAIN，立即执行同一启动器的 student 阶段，再独立复核、撰写中文报告。若技术错误，保留日志修复续跑。主要风险为分布偏移、异常慢例及同卡外部负载。reviewer_gate_disabled，采用本地复查。
+- 6 例恢复 A/B，35 个真实评分逐值核对。选型 363、校准 362 源组互斥。B 全部 1033 行与 6769 个事件吻合。228 快照核验，主面板单次干预 4 救回、4 改错，656 对共少 263 次后续前向，其中 111/L9 占 203 次。针对性面板 1 救回、1 改错，共少 84 次。全程教师运行中，尚无学生质量或速度结论。
+- 监督会话 dreamon_scalar_20261216_follow 已启动。自主教师完成后按 decision.json 决定训练。若 TRAIN，自动串行回归和 student 阶段，再独立复核、撰写中文报告。若技术错误，保留日志修复续跑。主要风险为分布偏移、异常慢例及同卡外部负载。reviewer_gate_disabled，采用本地复查。
 
 ## 2026-12-15 局部评分 v1 已完成
 

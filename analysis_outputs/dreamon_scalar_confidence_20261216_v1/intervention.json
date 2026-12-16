@@ -1,0 +1,158 @@
+{
+  "fresh": {
+    "main": {
+      "changed_outputs": 11,
+      "changes": 37,
+      "ci_R": [
+        -1.0579268292682926,
+        -0.053353658536585365
+      ],
+      "ci_pass": [
+        -0.018292682926829267,
+        0.018292682926829267
+      ],
+      "extra_accept": 35,
+      "extra_defer": 2,
+      "losses": 4,
+      "max_delta": 1,
+      "mean_R": -0.4009146341463415,
+      "mean_pass": 0.0,
+      "min_delta": -51,
+      "pairs": 656,
+      "states": 164,
+      "sum_R": -263,
+      "tail_ge3": 0,
+      "tail_sum": 0,
+      "wins": 4
+    },
+    "targeted": {
+      "changed_outputs": 4,
+      "changes": 21,
+      "ci_R": [
+        -0.6015625,
+        -0.125
+      ],
+      "ci_pass": [
+        0.0,
+        0.0
+      ],
+      "extra_accept": 20,
+      "extra_defer": 1,
+      "losses": 1,
+      "max_delta": 7,
+      "mean_R": -0.328125,
+      "mean_pass": 0.0,
+      "min_delta": -8,
+      "pairs": 256,
+      "states": 64,
+      "sum_R": -84,
+      "tail_ge3": 1,
+      "tail_sum": 7,
+      "wins": 1
+    }
+  },
+  "p": {
+    "main": {
+      "changed_outputs": 0,
+      "changes": 25,
+      "ci_R": [
+        0.012195121951219513,
+        0.07926829268292683
+      ],
+      "ci_pass": [
+        0.0,
+        0.0
+      ],
+      "extra_accept": 0,
+      "extra_defer": 25,
+      "losses": 0,
+      "max_delta": 50,
+      "mean_R": 0.042682926829268296,
+      "mean_pass": 0.0,
+      "min_delta": -48,
+      "pairs": 656,
+      "states": 164,
+      "sum_R": 28,
+      "tail_ge3": 1,
+      "tail_sum": 50,
+      "wins": 0
+    },
+    "targeted": {
+      "changed_outputs": 0,
+      "changes": 32,
+      "ci_R": [
+        -0.25,
+        0.26953125
+      ],
+      "ci_pass": [
+        0.0,
+        0.0
+      ],
+      "extra_accept": 5,
+      "extra_defer": 27,
+      "losses": 0,
+      "max_delta": 1,
+      "mean_R": 0.04296875,
+      "mean_pass": 0.0,
+      "min_delta": -7,
+      "pairs": 256,
+      "states": 64,
+      "sum_R": 11,
+      "tail_ge3": 0,
+      "tail_sum": 0,
+      "wins": 0
+    }
+  },
+  "q": {
+    "main": {
+      "changed_outputs": 0,
+      "changes": 0,
+      "ci_R": [
+        0.0,
+        0.0
+      ],
+      "ci_pass": [
+        0.0,
+        0.0
+      ],
+      "extra_accept": 0,
+      "extra_defer": 0,
+      "losses": 0,
+      "max_delta": 0,
+      "mean_R": 0.0,
+      "mean_pass": 0.0,
+      "min_delta": 0,
+      "pairs": 656,
+      "states": 164,
+      "sum_R": 0,
+      "tail_ge3": 0,
+      "tail_sum": 0,
+      "wins": 0
+    },
+    "targeted": {
+      "changed_outputs": 0,
+      "changes": 0,
+      "ci_R": [
+        0.0,
+        0.0
+      ],
+      "ci_pass": [
+        0.0,
+        0.0
+      ],
+      "extra_accept": 0,
+      "extra_defer": 0,
+      "losses": 0,
+      "max_delta": 0,
+      "mean_R": 0.0,
+      "mean_pass": 0.0,
+      "min_delta": 0,
+      "pairs": 256,
+      "states": 64,
+      "sum_R": 0,
+      "tail_ge3": 0,
+      "tail_sum": 0,
+      "wins": 0
+    }
+  }
+}
