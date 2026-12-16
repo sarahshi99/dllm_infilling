@@ -5,7 +5,7 @@ case "${1:-}" in teacher|student|timing) stage=$1 ;; *) echo 'choose teacher, st
 dir="${DREAMON_SCALAR_OUT:-$PWD/analysis_outputs/dreamon_scalar_confidence_20261216_v1}/local"
 mkdir -p "$dir"
 name="dreamon_scalar_20261216_$stage"
-if tmux has-session -t "=$name" 2>/dev/null; then echo "running $name"; exit 0; fi
+if [ "${2:-}" != worker ] && tmux has-session -t "=$name" 2>/dev/null; then echo "running $name"; exit 0; fi
 export SCALAR_LOG_DIR="$dir"
 if [ "${2:-}" != worker ]; then
   tmux new-session -d -s "$name" -c "$PWD" -e "DREAMON_SCALAR_OUT=$(dirname "$dir")" "bash experiments/scalar_confidence/launch.sh $stage worker"
