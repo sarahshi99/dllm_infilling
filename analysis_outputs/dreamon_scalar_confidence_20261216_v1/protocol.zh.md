@@ -38,3 +38,14 @@ CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=1 /home/shx/projects/dllm_infilling/.ven
 ```
 
 H1 对照原始 manifest 与排除名单，按 split、来源、历史、expand_masked 各抽至多 6 条复核，遇特殊 y 过滤。相对距离 1、2、3 各一个槽，输入有效位、距离与词向量，无效槽归零。p 用 FP32 全词表 softmax 取得，计算 logit 时以 FP64 限到 [1e−12,1−1e−12]，转 FP32 后加修正。损失和优化器使用 FP32。每种子每轮同一打乱顺序，完整 128 条更新，不补最后不足 128 的尾批。平手计时用选型源组前 128 个有评分组的首个事件。实际部署以 CUDA Graph 缓存相同形状的计算图，每次传入当前数据，包含 logits 复制、归一化、特征提取、嵌入与投影、回传、判断。不缓存评分或投影词表。按原解码已有稳定排序取竞争摘要，完整 M128 使用原融合实现。整批与评分各独立预热。质量基准及旧头选词规则沿用原协议。
+
+### 连续执行
+
+当前工作树运行下列监督命令会加入已启动的教师进程，等待它真正退出。若 TRAIN，先用单卡跑完整回归，随后启动 student。计时完成后串行执行 analyze 和 verify。监督日志在 local/resume.log，退出状态在 local/resume.exit。模型锁和监督锁分开。普通中断后执行同一命令即可。
+
+```bash
+tmux new-session -d -s dreamon_scalar_20261216_follow -c "$PWD" 'bash experiments/scalar_confidence/resume.sh'
+CUDA_VISIBLE_DEVICES=0 TOKENIZERS_PARALLELISM=false OMP_NUM_THREADS=1 /home/shx/projects/dllm_infilling/.venvs/dreamon-repro/bin/python -m pytest -q tests/threshold_eval/test_scalar_confidence.py tests/threshold_eval/test_fixed_candidate.py tests/threshold_eval/test_local_score.py
+```
+
+第二行由第一行内部执行，勿在模型运行时另起一份。聚类抽样按基础题编号升序，时长五轮合并与每轮平均同时报告。慢例另报 R≥20，和相对 B_9 多用至少三轮的净贡献。等放行数诊断按分数从高到低排列，相同分数沿用已固定的组和事件顺序，不借用教师标签排序。错放、错拒均以所在分组全部合格事件为分母。

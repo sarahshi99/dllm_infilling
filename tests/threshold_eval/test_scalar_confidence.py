@@ -222,3 +222,46 @@ def test_rotation_and_paired_time():
         assert all(sorted(v)==sorted(names) for v in zip(*orders))
     result = wall_difference(np.array([[1.,1.,1.],[2.,2.,2.]]),np.array([[2.,2.,2.],[4.,4.,4.]]))
     assert result['mean_batch_delta_s']==-3 and result['ci_s']==[-4.,-2.]
+
+
+def test_first_difference_ignores_score_only_changes():
+    from experiments.scalar_confidence.analyze import first_action
+    def trace(v):
+        return [dict(round=i,selected=[3,4],events=[dict(key=[42,i],position=4,raw=5,final=5,slot=1,
+                     committed=x>=.9,mode='fixed_score',candidate_probability=x)])
+                for i,x in enumerate(v)]
+    assert first_action(trace([.96,.8]),trace([.91,.78])) is None
+    change = first_action(trace([.96,.85]),trace([.91,.91]))
+    assert change['round']==1 and change['slot']==1 and change['direction']=='extra_defer'
+
+
+def test_same_number_identities():
+    from experiments.scalar_confidence.analyze import equal_count, same_state
+    rows = [dict(group=g,f=f,p=p,q=p,M128=p,history=1,students={'s':s},losses={'s':1.})
+            for g,f,p,s in [('a',.8,.99,.1),('b',.91,.7,.905),('c',.1,.1,.2)]]
+    result = equal_count(rows,'s')
+    assert result['p']['swaps']==1 and result['p']['only_method']==[0]
+    stats = same_state(rows)['all']['p']
+    assert stats['wrong_accept']==1 and stats['wrong_defer']==1 and stats['n']==3
+
+
+def test_independent_bootstrap():
+    from experiments.scalar_confidence.verify import weights
+    a = weights(3)
+    assert a.shape==(10000,3) and (a.sum(1)==3).all()
+    first = np.random.default_rng(20261215).integers(3,size=3)
+    assert np.array_equal(a[0],np.bincount(first,minlength=3))
+
+
+def test_readback_existing_anchors():
+    from experiments.scalar_confidence.common import refs, LAST, read_jsonl
+    from experiments.scalar_confidence.analyze import totals, first_action
+    groups,_ = refs()
+    b = totals(groups['B_9'])
+    m = totals(groups['M128'])
+    assert m['passed']==b['passed']==955 and (m['forward_count'],b['forward_count'])==(6050,6036)
+    assert abs(m['Q_pct']-86.204)<.001 and m['Q_pct']==b['Q_pct']
+    old = {r['task_id']:r['trace'] for r in read_jsonl(LAST/'b_actions.jsonl.gz')}
+    changed = [r['task_id'] for r in read_jsonl(LAST/'local_actions.jsonl.gz')
+               if first_action(r['trace'],old[r['task_id']])]
+    assert 0 < len(changed) <= 31

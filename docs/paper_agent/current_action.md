@@ -5,3 +5,5 @@
 已运行 bash experiments/scalar_confidence/launch.sh teacher，tmux dreamon_scalar_20261216_teacher，PID 1670175，日志 analysis_outputs/dreamon_scalar_confidence_20261216_v1/local/teacher.log。实现提交 e25a7ac 已推送。六例 35 个评分通过，B 的完整复现进行中。下一项是在独立目录实现标量头、H1 读取和选型。用同一测试文件验证特征隔离与数值，正式训练需有 TRAIN 决定。无修改研究主张。
 
 学生在 725 个验证源组恢复原单行缺口。训练按种子逐轮打乱、满 128 批更新，尾数不补齐。部署用 CUDA Graph 对每种实际槽数执行同一套 PyTorch 计算，每次复制当前输入，计入全部在线成本。只缓存计算图及工作区，不缓存概率或词表投影。先核对分数与动作再作计时。CPU 合成测试沿用协议命令。
+
+统计与本地复核。新增 analyze.py、verify.py 和测试。对照原 164 题、1033 个填空和独立计时集合，重算动作分歧、错放错拒、质量与前向、慢尾和计时配对区间。测量未完成以前只测试计算逻辑，不产生提前的学生结果。
