@@ -1,3 +1,7 @@
 # 2026-12-16 DreamOn 单分数头 v1
 
 在独立实验分支按[协议](../../analysis_outputs/dreamon_scalar_confidence_20261216_v1/protocol.zh.md)串行执行。先识别教师一次干预和全程的不同效应，再按预设否决条件决定是否训练，最后分开判断前向量与同步墙钟。当前先只读检查来源和划分，编写 experiments/scalar_confidence 与 tests/threshold_eval/test_scalar_confidence.py。旧目录只读，禁止干预其他进程。reviewer_gate_disabled，采用本地差异审阅与独立复算。
+
+已运行 bash experiments/scalar_confidence/launch.sh teacher，tmux dreamon_scalar_20261216_teacher，PID 1670175，日志 analysis_outputs/dreamon_scalar_confidence_20261216_v1/local/teacher.log。实现提交 e25a7ac 已推送。六例 35 个评分通过，B 的完整复现进行中。下一项是在独立目录实现标量头、H1 读取和选型。用同一测试文件验证特征隔离与数值，正式训练需有 TRAIN 决定。无修改研究主张。
+
+学生在 725 个验证源组恢复原单行缺口。训练按种子逐轮打乱、满 128 批更新，尾数不补齐。部署用 CUDA Graph 对每种实际槽数执行同一套 PyTorch 计算，每次复制当前输入，计入全部在线成本。只缓存计算图及工作区，不缓存概率或词表投影。先核对分数与动作再作计时。CPU 合成测试沿用协议命令。

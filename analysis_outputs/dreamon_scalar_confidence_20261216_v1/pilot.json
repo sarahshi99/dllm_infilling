@@ -1,0 +1,1160 @@
+[
+  {
+    "B_R": 3,
+    "checks": [
+      {
+        "b_accept": true,
+        "candidate": 3650,
+        "case": "SingleLineInfilling/HumanEval/105/L16",
+        "chain": 0,
+        "chain_prefix": [
+          [
+            0,
+            376,
+            286
+          ]
+        ],
+        "fresh": 0.9978644251823425,
+        "key": [
+          "dreamon-context-v1-20261015",
+          42,
+          "SingleLineInfilling/HumanEval/105/L16",
+          0,
+          377,
+          "token"
+        ],
+        "p": 0.9963551759719849,
+        "prior_count": 1,
+        "q": 0.9958236217498779,
+        "round": 0,
+        "slot": 1,
+        "state_id": "B_9:SingleLineInfilling/HumanEval/105/L16:0:1:377",
+        "target": 377
+      },
+      {
+        "b_accept": false,
+        "candidate": 510,
+        "case": "SingleLineInfilling/HumanEval/105/L16",
+        "chain": 0,
+        "chain_prefix": [
+          [
+            0,
+            376,
+            286
+          ],
+          [
+            1,
+            377,
+            3650
+          ]
+        ],
+        "fresh": 0.6810187697410583,
+        "key": [
+          "dreamon-context-v1-20261015",
+          42,
+          "SingleLineInfilling/HumanEval/105/L16",
+          0,
+          378,
+          "token"
+        ],
+        "p": 0.70673668384552,
+        "prior_count": 2,
+        "q": 0.6500476002693176,
+        "round": 0,
+        "slot": 2,
+        "state_id": "B_9:SingleLineInfilling/HumanEval/105/L16:0:2:378",
+        "target": 378
+      },
+      {
+        "b_accept": false,
+        "candidate": 510,
+        "case": "SingleLineInfilling/HumanEval/105/L16",
+        "chain": 0,
+        "chain_prefix": [
+          [
+            0,
+            378,
+            510
+          ]
+        ],
+        "fresh": 2.5025630634445406e-07,
+        "key": [
+          "dreamon-context-v1-20261015",
+          42,
+          "SingleLineInfilling/HumanEval/105/L16",
+          1,
+          379,
+          "token"
+        ],
+        "p": 0.9262900948524475,
+        "prior_count": 1,
+        "q": 0.7212053537368774,
+        "round": 1,
+        "slot": 1,
+        "state_id": "B_9:SingleLineInfilling/HumanEval/105/L16:1:1:379",
+        "target": 379
+      }
+    ],
+    "config": "B_9",
+    "diagnostic_forwards": 6,
+    "p_restored": true,
+    "q_restored": true,
+    "raw_R": 2,
+    "task_id": "SingleLineInfilling/HumanEval/105/L16"
+  },
+  {
+    "B_R": 59,
+    "checks": [
+      {
+        "b_accept": false,
+        "candidate": 1779,
+        "case": "SingleLineInfilling/HumanEval/134/L1",
+        "chain": 0,
+        "chain_prefix": [
+          [
+            0,
+            134,
+            262
+          ]
+        ],
+        "fresh": 0.8934597969055176,
+        "key": [
+          "dreamon-context-v1-20261015",
+          42,
+          "SingleLineInfilling/HumanEval/134/L1",
+          0,
+          135,
+          "token"
+        ],
+        "p": 0.8720226883888245,
+        "prior_count": 1,
+        "q": 0.8642252087593079,
+        "round": 0,
+        "slot": 1,
+        "state_id": "B_9:SingleLineInfilling/HumanEval/134/L1:0:1:135",
+        "target": 135
+      },
+      {
+        "b_accept": true,
+        "candidate": 284,
+        "case": "SingleLineInfilling/HumanEval/134/L1",
+        "chain": 0,
+        "chain_prefix": [
+          [
+            0,
+            135,
+            1779
+          ]
+        ],
+        "fresh": 0.9864258766174316,
+        "key": [
+          "dreamon-context-v1-20261015",
+          42,
+          "SingleLineInfilling/HumanEval/134/L1",
+          1,
+          136,
+          "token"
+        ],
+        "p": 0.8951581716537476,
+        "prior_count": 1,
+        "q": 0.9173527359962463,
+        "round": 1,
+        "slot": 1,
+        "state_id": "B_9:SingleLineInfilling/HumanEval/134/L1:1:1:136",
+        "target": 136
+      },
+      {
+        "b_accept": false,
+        "candidate": 7609,
+        "case": "SingleLineInfilling/HumanEval/134/L1",
+        "chain": 0,
+        "chain_prefix": [
+          [
+            0,
+            135,
+            1779
+          ],
+          [
+            1,
+            136,
+            284
+          ]
+        ],
+        "fresh": 0.002361665479838848,
+        "key": [
+          "dreamon-context-v1-20261015",
+          42,
+          "SingleLineInfilling/HumanEval/134/L1",
+          1,
+          137,
+          "token"
+        ],
+        "p": 0.2640816569328308,
+        "prior_count": 2,
+        "q": 0.12117638438940048,
+        "round": 1,
+        "slot": 2,
+        "source": "snapshot+recapture",
+        "state_id": "B_9:SingleLineInfilling/HumanEval/134/L1:1:2:137",
+        "target": 137
+      },
+      {
+        "b_accept": false,
+        "candidate": 7609,
+        "case": "SingleLineInfilling/HumanEval/134/L1",
+        "chain": 0,
+        "chain_prefix": [
+          [
+            0,
+            139,
+            368
+          ]
+        ],
+        "fresh": 0.9200238585472107,
+        "key": [
+          "dreamon-context-v1-20261015",
+          42,
+          "SingleLineInfilling/HumanEval/134/L1",
+          4,
+          140,
+          "token"
+        ],
+        "p": 0.49607813358306885,
+        "prior_count": 1,
+        "q": 0.3666524887084961,
+        "round": 4,
+        "slot": 1,
+        "state_id": "B_9:SingleLineInfilling/HumanEval/134/L1:4:1:140",
+        "target": 140
+      },
+      {
+        "b_accept": true,
+        "candidate": 16,
+        "case": "SingleLineInfilling/HumanEval/134/L1",
+        "chain": 0,
+        "chain_prefix": [
+          [
+            0,
+            140,
+            7609
+          ]
+        ],
+        "fresh": 0.7018158435821533,
+        "key": [
+          "dreamon-context-v1-20261015",
+          42,
+          "SingleLineInfilling/HumanEval/134/L1",
+          5,
+          141,
+          "token"
+        ],
+        "p": 0.7666095495223999,
+        "prior_count": 1,
+        "q": 0.9596500396728516,
+        "round": 5,
+        "slot": 1,
+        "state_id": "B_9:SingleLineInfilling/HumanEval/134/L1:5:1:141",
+        "target": 141
+      },
+      {
+        "b_accept": false,
+        "candidate": 16,
+        "case": "SingleLineInfilling/HumanEval/134/L1",
+        "chain": 0,
+        "chain_prefix": [
+          [
+            0,
+            142,
+            921
+          ]
+        ],
+        "fresh": 0.00011748768156394362,
+        "key": [
+          "dreamon-context-v1-20261015",
+          42,
+          "SingleLineInfilling/HumanEval/134/L1",
+          56,
+          143,
+          "token"
+        ],
+        "p": 0.473719984292984,
+        "prior_count": 1,
+        "q": 0.1307201236486435,
+        "round": 56,
+        "slot": 1,
+        "state_id": "B_9:SingleLineInfilling/HumanEval/134/L1:56:1:143",
+        "target": 143
+      }
+    ],
+    "config": "B_9",
+    "diagnostic_forwards": 12,
+    "p_restored": true,
+    "q_restored": true,
+    "raw_R": 61,
+    "task_id": "SingleLineInfilling/HumanEval/134/L1"
+  },
+  {
+    "B_R": 6,
+    "checks": [
+      {
+        "b_accept": false,
+        "candidate": 11652,
+        "case": "SingleLineInfilling/HumanEval/143/L1",
+        "chain": 0,
+        "chain_prefix": [
+          [
+            0,
+            152,
+            284
+          ]
+        ],
+        "fresh": 0.9844693541526794,
+        "key": [
+          "dreamon-context-v1-20261015",
+          42,
+          "SingleLineInfilling/HumanEval/143/L1",
+          1,
+          153,
+          "token"
+        ],
+        "p": 0.5785966515541077,
+        "prior_count": 1,
+        "q": 0.8276104927062988,
+        "round": 1,
+        "slot": 1,
+        "state_id": "B_9:SingleLineInfilling/HumanEval/143/L1:1:1:153",
+        "target": 153
+      },
+      {
+        "b_accept": true,
+        "candidate": 5289,
+        "case": "SingleLineInfilling/HumanEval/143/L1",
+        "chain": 1,
+        "chain_prefix": [
+          [
+            1,
+            153,
+            11652
+          ]
+        ],
+        "fresh": 0.9816965460777283,
+        "key": [
+          "dreamon-context-v1-20261015",
+          42,
+          "SingleLineInfilling/HumanEval/143/L1",
+          2,
+          154,
+          "token"
+        ],
+        "p": 0.9527869820594788,
+        "prior_count": 1,
+        "q": 0.9817599058151245,
+        "round": 2,
+        "slot": 2,
+        "state_id": "B_9:SingleLineInfilling/HumanEval/143/L1:2:2:154",
+        "target": 154
+      },
+      {
+        "b_accept": false,
+        "candidate": 741,
+        "case": "SingleLineInfilling/HumanEval/143/L1",
+        "chain": 1,
+        "chain_prefix": [
+          [
+            1,
+            153,
+            11652
+          ],
+          [
+            2,
+            154,
+            5289
+          ]
+        ],
+        "fresh": 0.7422745227813721,
+        "key": [
+          "dreamon-context-v1-20261015",
+          42,
+          "SingleLineInfilling/HumanEval/143/L1",
+          2,
+          155,
+          "token"
+        ],
+        "p": 0.7772176265716553,
+        "prior_count": 2,
+        "q": 0.7309280633926392,
+        "round": 2,
+        "slot": 3,
+        "state_id": "B_9:SingleLineInfilling/HumanEval/143/L1:2:3:155",
+        "target": 155
+      },
+      {
+        "b_accept": false,
+        "candidate": 14167,
+        "case": "SingleLineInfilling/HumanEval/143/L1",
+        "chain": 0,
+        "chain_prefix": [
+          [
+            0,
+            155,
+            741
+          ]
+        ],
+        "fresh": 3.13948930852348e-07,
+        "key": [
+          "dreamon-context-v1-20261015",
+          42,
+          "SingleLineInfilling/HumanEval/143/L1",
+          3,
+          156,
+          "token"
+        ],
+        "p": 0.578816831111908,
+        "prior_count": 1,
+        "q": 0.00034726044395938516,
+        "round": 3,
+        "slot": 1,
+        "state_id": "B_9:SingleLineInfilling/HumanEval/143/L1:3:1:156",
+        "target": 156
+      },
+      {
+        "b_accept": true,
+        "candidate": 369,
+        "case": "SingleLineInfilling/HumanEval/143/L1",
+        "chain": 0,
+        "chain_prefix": [
+          [
+            0,
+            156,
+            262
+          ]
+        ],
+        "fresh": 0.9957619309425354,
+        "key": [
+          "dreamon-context-v1-20261015",
+          42,
+          "SingleLineInfilling/HumanEval/143/L1",
+          4,
+          157,
+          "token"
+        ],
+        "p": 0.9803571105003357,
+        "prior_count": 1,
+        "q": 0.99138343334198,
+        "round": 4,
+        "slot": 1,
+        "state_id": "B_9:SingleLineInfilling/HumanEval/143/L1:4:1:157",
+        "target": 157
+      },
+      {
+        "b_accept": true,
+        "candidate": 3409,
+        "case": "SingleLineInfilling/HumanEval/143/L1",
+        "chain": 0,
+        "chain_prefix": [
+          [
+            0,
+            156,
+            262
+          ],
+          [
+            1,
+            157,
+            369
+          ]
+        ],
+        "fresh": 0.9921188354492188,
+        "key": [
+          "dreamon-context-v1-20261015",
+          42,
+          "SingleLineInfilling/HumanEval/143/L1",
+          4,
+          158,
+          "token"
+        ],
+        "p": 0.8624347448348999,
+        "prior_count": 2,
+        "q": 0.9496791362762451,
+        "round": 4,
+        "slot": 2,
+        "state_id": "B_9:SingleLineInfilling/HumanEval/143/L1:4:2:158",
+        "target": 158
+      },
+      {
+        "b_accept": false,
+        "candidate": 304,
+        "case": "SingleLineInfilling/HumanEval/143/L1",
+        "chain": 0,
+        "chain_prefix": [
+          [
+            0,
+            156,
+            262
+          ],
+          [
+            1,
+            157,
+            369
+          ],
+          [
+            2,
+            158,
+            3409
+          ]
+        ],
+        "fresh": 0.9970959424972534,
+        "key": [
+          "dreamon-context-v1-20261015",
+          42,
+          "SingleLineInfilling/HumanEval/143/L1",
+          4,
+          159,
+          "token"
+        ],
+        "p": 0.7607458829879761,
+        "prior_count": 3,
+        "q": 0.8635470271110535,
+        "round": 4,
+        "slot": 3,
+        "state_id": "B_9:SingleLineInfilling/HumanEval/143/L1:4:3:159",
+        "target": 159
+      },
+      {
+        "b_accept": true,
+        "candidate": 18845,
+        "case": "SingleLineInfilling/HumanEval/143/L1",
+        "chain": 0,
+        "chain_prefix": [
+          [
+            0,
+            159,
+            304
+          ]
+        ],
+        "fresh": 0.9935634136199951,
+        "key": [
+          "dreamon-context-v1-20261015",
+          42,
+          "SingleLineInfilling/HumanEval/143/L1",
+          5,
+          160,
+          "token"
+        ],
+        "p": 0.9935885667800903,
+        "prior_count": 1,
+        "q": 0.9964141845703125,
+        "round": 5,
+        "slot": 1,
+        "source": "snapshot+recapture",
+        "state_id": "B_9:SingleLineInfilling/HumanEval/143/L1:5:1:160",
+        "target": 160
+      },
+      {
+        "b_accept": true,
+        "candidate": 510,
+        "case": "SingleLineInfilling/HumanEval/143/L1",
+        "chain": 0,
+        "chain_prefix": [
+          [
+            0,
+            159,
+            304
+          ],
+          [
+            1,
+            160,
+            18845
+          ]
+        ],
+        "fresh": 0.9867794513702393,
+        "key": [
+          "dreamon-context-v1-20261015",
+          42,
+          "SingleLineInfilling/HumanEval/143/L1",
+          5,
+          161,
+          "token"
+        ],
+        "p": 0.9855145215988159,
+        "prior_count": 2,
+        "q": 0.9888008832931519,
+        "round": 5,
+        "slot": 2,
+        "state_id": "B_9:SingleLineInfilling/HumanEval/143/L1:5:2:161",
+        "target": 161
+      }
+    ],
+    "config": "B_9",
+    "diagnostic_forwards": 18,
+    "p_restored": true,
+    "q_restored": true,
+    "raw_R": 7,
+    "task_id": "SingleLineInfilling/HumanEval/143/L1"
+  },
+  {
+    "B_R": 7,
+    "checks": [
+      {
+        "b_accept": true,
+        "candidate": 421,
+        "case": "SingleLineInfilling/HumanEval/155/L3",
+        "chain": 0,
+        "chain_prefix": [
+          [
+            0,
+            86,
+            286
+          ]
+        ],
+        "fresh": 0.9961559176445007,
+        "key": [
+          "dreamon-context-v1-20261015",
+          42,
+          "SingleLineInfilling/HumanEval/155/L3",
+          0,
+          87,
+          "token"
+        ],
+        "p": 0.986983060836792,
+        "prior_count": 1,
+        "q": 0.9890832304954529,
+        "round": 0,
+        "slot": 1,
+        "state_id": "B_9:SingleLineInfilling/HumanEval/155/L3:0:1:87",
+        "target": 87
+      },
+      {
+        "b_accept": false,
+        "candidate": 526,
+        "case": "SingleLineInfilling/HumanEval/155/L3",
+        "chain": 0,
+        "chain_prefix": [
+          [
+            0,
+            86,
+            286
+          ],
+          [
+            1,
+            87,
+            421
+          ]
+        ],
+        "fresh": 0.9061910510063171,
+        "key": [
+          "dreamon-context-v1-20261015",
+          42,
+          "SingleLineInfilling/HumanEval/155/L3",
+          0,
+          88,
+          "token"
+        ],
+        "p": 0.6591229438781738,
+        "prior_count": 2,
+        "q": 0.772261381149292,
+        "round": 0,
+        "slot": 2,
+        "state_id": "B_9:SingleLineInfilling/HumanEval/155/L3:0:2:88",
+        "target": 88
+      },
+      {
+        "b_accept": false,
+        "candidate": 1956,
+        "case": "SingleLineInfilling/HumanEval/155/L3",
+        "chain": 0,
+        "chain_prefix": [
+          [
+            0,
+            88,
+            526
+          ]
+        ],
+        "fresh": 0.9896644949913025,
+        "key": [
+          "dreamon-context-v1-20261015",
+          42,
+          "SingleLineInfilling/HumanEval/155/L3",
+          1,
+          89,
+          "token"
+        ],
+        "p": 0.7872750759124756,
+        "prior_count": 1,
+        "q": 0.8622447848320007,
+        "round": 1,
+        "slot": 1,
+        "state_id": "B_9:SingleLineInfilling/HumanEval/155/L3:1:1:89",
+        "target": 89
+      },
+      {
+        "b_accept": false,
+        "candidate": 8,
+        "case": "SingleLineInfilling/HumanEval/155/L3",
+        "chain": 0,
+        "chain_prefix": [
+          [
+            0,
+            89,
+            1956
+          ]
+        ],
+        "fresh": 0.7122026085853577,
+        "key": [
+          "dreamon-context-v1-20261015",
+          42,
+          "SingleLineInfilling/HumanEval/155/L3",
+          2,
+          90,
+          "token"
+        ],
+        "p": 0.763058602809906,
+        "prior_count": 1,
+        "q": 0.8490851521492004,
+        "round": 2,
+        "slot": 1,
+        "state_id": "B_9:SingleLineInfilling/HumanEval/155/L3:2:1:90",
+        "target": 90
+      },
+      {
+        "b_accept": false,
+        "candidate": 17,
+        "case": "SingleLineInfilling/HumanEval/155/L3",
+        "chain": 0,
+        "chain_prefix": [
+          [
+            0,
+            90,
+            8
+          ]
+        ],
+        "fresh": 0.002219205256551504,
+        "key": [
+          "dreamon-context-v1-20261015",
+          42,
+          "SingleLineInfilling/HumanEval/155/L3",
+          3,
+          91,
+          "token"
+        ],
+        "p": 0.6045624017715454,
+        "prior_count": 1,
+        "q": 0.03554244339466095,
+        "round": 3,
+        "slot": 1,
+        "state_id": "B_9:SingleLineInfilling/HumanEval/155/L3:3:1:91",
+        "target": 91
+      },
+      {
+        "b_accept": true,
+        "candidate": 220,
+        "case": "SingleLineInfilling/HumanEval/155/L3",
+        "chain": 0,
+        "chain_prefix": [
+          [
+            0,
+            91,
+            1018
+          ]
+        ],
+        "fresh": 0.7505761981010437,
+        "key": [
+          "dreamon-context-v1-20261015",
+          42,
+          "SingleLineInfilling/HumanEval/155/L3",
+          4,
+          92,
+          "token"
+        ],
+        "p": 0.6859815120697021,
+        "prior_count": 1,
+        "q": 0.9663424491882324,
+        "round": 4,
+        "slot": 1,
+        "state_id": "B_9:SingleLineInfilling/HumanEval/155/L3:4:1:92",
+        "target": 92
+      },
+      {
+        "b_accept": false,
+        "candidate": 17,
+        "case": "SingleLineInfilling/HumanEval/155/L3",
+        "chain": 0,
+        "chain_prefix": [
+          [
+            0,
+            91,
+            1018
+          ],
+          [
+            1,
+            92,
+            220
+          ]
+        ],
+        "fresh": 0.9747658967971802,
+        "key": [
+          "dreamon-context-v1-20261015",
+          42,
+          "SingleLineInfilling/HumanEval/155/L3",
+          4,
+          93,
+          "token"
+        ],
+        "p": 0.4616588354110718,
+        "prior_count": 2,
+        "q": 0.694406270980835,
+        "round": 4,
+        "slot": 2,
+        "state_id": "B_9:SingleLineInfilling/HumanEval/155/L3:4:2:93",
+        "target": 93
+      },
+      {
+        "b_accept": true,
+        "candidate": 621,
+        "case": "SingleLineInfilling/HumanEval/155/L3",
+        "chain": 0,
+        "chain_prefix": [
+          [
+            0,
+            93,
+            17
+          ]
+        ],
+        "fresh": 0.9388088583946228,
+        "key": [
+          "dreamon-context-v1-20261015",
+          42,
+          "SingleLineInfilling/HumanEval/155/L3",
+          5,
+          94,
+          "token"
+        ],
+        "p": 0.9071769118309021,
+        "prior_count": 1,
+        "q": 0.9443637728691101,
+        "round": 5,
+        "slot": 1,
+        "state_id": "B_9:SingleLineInfilling/HumanEval/155/L3:5:1:94",
+        "target": 94
+      },
+      {
+        "b_accept": true,
+        "candidate": 220,
+        "case": "SingleLineInfilling/HumanEval/155/L3",
+        "chain": 0,
+        "chain_prefix": [
+          [
+            0,
+            93,
+            17
+          ],
+          [
+            1,
+            94,
+            621
+          ]
+        ],
+        "fresh": 0.7005165815353394,
+        "key": [
+          "dreamon-context-v1-20261015",
+          42,
+          "SingleLineInfilling/HumanEval/155/L3",
+          5,
+          95,
+          "token"
+        ],
+        "p": 0.621486485004425,
+        "prior_count": 2,
+        "q": 0.9125118255615234,
+        "round": 5,
+        "slot": 2,
+        "state_id": "B_9:SingleLineInfilling/HumanEval/155/L3:5:2:95",
+        "target": 95
+      },
+      {
+        "b_accept": true,
+        "candidate": 15,
+        "case": "SingleLineInfilling/HumanEval/155/L3",
+        "chain": 0,
+        "chain_prefix": [
+          [
+            0,
+            93,
+            17
+          ],
+          [
+            1,
+            94,
+            621
+          ],
+          [
+            2,
+            95,
+            220
+          ]
+        ],
+        "fresh": 0.9931540489196777,
+        "key": [
+          "dreamon-context-v1-20261015",
+          42,
+          "SingleLineInfilling/HumanEval/155/L3",
+          5,
+          96,
+          "token"
+        ],
+        "p": 0.6438372135162354,
+        "prior_count": 3,
+        "q": 0.9760713577270508,
+        "round": 5,
+        "slot": 3,
+        "state_id": "B_9:SingleLineInfilling/HumanEval/155/L3:5:3:96",
+        "target": 96
+      }
+    ],
+    "config": "B_9",
+    "diagnostic_forwards": 20,
+    "p_restored": true,
+    "q_restored": true,
+    "raw_R": 9,
+    "task_id": "SingleLineInfilling/HumanEval/155/L3"
+  },
+  {
+    "B_R": 2,
+    "checks": [
+      {
+        "b_accept": true,
+        "candidate": 3637,
+        "case": "SingleLineInfilling/HumanEval/37/L2",
+        "chain": 0,
+        "chain_prefix": [
+          [
+            0,
+            137,
+            262
+          ]
+        ],
+        "fresh": 0.9590797424316406,
+        "key": [
+          "dreamon-context-v1-20261015",
+          42,
+          "SingleLineInfilling/HumanEval/37/L2",
+          0,
+          138,
+          "token"
+        ],
+        "p": 0.9633628129959106,
+        "prior_count": 1,
+        "q": 0.9551183581352234,
+        "round": 0,
+        "slot": 1,
+        "state_id": "B_9:SingleLineInfilling/HumanEval/37/L2:0:1:138",
+        "target": 138
+      },
+      {
+        "b_accept": true,
+        "candidate": 724,
+        "case": "SingleLineInfilling/HumanEval/37/L2",
+        "chain": 0,
+        "chain_prefix": [
+          [
+            0,
+            137,
+            262
+          ],
+          [
+            1,
+            138,
+            3637
+          ]
+        ],
+        "fresh": 0.9976167678833008,
+        "key": [
+          "dreamon-context-v1-20261015",
+          42,
+          "SingleLineInfilling/HumanEval/37/L2",
+          0,
+          139,
+          "token"
+        ],
+        "p": 0.8047299385070801,
+        "prior_count": 2,
+        "q": 0.97028648853302,
+        "round": 0,
+        "slot": 2,
+        "state_id": "B_9:SingleLineInfilling/HumanEval/37/L2:0:2:139",
+        "target": 139
+      },
+      {
+        "b_accept": false,
+        "candidate": 10614,
+        "case": "SingleLineInfilling/HumanEval/37/L2",
+        "chain": 0,
+        "chain_prefix": [
+          [
+            0,
+            137,
+            262
+          ],
+          [
+            1,
+            138,
+            3637
+          ],
+          [
+            2,
+            139,
+            724
+          ]
+        ],
+        "fresh": 0.9670687913894653,
+        "key": [
+          "dreamon-context-v1-20261015",
+          42,
+          "SingleLineInfilling/HumanEval/37/L2",
+          0,
+          140,
+          "token"
+        ],
+        "p": 0.5708240866661072,
+        "prior_count": 3,
+        "q": 0.36370816826820374,
+        "round": 0,
+        "slot": 3,
+        "state_id": "B_9:SingleLineInfilling/HumanEval/37/L2:0:3:140",
+        "target": 140
+      },
+      {
+        "b_accept": true,
+        "candidate": 741,
+        "case": "SingleLineInfilling/HumanEval/37/L2",
+        "chain": 0,
+        "chain_prefix": [
+          [
+            0,
+            140,
+            10614
+          ]
+        ],
+        "fresh": 0.9706349968910217,
+        "key": [
+          "dreamon-context-v1-20261015",
+          42,
+          "SingleLineInfilling/HumanEval/37/L2",
+          1,
+          141,
+          "token"
+        ],
+        "p": 0.9573661684989929,
+        "prior_count": 1,
+        "q": 0.9656826257705688,
+        "round": 1,
+        "slot": 1,
+        "state_id": "B_9:SingleLineInfilling/HumanEval/37/L2:1:1:141",
+        "target": 141
+      }
+    ],
+    "config": "B_9",
+    "diagnostic_forwards": 8,
+    "p_restored": true,
+    "q_restored": true,
+    "raw_R": 4,
+    "task_id": "SingleLineInfilling/HumanEval/37/L2"
+  },
+  {
+    "B_R": 12,
+    "checks": [
+      {
+        "b_accept": false,
+        "candidate": 421,
+        "case": "SingleLineInfilling/HumanEval/99/L2",
+        "chain": 0,
+        "chain_prefix": [
+          [
+            0,
+            168,
+            262
+          ]
+        ],
+        "fresh": 0.8366715908050537,
+        "key": [
+          "dreamon-context-v1-20261015",
+          42,
+          "SingleLineInfilling/HumanEval/99/L2",
+          0,
+          169,
+          "token"
+        ],
+        "p": 0.8064936399459839,
+        "prior_count": 1,
+        "q": 0.8491438627243042,
+        "round": 0,
+        "slot": 1,
+        "state_id": "B_9:SingleLineInfilling/HumanEval/99/L2:0:1:169",
+        "target": 169
+      },
+      {
+        "b_accept": false,
+        "candidate": 24361,
+        "case": "SingleLineInfilling/HumanEval/99/L2",
+        "chain": 0,
+        "chain_prefix": [
+          [
+            0,
+            169,
+            421
+          ]
+        ],
+        "fresh": 0.3254537582397461,
+        "key": [
+          "dreamon-context-v1-20261015",
+          42,
+          "SingleLineInfilling/HumanEval/99/L2",
+          1,
+          170,
+          "token"
+        ],
+        "p": 0.30584412813186646,
+        "prior_count": 1,
+        "q": 0.1993388533592224,
+        "round": 1,
+        "slot": 1,
+        "state_id": "B_9:SingleLineInfilling/HumanEval/99/L2:1:1:170",
+        "target": 170
+      },
+      {
+        "b_accept": false,
+        "candidate": 1789,
+        "case": "SingleLineInfilling/HumanEval/99/L2",
+        "chain": 0,
+        "chain_prefix": [
+          [
+            0,
+            177,
+            3646
+          ]
+        ],
+        "fresh": 0.3436960279941559,
+        "key": [
+          "dreamon-context-v1-20261015",
+          42,
+          "SingleLineInfilling/HumanEval/99/L2",
+          10,
+          178,
+          "token"
+        ],
+        "p": 0.20609377324581146,
+        "prior_count": 1,
+        "q": 0.1848200261592865,
+        "round": 10,
+        "slot": 1,
+        "state_id": "B_9:SingleLineInfilling/HumanEval/99/L2:10:1:178",
+        "target": 178
+      }
+    ],
+    "config": "B_9",
+    "diagnostic_forwards": 6,
+    "p_restored": true,
+    "q_restored": true,
+    "raw_R": 12,
+    "task_id": "SingleLineInfilling/HumanEval/99/L2"
+  }
+]

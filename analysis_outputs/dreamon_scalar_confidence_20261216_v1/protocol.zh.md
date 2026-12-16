@@ -26,3 +26,15 @@ bash experiments/scalar_confidence/launch.sh student
 CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=1 /home/shx/projects/dllm_infilling/.venvs/dreamon-repro/bin/python -m experiments.scalar_confidence.analyze
 CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=1 /home/shx/projects/dllm_infilling/.venvs/dreamon-repro/bin/python -m experiments.scalar_confidence.verify
 ```
+
+### 实施细节
+
+GPU 阶段实际内部命令如下，外层脚本建立 tmux 会话、进程锁与日志。首次仅启动器在自身会话中提前返回，e25a7ac 修复后正常加载。各阶段检查 local/{teacher,student}.log、local/progress.json、local/{teacher,student}.exit，重复调用相同命令续跑，计时中断重做整个计时窗。若仅计时需重试，可用 bash experiments/scalar_confidence/launch.sh timing。设置 DREAMON_SCALAR_OUT 为新空目录并从 split 开始可独立重跑。
+
+```bash
+CUDA_VISIBLE_DEVICES=0 TOKENIZERS_PARALLELISM=false OMP_NUM_THREADS=1 /home/shx/projects/dllm_infilling/.venvs/dreamon-repro/bin/python -u -m experiments.scalar_confidence.run teacher
+CUDA_VISIBLE_DEVICES=0 TOKENIZERS_PARALLELISM=false OMP_NUM_THREADS=1 /home/shx/projects/dllm_infilling/.venvs/dreamon-repro/bin/python -u -m experiments.scalar_confidence.run student
+CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=1 /home/shx/projects/dllm_infilling/.venvs/dreamon-repro/bin/python -m pytest -q tests/threshold_eval/test_scalar_confidence.py tests/threshold_eval/test_fixed_candidate.py tests/threshold_eval/test_local_score.py
+```
+
+H1 对照原始 manifest 与排除名单，按 split、来源、历史、expand_masked 各抽至多 6 条复核，遇特殊 y 过滤。相对距离 1、2、3 各一个槽，输入有效位、距离与词向量，无效槽归零。p 用 FP32 全词表 softmax 取得，计算 logit 时以 FP64 限到 [1e−12,1−1e−12]，转 FP32 后加修正。损失和优化器使用 FP32。每种子每轮同一打乱顺序，完整 128 条更新，不补最后不足 128 的尾批。平手计时用选型源组前 128 个有评分组的首个事件。实际部署以 CUDA Graph 缓存相同形状的计算图，每次传入当前数据，包含 logits 复制、归一化、特征提取、嵌入与投影、回传、判断。不缓存评分或投影词表。按原解码已有稳定排序取竞争摘要，完整 M128 使用原融合实现。整批与评分各独立预热。质量基准及旧头选词规则沿用原协议。
