@@ -276,12 +276,50 @@ def timing(w):
     return dict(qualifying_calls=1281*5,decodes=164*5*5,timing_processes=1)
 
 
+def check_focus():
+    info = files('focus_summary')
+    targets = files('generation_plan')['targets']
+    expected = {}
+    for name in ['Teacher',*targets]:
+        if targets.get(name,{}).get('reuse'):
+            continue
+        for r in rows('divergence_'+name):
+            if r['delta_pass'] or r['delta_R']>=3:
+                expected[name,r['task_id']] = r
+    unique = {}
+    same = 0
+    counts = defaultdict(Counter)
+    for r in rows('focus'):
+        name,e = r['config'],r['first']
+        assert all(r[k]==v for k,v in expected.pop((name,r['task_id'])).items())
+        accept = e['score']>=targets.get(name,{}).get('cutoff',.9)
+        assert accept==(e['direction']=='extra_accept') and accept!=(e['q']>=.9)
+        assert unique.setdefault(e['state_id'],r['f'])==r['f']
+        if r['full_teacher_same_state'] is not None:
+            assert r['full_teacher_same_state']==r['f']
+            same+=1
+        if name=='Teacher':
+            assert r['f']==e['score']
+        label = 'agree' if accept==(r['f']>=.9) else ('wrong_accept' if accept else 'wrong_defer')
+        assert r['error']==label
+        for bucket,flag in [('rescue',r['delta_pass']>0),('regress',r['delta_pass']<0),('slow',r['delta_R']>=3)]:
+            if flag:
+                counts[name,bucket][label]+=1
+    assert not expected and same==info['verified_same_prefix'] and len(unique)==info['total_unique_states']
+    for name,buckets in info['summaries'].items():
+        for bucket,s in buckets.items():
+            assert counts[name,bucket]==s['error'] and sum(s['error'].values())==s['n']
+    return dict(focus_records=info['records'],diagnostic_states=len(unique),teacher_matches=same)
+
+
 def main():
     trained = files('decision')['decision']=='TRAIN'
     w = weights(164)
     result = dict(intervention_methods=interventions(trained),**quality(w,trained))
     if trained:
         result.update(selection(),**timing(w))
+        if (OUT/'focus_summary.json').exists():
+            result.update(check_focus())
     result['verified']=True
     (OUT/'verification.json').write_text(json.dumps(result,indent=2)+'\n')
     print(result)

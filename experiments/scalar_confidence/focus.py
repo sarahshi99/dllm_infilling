@@ -3,6 +3,7 @@
 No trajectory is generated here. The diagnostic nfe is reported separately from
 any autonomous generation, and a student never consumes a diagnostic feature.
 """
+import argparse
 from collections import Counter
 import fcntl
 import json
@@ -115,8 +116,11 @@ def report(records,values):
         if r['full_teacher_same_state'] is not None:
             assert score==r['full_teacher_same_state']
         r['f']=score
-        r['error']='agree' if (e['score']>=.9)==(score>=.9) else (
-            'wrong_accept' if e['score']>=.9 else 'wrong_defer')
+        # At the first divergence the direction encodes the deployed action,
+        # including the locked, lower thresholds of P_match and Q_match.
+        accepted = e['direction']=='extra_accept'
+        r['error']='agree' if accepted==(score>=.9) else (
+            'wrong_accept' if accepted else 'wrong_defer')
     write_gzip(OUT/'focus.jsonl.gz',records)
     result = {}
     for name in sorted(set(r['config'] for r in records)):
@@ -132,8 +136,21 @@ def report(records,values):
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--summarize',action='store_true',help='Reuse the exported diagnostic scores on CPU')
+    args = parser.parse_args()
     assert (OUT/'timing_window.json').exists() and (OUT/'verification.json').exists()
     events,records = focus_events()
+    if args.summarize:
+        env = json.loads((OUT/'focus_summary.json').read_text())
+        values = {}
+        for r in read_jsonl(OUT/'focus.jsonl.gz'):
+            assert values.setdefault(r['first']['state_id'],r['f'])==r['f']
+        assert values.keys()==events.keys() and len(records)==env['records']
+        env['summaries'] = report(records,values)
+        atomic_json(OUT/'focus_summary.json',env)
+        print('summarized',len(records),'records from',len(values),'stored teacher scores')
+        return
     if (OUT/'focus_summary.json').exists():
         return
     dest = LOCAL/f'focus-{os.getpid()}'

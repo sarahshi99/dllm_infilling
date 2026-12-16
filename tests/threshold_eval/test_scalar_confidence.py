@@ -287,3 +287,13 @@ def test_same_prefix_teacher_is_state_matched():
     assert same_prefix(history,[t(True,.97),t(True,.98)],ev)==.98
     assert same_prefix(history,[t(False,.80),t(True,.98)],ev) is None
     assert same_prefix(history,[t(True,.98)],ev) is None
+
+
+def test_focus_uses_deployed_action_at_matched_cutoff(tmp_path,monkeypatch):
+    from experiments.scalar_confidence import focus
+    monkeypatch.setattr(focus,'OUT',tmp_path)
+    records = [dict(config='Q_match',delta_pass=-1,delta_R=0,full_teacher_same_state=None,
+                    first=dict(state_id=k,score=.80,direction='extra_accept')) for k in ('a','b')]
+    summary = focus.report(records,{'a':.6,'b':.96})
+    assert [v['error'] for v in records]==['wrong_accept','agree']
+    assert summary['Q_match']['regress']['error']=={'wrong_accept':1,'agree':1}
