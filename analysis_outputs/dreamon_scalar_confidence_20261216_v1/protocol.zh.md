@@ -57,3 +57,23 @@ CUDA_VISIBLE_DEVICES=0 TOKENIZERS_PARALLELISM=false OMP_NUM_THREADS=1 /home/shx/
 ```bash
 CUDA_VISIBLE_DEVICES=0 TOKENIZERS_PARALLELISM=false OMP_NUM_THREADS=1 /home/shx/projects/dllm_infilling/.venvs/dreamon-repro/bin/python -u -m experiments.scalar_confidence.focus >> analysis_outputs/dreamon_scalar_confidence_20261216_v1/local/focus.log 2>&1
 ```
+
+### 结果复算与测试
+
+本轮已结束，教师、学生与监督进程退出码均为 0。恢复已有运行用上文的监督命令，计时窗口齐全时会跳过 GPU 阶段。仅复算文档时，在分支工作树根目录依次执行下面四条 CPU 命令。输出写本目录，逐事件压缩文件和历史参照均在本分支。最后一条为使用 GPU 的独立回归测试。
+
+```bash
+CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=1 /home/shx/projects/dllm_infilling/.venvs/dreamon-repro/bin/python -m experiments.scalar_confidence.analyze
+CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=1 /home/shx/projects/dllm_infilling/.venvs/dreamon-repro/bin/python -m experiments.scalar_confidence.focus --summarize
+CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=1 /home/shx/projects/dllm_infilling/.venvs/dreamon-repro/bin/python -m experiments.scalar_confidence.verify
+CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=1 /home/shx/projects/dllm_infilling/.venvs/dreamon-repro/bin/python -m experiments.scalar_confidence.details
+CUDA_VISIBLE_DEVICES=0 TOKENIZERS_PARALLELISM=false OMP_NUM_THREADS=1 /home/shx/projects/dllm_infilling/.venvs/dreamon-repro/bin/python -m pytest -q tests/threshold_eval/test_scalar_confidence.py tests/threshold_eval/test_fixed_candidate.py tests/threshold_eval/test_local_score.py
+```
+
+计时结束后，e39d411 在 89 个不同的首次分歧状态上重算 f。修正 1acab63 对匹配对照用实际放行方向进行事后分类。运行 focus --summarize 时直接读 focus.jsonl.gz 中的分数，不加载主模型。verify 从分支、判定、逐例轨迹、训练曲线和计时记录复算，另按各自分数切点检查标签。details 生成[附表](details.zh.md)。[主报告](report.zh.md)说明权重、SQLite、服务器日志、实际运行提交和结论。
+
+最后一次回归共 49 项通过。此前为重现匹配阈值的事后分类问题，单独执行过下列聚焦测试，先失败后通过。
+
+```bash
+CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=1 /home/shx/projects/dllm_infilling/.venvs/dreamon-repro/bin/python -m pytest -q tests/threshold_eval/test_scalar_confidence.py -k focus
+```

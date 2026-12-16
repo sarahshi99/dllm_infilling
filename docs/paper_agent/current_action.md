@@ -1,19 +1,13 @@
-# 2026-12-16 DreamOn 单分数头 v1
+# DreamOn 单分数头 v1
 
-在独立实验分支按[协议](../../analysis_outputs/dreamon_scalar_confidence_20261216_v1/protocol.zh.md)串行执行。先识别教师一次干预和全程的不同效应，再按预设否决条件决定是否训练，最后分开判断前向量与同步墙钟。当前先只读检查来源和划分，编写 experiments/scalar_confidence 与 tests/threshold_eval/test_scalar_confidence.py。旧目录只读，禁止干预其他进程。reviewer_gate_disabled，采用本地差异审阅与独立复算。
+## 2026-12-17 上海时间 · DreamOn 单分数头 v1 已完成
 
-已运行 bash experiments/scalar_confidence/launch.sh teacher，tmux dreamon_scalar_20261216_teacher，PID 1670175，日志 analysis_outputs/dreamon_scalar_confidence_20261216_v1/local/teacher.log。实现提交 e25a7ac 已推送。六例 35 个评分通过，B 的完整复现进行中。下一项是在独立目录实现标量头、H1 读取和选型。用同一测试文件验证特征隔离与数值，正式训练需有 TRAIN 决定。无修改研究主张。
+分支 `exp/dreamon-scalar-confidence-20261216-v1`，基点 `b59d0ca`。共享 H200 NVL 0，DreamOn-v0-7B，HumanEval 单行，固定候选 0.90。真实教师通过 954/1,033，Q 86.588%，R 5,327、J 6,131。按预设规则 TRAIN。只用 OpenCoder 训练和选型，13 条训练曲线，`b8f231b` 预先锁定 S_D、S_D1 和匹配阈值。
 
-学生在 725 个验证源组恢复原单行缺口。训练按种子逐轮打乱、满 128 批更新，尾数不补齐。部署用 CUDA Graph 对每种实际槽数执行同一套 PyTorch 计算，每次复制当前输入，计入全部在线成本。只缓存计算图及工作区，不缓存概率或词表投影。先核对分数与动作再作计时。CPU 合成测试沿用协议命令。
+首种子 S_D 通过 947/1,033，Q 84.777%，R 5,542、J 0。相对 B_9 救回 2、改错 10，少 494 次 R。对 B_9 和 M128 的 ΔQ 均为 −1.427 [−3.066, −0.305] 个百分点，−1 容差未决。匹配 p、q 对照分别少用 115、140 次 R。每批 164 行相对 B_9 少用 4.517 秒，对 M128 和 K2_9 的整段优势未决。保留 M128，B_9 作质量参照。计时结论限于本次共享窗口。
 
-统计与本地复核。新增 analyze.py、verify.py 和测试。对照原 164 题、1033 个填空和独立计时集合，重算动作分歧、错放错拒、质量与前向、慢尾和计时配对区间。测量未完成以前只测试计算逻辑，不产生提前的学生结果。
+教师、学生、监督均以 0 退出。49 项回归通过，16,528 行和 150 组区间独立复算通过。未启动补训或改阈值。保留原始张量、日志、权重和数据库。
 
-B_9 已恢复，228 状态和 1824 分支核对，独立脚本复算通过。按原计划继续自主教师，保留 111/L9 异常轨迹。当前不作全程推断。
+[中文报告](../../analysis_outputs/dreamon_scalar_confidence_20261216_v1/report.zh.md) · [开训决定](../../analysis_outputs/dreamon_scalar_confidence_20261216_v1/decision.json) · [OpenCoder 选型](../../analysis_outputs/dreamon_scalar_confidence_20261216_v1/opencoder.zh.md) · [逐项明细](../../analysis_outputs/dreamon_scalar_confidence_20261216_v1/details.zh.md) · [协议和恢复命令](../../analysis_outputs/dreamon_scalar_confidence_20261216_v1/protocol.zh.md) · [复核](../../analysis_outputs/dreamon_scalar_confidence_20261216_v1/verification.json)
 
-教师 23:20 以 0 退出，决定 TRAIN。学生恢复进程 2090550 从已核对的来源开始，验证训练集、选型集、校准集隔离，权重只写 local/。计时前不对端到端速度作推断。
-
-学生选型 S_D，对照 S_D1，首种子 20261216。三种子训练结束并锁定 p/q 匹配阈值。持续监督自生成、回放、9 组 HumanEval 和计时。所有命令均由已启动的 resume.sh 串行驱动。
-
-2026-12-17 00:01 上海时间。自生成与单动作回放已完成。按锁定的 generation_plan.json 进行全量评测。输出 opencoder.zh.md 汇总样本、公共状态、自生成、身份消融和被动校准诊断。程序 analyze 与独立 verify 从压缩文件复算，不把同状态结果写成全程收益。
-
-2026-12-17 02:55 上海时间。首种子 S_D 已完整生成。持续等待全部训练种子和正式计时。后处理时追踪相对 B_9 的全部救回、改错及多用至少三轮的首次分歧。若教师已较早偏离，不能用另一画布的 f 代替。补充复核用历史 natural B_9 的 checked_snapshot 和原键，冻结模型每状态独立复查 f，不做新策略生成、不影响选型、阈值或正式 J，不与计时重叠。新增 focus.py 和对应测试。风险是历史张量不全或状态对不上，先核对与已知 f 的共同状态。命令见本轮协议。
+本次授权执行已结束。服务器留存根目录为 `/home/shx/.codex/worktrees/dreamon-scalar-confidence-20261216-v1/dllm_infilling/analysis_outputs/dreamon_scalar_confidence_20261216_v1/local/`。本次没有正在执行的模型任务。只建议下一轮从原 OpenCoder 训练源组按真实 0.90 策略自然采集，核实降分时的错放，未自动启动。reviewer_gate_disabled，本地 diff 与独立复算已完成。

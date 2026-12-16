@@ -1,5 +1,9 @@
 # Experiment Results
 
+## 2026-12-17 Shanghai time · DreamOn scalar confidence complete
+
+One shared H200 NVL, DreamOn-v0-7B, HumanEval single-line. The full teacher passed 954/1,033 with 5,327 regular and 6,131 extra forwards. The prespecified decision was TRAIN. OpenCoder selected S_D before student evaluation. The first seed passed 947/1,033 with 5,542 regular forwards and zero extra forwards. Against B_9 it rescued 2 cases and lost 10. The task-weighted quality difference against both B_9 and M128 was −1.427 pp [−3.066, −0.305], leaving the −1 pp tolerance unresolved. It saved 4.517 seconds per 164 cases against B_9. Timing differences against M128 and K2_9 remain inconclusive. Retain M128. All 49 tests and the independent check of 16,528 records passed. See the [report](../../analysis_outputs/dreamon_scalar_confidence_20261216_v1/report.zh.md), [paired results](../../analysis_outputs/dreamon_scalar_confidence_20261216_v1/details.zh.md) and [protocol](../../analysis_outputs/dreamon_scalar_confidence_20261216_v1/protocol.zh.md).
+
 ## 2026-12-15 DreamOn local scoring, phase one complete
 
 HumanEval single-line infilling on one H200 NVL at threshold 0.90. M128 disagreed with B_9 on 31 of 6,769 decisions. Independent generation passed 955/1,033 cases with 86.204% task-weighted accuracy, zero wins or losses against B_9 and 6,050 forwards. Scoring was 2.738 times as fast. Over 164 tasks the mean end-to-end saving per round was 0.195 s against B_9 (paired 95% interval 0.106 to 0.289 s). Neither quality nor speed was demonstrably better than K2_9. No training or threshold changes. See the [report](../../analysis_outputs/dreamon_local_score_20261215_v1/report.zh.md) and [protocol and commands](../../analysis_outputs/dreamon_local_score_20261215_v1/protocol.zh.md).

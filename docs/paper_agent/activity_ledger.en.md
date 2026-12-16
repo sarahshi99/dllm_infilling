@@ -238,3 +238,7 @@ Round cost3.541866 GPU-job hours of12; shared H200 cost only, no formal speedup.
 ## 2026-12-15 DreamOn local scoring
 
 The single-model run and postprocessing both exited successfully. The [phase-one report](../../analysis_outputs/dreamon_local_score_20261215_v1/report.zh.md) covers all 6,769 B_9 scoring decisions, 6,198 quality rows and 4,100 timed runs. All 27 tests passed. Local verification recomputed 17 paired intervals. No training or follow-up jobs were started.
+
+## 2026-12-17 Shanghai time · DreamOn scalar confidence v1
+
+The teacher, student and supervisor exited successfully. The independent checks cover 16,528 cases, 150 paired comparisons, 6,405 scoring groups and 4,100 timed decodes. Corrected 63 post-hoc diagnostic labels using the deployed actions of the two matched controls. No change to generation or timing. All 49 tests passed. Retain M128. See the [report](../../analysis_outputs/dreamon_scalar_confidence_20261216_v1/report.zh.md).

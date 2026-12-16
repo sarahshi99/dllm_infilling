@@ -1,5 +1,15 @@
 # Experiment Results
 
+## 2026-12-17 上海时间 · DreamOn 单分数头 v1 已完成
+
+分支 `exp/dreamon-scalar-confidence-20261216-v1`，基点 `b59d0ca`。共享 H200 NVL 0，DreamOn-v0-7B，HumanEval 单行，固定候选 0.90。真实教师通过 954/1,033，Q 86.588%，R 5,327、J 6,131。按预设规则 TRAIN。只用 OpenCoder 训练和选型，13 条训练曲线，`b8f231b` 预先锁定 S_D、S_D1 和匹配阈值。
+
+首种子 S_D 通过 947/1,033，Q 84.777%，R 5,542、J 0。相对 B_9 救回 2、改错 10，少 494 次 R。对 B_9 和 M128 的 ΔQ 均为 −1.427 [−3.066, −0.305] 个百分点，−1 容差未决。匹配 p、q 对照分别少用 115、140 次 R。每批 164 行相对 B_9 少用 4.517 秒，对 M128 和 K2_9 的整段优势未决。保留 M128，B_9 作质量参照。计时结论限于本次共享窗口。
+
+教师、学生、监督均以 0 退出。49 项回归通过，16,528 行和 150 组区间独立复算通过。未启动补训或改阈值。保留原始张量、日志、权重和数据库。
+
+[中文报告](../../analysis_outputs/dreamon_scalar_confidence_20261216_v1/report.zh.md) · [开训决定](../../analysis_outputs/dreamon_scalar_confidence_20261216_v1/decision.json) · [OpenCoder 选型](../../analysis_outputs/dreamon_scalar_confidence_20261216_v1/opencoder.zh.md) · [逐项明细](../../analysis_outputs/dreamon_scalar_confidence_20261216_v1/details.zh.md) · [协议和恢复命令](../../analysis_outputs/dreamon_scalar_confidence_20261216_v1/protocol.zh.md) · [复核](../../analysis_outputs/dreamon_scalar_confidence_20261216_v1/verification.json)
+
 ## 2026-12-15 DreamOn 第一阶段局部评分
 
 HumanEval 单行，阈值 0.90，单卡 H200 NVL。M128 在 6769 次评分中与 B_9 分歧 31 次。独立生成 955/1033 通过，题等权 86.204%，救回和改错均为 0，前向 6050 次。评分加速 2.738 倍，164 题面板端到端相对 B_9 平均省 0.195 秒，配对 95% 区间为 [0.106, 0.289] 秒。无法确认优于 K2_9。详见[结果和分组](../../analysis_outputs/dreamon_local_score_20261215_v1/report.zh.md)与[协议及命令](../../analysis_outputs/dreamon_local_score_20261215_v1/protocol.zh.md)。
