@@ -42,3 +42,11 @@ CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 NUMPY_MADVISE_H
 ```
 
 首次 CPU 核对 60 条单行记录时，所有候选一致，但 CPU 原生 FP32 softmax 在完整词表上的最大概率偏差为 0.000129104，超过 0.00002 的检查界限。以 FP64 交叉核对后定位为归一化求和误差。辅助检查将分母改用显式 FP32 指数求和，学生输入用同一候选、八项竞争质量与余量重新归一化，并逐行比对显式实现。保留原容差。M128 各项的共同分母在末次归一化时相消。GPU 生成代码不变。
+
+## 首批多行生成
+
+12:54:01 UTC，PID 2717360 在 H200 NVL 0 开始加载，12:54:53 已写入首个三方法配对结果。13:47:31 完成预设 164 例，13:48:17 开始同进程三轮计时。面板从同一个质量数据库只读导出，164 题各一个缺口，其中 127 题为跨行。面板是全量的一个子集，不作为额外独立样本。输出 panel.json 与 panel.jsonl.gz。三轮累计时间字段使用 all_rounds，避免沿用单行实验五轮的字段名。
+
+```bash
+NUMPY_MADVISE_HUGEPAGE=0 CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 "$PY" -m experiments.scalar_confidence.multiline_report --panel
+```

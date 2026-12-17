@@ -1,9 +1,11 @@
 """Rebuild paired multi-line results from portable case and timing records."""
 from collections import Counter, defaultdict
 import json
+import sqlite3
+import sys
 import numpy as np
 
-from .multiline import BASELINES, OUT, targets, length, bucket, rotate, read_jsonl, atomic_json
+from .multiline import BASELINES, LOCAL, OUT, targets, length, bucket, rotate, read_jsonl, atomic_json, write_gzip
 from .stats import paired, draws, ci, wall_difference
 
 
@@ -68,7 +70,11 @@ def timing(panel, groups):
             result[name] = dict(n=len(a),rounds_s=a.sum(0).tolist(),batch_s=float(a.sum()/3),
                                 batch_ci=ci(a.mean(1)[draws(len(a))].sum(1)))
             if name!='S_D':
-                result[name]['student_minus_method'] = wall_difference(x['S_D'][mask],a)
+                pair = wall_difference(x['S_D'][mask],a)
+                # The shared single-line utility names the aggregate after its five rounds.
+                pair['all_rounds_delta_s'] = pair.pop('five_batch_delta_s')
+                pair['ci_all_rounds_s'] = pair.pop('ci_five_s')
+                result[name]['student_minus_method'] = pair
         data[label] = result
     others = [sum(int(p.split(',')[0])!=env['pid'] for p in o['compute_processes']) for o in env['observations']]
     data['other_processes_min_max'] = [min(others),max(others)]
@@ -87,6 +93,35 @@ def summarize(groups):
         if 'M128' in arms:
             result[label]['M128_minus_B'] = contrast(arms['M128'],arms['B_9'])
     return result
+
+
+def panel_report():
+    """The preselected timing panel also gives one quality draw per task."""
+    ids = json.loads((OUT/'inputs.json').read_text())['panel']
+    assert len(ids)==len({t.split('/')[2] for t in ids})==164
+    groups = {name:{r['task_id']:r for r in read_jsonl(OUT/f'{name}.jsonl.gz') if r['task_id'] in ids}
+              for name in BASELINES.values()}
+    with sqlite3.connect(f'file:{LOCAL}/results.sqlite?mode=ro',uri=True) as db:
+        for name in targets:
+            groups[name] = {}
+            for tid in ids:
+                payload, = db.execute("SELECT payload FROM results WHERE kind='quality' AND config=? AND case_id=? AND rep=0",
+                                      (name,tid)).fetchone()
+                r = json.loads(payload)
+                assert r['task_id']==r['official_evaluation']['task_id']==tid
+                assert r['passed']==r['official_evaluation']['passed']
+                groups[name][tid] = r
+    assert all(set(g)==set(ids) for g in groups.values())
+    report = {}
+    for label,selected in [('full',ids),('crossline',[t for t in ids if length(t)>1])]:
+        sub = {name:{t:g[t] for t in selected} for name,g in groups.items()}
+        report[label] = dict(metrics={name:metrics(list(g.values())) for name,g in sub.items()},
+                             student_minus={name:contrast(sub['S_D'],g) for name,g in sub.items() if name!='S_D'})
+    assert report['crossline']['metrics']['S_D']['n']==127
+    write_gzip(OUT/'panel.jsonl.gz',(groups[k][t] for t in ids for k in targets))
+    atomic_json(OUT/'panel.json',report)
+    for name,m in report['crossline']['metrics'].items():
+        print(name,m['passed'],m['n'],m['R'])
 
 
 def main():
@@ -127,4 +162,9 @@ def main():
 
 
 if __name__=='__main__':
-    main()
+    if sys.argv[1:]==['--panel']:
+        panel_report()
+    elif len(sys.argv)==1:
+        main()
+    else:
+        raise SystemExit('expected no arguments or --panel')
