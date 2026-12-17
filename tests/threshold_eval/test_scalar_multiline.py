@@ -47,3 +47,33 @@ def test_transient_free_memory_does_not_start_model(monkeypatch,tmp_path):
     monkeypatch.setattr(m.time,'sleep',lambda _:None)
     m.wait_gpu()
     assert len((tmp_path/'gpu.jsonl').read_text().splitlines())==5
+
+
+def test_teacher_disagreement_direction_and_inclusive_threshold():
+    from experiments.scalar_confidence.multiline_opencoder import metrics
+    rows = [dict(group='a',f=f,A_9=p,B_9=p,M128=p,S_D=p)
+            for f,p in [(.90,.89),(.89,.90),(.89,.91),(.90,.90)]]
+    result = metrics(rows)
+    assert (result['groups'],result['teacher_accept'])==(1,2)
+    assert result['S_D']['false_reject']==1
+    assert result['S_D']['false_accept']==2
+    assert result['S_D']['agree']==.25 and result['S_D']['accept']==3
+
+
+def test_crossline_cpu_normalization_keeps_logit_differences():
+    import torch
+    from experiments.scalar_confidence.multiline_opencoder import normalize_features, probabilities
+    from experiments.scalar_confidence.head import features
+    z = torch.linspace(-12,-23,152064).reshape(1,-1)
+    z[0,1] = 0
+    order = z.argsort(1,descending=True)
+    pos = torch.tensor([[1,2]])
+    x = features(z,torch.tensor([1]),order,pos,pos,torch.tensor([[True,False]]),
+                 torch.tensor([1]),None,torch.tensor([0,1]),letter='D')
+    diff = x['comp'][:,8:16].clone()
+    normalize_features(x)
+    ref = z.double().softmax(-1).float()
+    torch.testing.assert_close(probabilities(z),ref,atol=1e-6,rtol=0)
+    torch.testing.assert_close(x['p'],ref[:,1],atol=1e-6,rtol=0)
+    torch.testing.assert_close(x['comp'][:,17],ref[:,:2].sum(1),atol=1e-6,rtol=0)
+    assert torch.equal(diff,x['comp'][:,8:16])

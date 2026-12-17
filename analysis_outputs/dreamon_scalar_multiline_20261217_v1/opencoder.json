@@ -1,0 +1,209 @@
+{
+  "by_arm": {
+    "H4-old": {
+      "A_9": {
+        "accept": 560,
+        "agree": 0.45361990950226244,
+        "false_accept": 5,
+        "false_reject": 961,
+        "mae": 0.1814235308905056
+      },
+      "B_9": {
+        "accept": 979,
+        "agree": 0.6838235294117647,
+        "false_accept": 11,
+        "false_reject": 548,
+        "mae": 0.10693076127757067
+      },
+      "M128": {
+        "accept": 978,
+        "agree": 0.6832579185520362,
+        "false_accept": 11,
+        "false_reject": 549,
+        "mae": 0.10731139197347031
+      },
+      "S_D": {
+        "accept": 1389,
+        "agree": 0.8535067873303167,
+        "false_accept": 66,
+        "false_reject": 193,
+        "mae": 0.07311246278875326
+      },
+      "groups": 347,
+      "n": 1768,
+      "teacher_accept": 1516
+    },
+    "Z4": {
+      "A_9": {
+        "accept": 607,
+        "agree": 0.4645088018171493,
+        "false_accept": 7,
+        "false_reject": 936,
+        "mae": 0.1759047643164699
+      },
+      "B_9": {
+        "accept": 1023,
+        "agree": 0.693923906871096,
+        "false_accept": 13,
+        "false_reject": 526,
+        "mae": 0.09934010147641227
+      },
+      "M128": {
+        "accept": 1020,
+        "agree": 0.6922203293583191,
+        "false_accept": 13,
+        "false_reject": 529,
+        "mae": 0.09969867235708074
+      },
+      "S_D": {
+        "accept": 1424,
+        "agree": 0.8478137421919364,
+        "false_accept": 78,
+        "false_reject": 190,
+        "mae": 0.06573936138220361
+      },
+      "groups": 249,
+      "n": 1761,
+      "teacher_accept": 1536
+    }
+  },
+  "by_history": {
+    "1": {
+      "A_9": {
+        "accept": 865,
+        "agree": 0.8984641638225256,
+        "false_accept": 6,
+        "false_reject": 113,
+        "mae": 0.06038531801871375
+      },
+      "B_9": {
+        "accept": 911,
+        "agree": 0.9257679180887372,
+        "false_accept": 13,
+        "false_reject": 74,
+        "mae": 0.04017750802893927
+      },
+      "M128": {
+        "accept": 912,
+        "agree": 0.9266211604095563,
+        "false_accept": 13,
+        "false_reject": 73,
+        "mae": 0.04034553253378729
+      },
+      "S_D": {
+        "accept": 953,
+        "agree": 0.8950511945392492,
+        "false_accept": 52,
+        "false_reject": 71,
+        "mae": 0.05290788181900238
+      },
+      "groups": 304,
+      "n": 1172,
+      "teacher_accept": 972
+    },
+    "2": {
+      "A_9": {
+        "accept": 215,
+        "agree": 0.29770992366412213,
+        "false_accept": 4,
+        "false_reject": 824,
+        "mae": 0.19524407562442325
+      },
+      "B_9": {
+        "accept": 663,
+        "agree": 0.6776929601357082,
+        "false_accept": 4,
+        "false_reject": 376,
+        "mae": 0.10587227563700394
+      },
+      "M128": {
+        "accept": 659,
+        "agree": 0.6743002544529262,
+        "false_accept": 4,
+        "false_reject": 380,
+        "mae": 0.10632878965400185
+      },
+      "S_D": {
+        "accept": 955,
+        "agree": 0.8490245971162002,
+        "false_accept": 49,
+        "false_reject": 129,
+        "mae": 0.06994202001512057
+      },
+      "groups": 353,
+      "n": 1179,
+      "teacher_accept": 1035
+    },
+    "3": {
+      "A_9": {
+        "accept": 87,
+        "agree": 0.1833616298811545,
+        "false_accept": 2,
+        "false_reject": 960,
+        "mae": 0.27976293267961794
+      },
+      "B_9": {
+        "accept": 428,
+        "agree": 0.46434634974533107,
+        "false_accept": 7,
+        "false_reject": 624,
+        "mae": 0.1630560715218697
+      },
+      "M128": {
+        "accept": 427,
+        "agree": 0.4634974533106961,
+        "false_accept": 7,
+        "false_reject": 625,
+        "mae": 0.1635393004229608
+      },
+      "S_D": {
+        "accept": 905,
+        "agree": 0.8081494057724957,
+        "false_accept": 43,
+        "false_reject": 183,
+        "mae": 0.08536517021636536
+      },
+      "groups": 424,
+      "n": 1178,
+      "teacher_accept": 1045
+    }
+  },
+  "check_single": 60,
+  "excluded_special": 221,
+  "max_abs_check": 1.8477439880371094e-06,
+  "overall": {
+    "A_9": {
+      "accept": 1167,
+      "agree": 0.45905355624822897,
+      "false_accept": 12,
+      "false_reject": 1897,
+      "mae": 0.1786696210189055
+    },
+    "B_9": {
+      "accept": 2002,
+      "agree": 0.6888637007650893,
+      "false_accept": 24,
+      "false_reject": 1074,
+      "mae": 0.10314295965959394
+    },
+    "M128": {
+      "accept": 1998,
+      "agree": 0.687730235194106,
+      "false_accept": 24,
+      "false_reject": 1078,
+      "mae": 0.10351258232641392
+    },
+    "S_D": {
+      "accept": 2813,
+      "agree": 0.8506659110229526,
+      "false_accept": 144,
+      "false_reject": 383,
+      "mae": 0.06943322459749966
+    },
+    "groups": 446,
+    "n": 3529,
+    "teacher_accept": 3052
+  },
+  "raw": 3750,
+  "training_group_overlap": 0
+}

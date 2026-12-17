@@ -1,10 +1,8 @@
 ## 2026-12-17 UTC · 单行评分头多行迁移评测
 
-分支 exp/dreamon-scalar-multiline-20261217-v1，基点 0320e0f，执行代码 3557099。2026-12-17 10:35:46 UTC 在 H200 NVL 0 启动单进程 tmux dreamon_scalar_multiline_20261217，PID 2665384。2026-12-17T10:41:48Z 的状态为 waiting_for_memory，以实时 local/progress.json 为准。无补训和再选择。已核对学生训练单行 33,708、跨行 0。旧 KL 训练库 200,000 条中 182,697 来自跨行缺口。64 掩码，阈值 0.90。优先汇报 4,782 个真正跨行填空及 127 题等权质量。四个官方判定样例通过。26 个 CPU 测试通过，1 个 CUDA 测试未执行。
+新头 S_D 的 33,708 条训练状态均为单行。旧头 200,000 条训练转移中 182,697 条来自跨行。OpenCoder 留出 3,529 次跨行普通词判断。新头对教师的平均绝对误差由完整旧头的 0.10314 降至 0.06943，错拒从 1,074 降至 383，错放从 24 增至 144。未补训或调阈值。[状态评测与限制](../../analysis_outputs/dreamon_scalar_multiline_20261217_v1/opencoder.zh.md)和[协议](../../analysis_outputs/dreamon_scalar_multiline_20261217_v1/protocol.zh.md)。独立生成和计时仍待完成，不能从打分推断代码通过率。
 
-[多行协议与命令](../../analysis_outputs/dreamon_scalar_multiline_20261217_v1/protocol.zh.md) · [来源和面板](../../analysis_outputs/dreamon_scalar_multiline_20261217_v1/inputs.json)
-
-工作树 /home/shx/.codex/worktrees/dreamon-scalar-multiline-20261217-v1/dllm_infilling。恢复先读输出目录 local/run.log、进度和 local/run.exit。仅在意外退出后复调 bash experiments/scalar_confidence/multiline.sh，随后按协议执行 multiline_report 和 multiline_check verify，更新中文报告。reviewer_gate_disabled。未完成的生成不作正负结论。
+工作树 /home/shx/.codex/worktrees/dreamon-scalar-multiline-20261217-v1/dllm_infilling，分支 exp/dreamon-scalar-multiline-20261217-v1，基点 0320e0f。首次加载时共享显存骤降，发生 OOM，无生成数据。执行代码 86e555f，tmux dreamon_scalar_multiline_20261217 于 10:48:40 UTC 重启，进程 2717360。2026-12-17T11:37:54Z 为 waiting_for_memory，详见 analysis_outputs/dreamon_scalar_multiline_20261217_v1/local/progress.json、run.log 与 run.exit。只在异常退出后复调 bash experiments/scalar_confidence/multiline.sh。待生成完成后按协议执行 multiline_report、multiline_check verify 并更新中文报告。四例官方评测通过。CPU 测试 29 项通过，1 项需 CUDA。reviewer_gate_disabled。
 
 ## 2026-12-17 上海时间 · DreamOn 单分数头 v1 已完成
 

@@ -32,3 +32,13 @@ CUDA_VISIBLE_DEVICES='' "$PY" -m experiments.scalar_confidence.multiline_check v
 ```
 
 10:47:49 UTC 首次加载时空闲量从约 23 GiB 降至不足 10 GiB，另一个进程开始占用约 13 GiB，模型加载 OOM。没有产生质量数据。原日志保留在 local/run.log，先前退出码转存为 local/run.exit.时间。改为同一卡三次连续观测达到原空闲要求，间隔 15 秒，空闲不足仍等 30 秒。新增瞬间空闲后回落的测试，沿用原启动命令。未改模型、输入、生成或计时实现。
+
+## 辅助检查 · OpenCoder 跨行验证集
+
+GPU 等待期间单独在 CPU 读 H1 留出的跨行状态。K4、global、Z4/H4-old 两种原轨迹、1 至 3 个可见前词，每格 625 个，共 3,750 个。按原键恢复候选，剔除特殊词。检验来源与训练组无交集，另用各格前 10 条单行有效记录检查 CPU 复算候选及概率。主模型旧分 A_9、完整旧头 B_9、M128 的非融合参考实现、新头 S_D 均读取同一候选。比较每状态对缓存真实教师的平均绝对误差和 0.90 阈值下的决策一致率、错放、错拒。验证来源可与原单行选型或校准重合。只描述指定状态分布，不能换算成生成通过率、前向或耗时。输出 opencoder.json 和两份逐状态压缩记录。没有更新参数。
+
+```bash
+CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 NUMPY_MADVISE_HUGEPAGE=0 TOKENIZERS_PARALLELISM=false "$PY" -u -m experiments.scalar_confidence.multiline_opencoder
+```
+
+首次 CPU 核对 60 条单行记录时，所有候选一致，但 CPU 原生 FP32 softmax 在完整词表上的最大概率偏差为 0.000129104，超过 0.00002 的检查界限。以 FP64 交叉核对后定位为归一化求和误差。辅助检查将分母改用显式 FP32 指数求和，学生输入用同一候选、八项竞争质量与余量重新归一化，并逐行比对显式实现。保留原容差。M128 各项的共同分母在末次归一化时相消。GPU 生成代码不变。
