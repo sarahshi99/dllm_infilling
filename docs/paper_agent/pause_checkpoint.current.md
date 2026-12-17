@@ -1,3 +1,11 @@
+## 2026-12-17 UTC · 单行评分头多行迁移评测
+
+分支 exp/dreamon-scalar-multiline-20261217-v1，基点 0320e0f，执行代码 3557099。2026-12-17 10:35:46 UTC 在 H200 NVL 0 启动单进程 tmux dreamon_scalar_multiline_20261217，PID 2665384。2026-12-17T10:41:48Z 的状态为 waiting_for_memory，以实时 local/progress.json 为准。无补训和再选择。已核对学生训练单行 33,708、跨行 0。旧 KL 训练库 200,000 条中 182,697 来自跨行缺口。64 掩码，阈值 0.90。优先汇报 4,782 个真正跨行填空及 127 题等权质量。四个官方判定样例通过。26 个 CPU 测试通过，1 个 CUDA 测试未执行。
+
+[多行协议与命令](../../analysis_outputs/dreamon_scalar_multiline_20261217_v1/protocol.zh.md) · [来源和面板](../../analysis_outputs/dreamon_scalar_multiline_20261217_v1/inputs.json)
+
+工作树 /home/shx/.codex/worktrees/dreamon-scalar-multiline-20261217-v1/dllm_infilling。恢复先读输出目录 local/run.log、进度和 local/run.exit。仅在意外退出后复调 bash experiments/scalar_confidence/multiline.sh，随后按协议执行 multiline_report 和 multiline_check verify，更新中文报告。reviewer_gate_disabled。未完成的生成不作正负结论。
+
 ## 2026-12-17 上海时间 · DreamOn 单分数头 v1 已完成
 
 分支 `exp/dreamon-scalar-confidence-20261216-v1`，基点 `b59d0ca`。共享 H200 NVL 0，DreamOn-v0-7B，HumanEval 单行，固定候选 0.90。真实教师通过 954/1,033，Q 86.588%，R 5,327、J 6,131。按预设规则 TRAIN。只用 OpenCoder 训练和选型，13 条训练曲线，`b8f231b` 预先锁定 S_D、S_D1 和匹配阈值。

@@ -13,3 +13,20 @@ CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=1 "$PY" -m pytest -q tests/threshold_eva
 CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=1 "$PY" -m experiments.scalar_confidence.multiline prepare
 bash experiments/scalar_confidence/multiline.sh
 ```
+
+## 复算与观察
+
+2026-12-17 10:35:46 UTC，3557099，tmux 会话 dreamon_scalar_multiline_20261217，进程 2665384。日志 local/run.log、local/gpu.jsonl，进度 local/progress.json，退出码 local/run.exit。启动时同卡只有 9,139 MiB 空闲，每 30 秒复查。实际命令为 CUDA_VISIBLE_DEVICES=0 TOKENIZERS_PARALLELISM=false OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 /home/shx/projects/dllm_infilling/.venvs/dreamon-repro/bin/python -u -m experiments.scalar_confidence.multiline run。
+
+在多行工作树复核。统计时按实际出现的基础题整组重采样，检查原始计数恒等式、评分次数、回放输出和官方判定。以下命令均只用 CPU。先用测试样例验证等权、零普通提交轮和计时配对。多行全量汇总保存在 summary.json。
+```bash
+CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=1 "$PY" -m pytest -q tests/threshold_eval/test_scalar_multiline.py tests/threshold_eval/test_scalar_confidence.py
+CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=1 "$PY" -m experiments.scalar_confidence.multiline_report
+```
+
+历史对照的 CPU 汇总在本机 NumPy 大页分配明显变慢，复算进程设置 NUMPY_MADVISE_HUGEPAGE=0，不改系统。隔离评测器检查与独立校验采用下列命令。前者从 A_9 的四个预设样例核对输出判定，后者从实际逐例记录复算；不用于改变任何结果。
+```bash
+export NUMPY_MADVISE_HUGEPAGE=0 OPENBLAS_NUM_THREADS=1
+CUDA_VISIBLE_DEVICES='' "$PY" -m experiments.scalar_confidence.multiline_check smoke
+CUDA_VISIBLE_DEVICES='' "$PY" -m experiments.scalar_confidence.multiline_check verify
+```
