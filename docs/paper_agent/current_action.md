@@ -6,7 +6,7 @@
 
 首种子 S_D 通过 947/1,033，Q 84.777%，R 5,542、J 0。相对 B_9 救回 2、改错 10，少 494 次 R。对 B_9 和 M128 的 ΔQ 均为 −1.427 [−3.066, −0.305] 个百分点，−1 容差未决。匹配 p、q 对照分别少用 115、140 次 R。每批 164 行相对 B_9 少用 4.517 秒，对 M128 和 K2_9 的整段优势未决。保留 M128，B_9 作质量参照。计时结论限于本次共享窗口。
 
-教师、学生、监督均以 0 退出。49 项回归通过，16,528 行和 150 组区间独立复算通过。未启动补训或改阈值。保留原始张量、日志、权重和数据库。
+教师、学生、监督均以 0 退出。16,528 行和 150 组区间独立复算通过。2026-12-17 UTC [服务器复核](../../analysis_outputs/dreamon_scalar_confidence_20261216_v1/server_readback.json)通过。78 份检查点复算的 13 个选轮结果全部一致，129,844 个预测无动作差异。10,330 条自主轨迹与原始数据库、4,100 次整段计时与原始日志一致。全套 50 项测试通过，未补训或追加计时。
 
 [中文报告](../../analysis_outputs/dreamon_scalar_confidence_20261216_v1/report.zh.md) · [开训决定](../../analysis_outputs/dreamon_scalar_confidence_20261216_v1/decision.json) · [OpenCoder 选型](../../analysis_outputs/dreamon_scalar_confidence_20261216_v1/opencoder.zh.md) · [逐项明细](../../analysis_outputs/dreamon_scalar_confidence_20261216_v1/details.zh.md) · [协议和恢复命令](../../analysis_outputs/dreamon_scalar_confidence_20261216_v1/protocol.zh.md) · [复核](../../analysis_outputs/dreamon_scalar_confidence_20261216_v1/verification.json)
 

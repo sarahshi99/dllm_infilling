@@ -77,3 +77,26 @@ CUDA_VISIBLE_DEVICES=0 TOKENIZERS_PARALLELISM=false OMP_NUM_THREADS=1 /home/shx/
 ```bash
 CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=1 /home/shx/projects/dllm_infilling/.venvs/dreamon-repro/bin/python -m pytest -q tests/threshold_eval/test_scalar_confidence.py -k focus
 ```
+
+### 2026-12-17 UTC 服务器留存复核
+
+从同一实验工作树的 `67206d3` 恢复时，教师、学生和监督均已正常结束。对该提交的可移植结果单独解包，运行上面的四条 CPU 复算命令后，所有文件与提交版本一致。另用 H1 只读队列和原始清单重建划分，7,996 个源组与记录逐项相同。复核未启动新训练、生成或计时窗口。新增回归覆盖源组等权和 Python 标量阈值边界，全套 50 项通过。
+
+以下为服务器专用复核命令。前半段只写入独立临时目录。最后一行在原输出下读取 `local/`，仅向标准输出打印 JSON，使用时请保持 `DREAMON_SCALAR_OUT` 未设置。原运行期的 `local/` 不随 Git 分发。只需压缩结果的复算可用前一节的 `verify`。
+
+```bash
+set -euo pipefail
+export PY=/home/shx/projects/dllm_infilling/.venvs/dreamon-repro/bin/python
+export CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 TOKENIZERS_PARALLELISM=false
+unset DREAMON_SCALAR_OUT
+O="$PWD/analysis_outputs/dreamon_scalar_confidence_20261216_v1"
+AUDIT="$(mktemp -d "$O/local/readback-XXXXXXXX")"
+DREAMON_SCALAR_OUT="$AUDIT/split" "$PY" -m experiments.scalar_confidence.split
+cmp "$O/split.json" "$AUDIT/split/split.json"
+cmp <(gzip -dc "$O/groups.jsonl.gz") <(gzip -dc "$AUDIT/split/groups.jsonl.gz")
+"$PY" -m pytest -q tests/threshold_eval/test_scalar_confidence.py -k server
+CUDA_VISIBLE_DEVICES=0 "$PY" -m pytest -q tests/threshold_eval/test_scalar_confidence.py tests/threshold_eval/test_fixed_candidate.py tests/threshold_eval/test_local_score.py
+"$PY" -m experiments.scalar_confidence.verify_server
+```
+
+[服务器复核](server_readback.json)逐条对照原始 SQLite、动作轨迹、官方判定和同一进程的计时日志。复算只读取冻结模型的输入嵌入、缓存特征和 13 组第 0 至 5 轮权重。计算选轮损失用 361 个保留了合格样本的源组，1,599 条事件。核对所选轮次的预测用全部 725 个验证源组。复用学生网络定义，在 CPU 上对照原 GPU 预测，以 Python 标量口径核对动作。这项检查不能独立证明特征抽取或教师标签的正确性，后两项的检验见六例小测与 124 条分层重算。原始复核日志保存在 `local/readback-20261217-0829/`。

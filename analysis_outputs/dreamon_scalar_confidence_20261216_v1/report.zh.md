@@ -108,7 +108,8 @@ S_D 损失最低。S_E 虽分歧最少，但首要指标没有打平。S_D1 在�
 
 ## 复核和留存
 
-- 教师运行 `e25a7ac`，学生和计时 `eee0f81`，计时结束后复核首次分歧 `e39d411`。见[教师环境](environment_teacher.json)和[学生环境](environment_student.json)。49 项回归测试通过。独立程序从压缩记录复算 16 个策略的 16,528 行、150 组配对区间、13 条曲线、6,405 组评分计时和 4,100 次生成计时，逐例核对官方判定、动作和计数。
+- 2026-12-17 UTC 恢复复核。原运行在 `67206d3` 已完成。隔离复算与提交版逐文件一致，H1 源组划分也逐项一致。从[服务器原始留存](server_readback.json)核对 10,330 条自主轨迹、112 份新官方判定及 4,100 次整段计时。在 CPU 上加载冻结嵌入和 78 份学生检查点，复算的 13 个最优轮次全部相同，源组等权损失最大绝对差 2.18×10⁻⁹。公共和自生成状态共核对 129,844 个学生预测，最大绝对差 2.09×10⁻⁷，阈值动作差异为零。加入服务器复核测试后全套 50 项通过。未追加训练或计时。
+- 教师运行 `e25a7ac`，学生和计时 `eee0f81`，计时结束后复核首次分歧 `e39d411`。见[教师环境](environment_teacher.json)和[学生环境](environment_student.json)。原运行的 49 项回归测试通过。独立程序从压缩记录复算 16 个策略的 16,528 行、150 组配对区间、13 条曲线、6,405 组评分计时和 4,100 次生成计时，逐例核对官方判定、动作和计数。
 - 对 232 条重点记录的 89 个唯一状态另做 89 次诊断前向。190 条有共同前缀的记录与全程教师分数逐值相同。最初的事后标签误把匹配对照的行动阈值统一当成 0.90。`1acab63` 改按实际动作汇总，独立按锁定阈值逐项复核，纠正 P_match 41 条、Q_match 22 条。生成、判定、计数和计时不受影响。[诊断结果](focus_summary.json)与[恢复说明](protocol.zh.md)保留复算入口。
 - 服务器工作树为 `/home/shx/.codex/worktrees/dreamon-scalar-confidence-20261216-v1/dllm_infilling`。相对于该根目录，本次输出在 `analysis_outputs/dreamon_scalar_confidence_20261216_v1/`。其中 `local/weights/S_D_20261216/epoch-4.pt` 是主权重，`local/results.sqlite` 保存断点，`local/{states,inputs,bank,common,own}/` 保存张量与采集记录。原始日志为 `local/{teacher,student,resume,focus}.log`，原始计时在 `local/student-1797434485163062104-2090550/`。H1 只读源为 `/home/shx/.cache/dllm_infilling/context_h1_training_20261107_v1/`。大文件和日志不入 Git。
 

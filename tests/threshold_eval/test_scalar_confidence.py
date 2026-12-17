@@ -297,3 +297,14 @@ def test_focus_uses_deployed_action_at_matched_cutoff(tmp_path,monkeypatch):
     summary = focus.report(records,{'a':.6,'b':.96})
     assert [v['error'] for v in records]==['wrong_accept','agree']
     assert summary['Q_match']['regress']['error']=={'wrong_accept':1,'agree':1}
+
+
+def test_server_readback_respects_source_groups_and_scalar_cutoff():
+    from experiments.scalar_confidence.verify_server import source_loss, score_difference
+    import pytest
+    assert source_loss([0., 0., 1.], ['a', 'a', 'b']) == .5
+    p = torch.tensor([.90], dtype=torch.float32)
+    assert score_difference(p, [float(p[0])]) == (0, 0)
+    # A small numerical difference can still change a Python scalar decision.
+    with pytest.raises(AssertionError):
+        score_difference(p, [.90])
