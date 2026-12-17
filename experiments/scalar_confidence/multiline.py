@@ -142,6 +142,7 @@ def report(phase, **values):
 
 def wait_gpu():
     from experiments.threshold_eval.common import gpu_observation
+    ready = 0
     while True:
         obs = gpu_observation()
         assert len(obs['devices'])==1 and os.environ['CUDA_VISIBLE_DEVICES']=='0', obs
@@ -150,10 +151,12 @@ def wait_gpu():
         free = int(total)-int(used)
         with (LOCAL/'gpu.jsonl').open('a') as f:
             print(json.dumps(obs),file=f)
-        if free >= 20*1024:
+        # A job replacement can briefly expose enough memory during a handover.
+        ready = ready+1 if free >= 20*1024 else 0
+        if ready == 3:
             return obs
-        report('waiting_for_memory',free_MiB=free,required_MiB=20*1024)
-        time.sleep(30)
+        report('waiting_for_memory',free_MiB=free,required_MiB=20*1024,consecutive=ready)
+        time.sleep(15 if ready else 30)
 
 
 def load(info):

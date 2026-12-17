@@ -30,3 +30,5 @@ export NUMPY_MADVISE_HUGEPAGE=0 OPENBLAS_NUM_THREADS=1
 CUDA_VISIBLE_DEVICES='' "$PY" -m experiments.scalar_confidence.multiline_check smoke
 CUDA_VISIBLE_DEVICES='' "$PY" -m experiments.scalar_confidence.multiline_check verify
 ```
+
+10:47:49 UTC 首次加载时空闲量从约 23 GiB 降至不足 10 GiB，另一个进程开始占用约 13 GiB，模型加载 OOM。没有产生质量数据。原日志保留在 local/run.log，先前退出码转存为 local/run.exit.时间。改为同一卡三次连续观测达到原空闲要求，间隔 15 秒，空闲不足仍等 30 秒。新增瞬间空闲后回落的测试，沿用原启动命令。未改模型、输入、生成或计时实现。

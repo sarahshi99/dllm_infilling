@@ -12,6 +12,9 @@ if [[ "${1:-}" != worker ]]; then
 fi
 exec 9>"$dir/launch.lock"
 flock -n 9 || exit 1
+if [[ -f "$dir/run.exit" ]]; then
+    mv "$dir/run.exit" "$dir/run.exit.$(date -u +%Y%m%dT%H%M%SZ)"
+fi
 exec >>"$dir/run.log" 2>&1
 trap 'echo "$?" > "$dir/run.exit"' EXIT
 date -u

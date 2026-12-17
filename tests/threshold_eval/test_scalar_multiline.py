@@ -32,3 +32,18 @@ def test_multiline_bootstrap_matches_grouped_replay():
     from experiments.scalar_confidence.stats import draws
     v = np.array([.5,.3,1,0])
     np.testing.assert_allclose(weights(4)@v,v[draws(4)].sum(1))
+
+
+def test_transient_free_memory_does_not_start_model(monkeypatch,tmp_path):
+    from experiments.scalar_confidence import multiline as m
+    from experiments.threshold_eval import common
+    fake = iter([23000,10000,23000,23000,23000])
+    def observe():
+        free = next(fake)
+        return {'devices':[f'0, GPU-c55d478c-6944-066f-7e9a-8af248e4f6f1, H200, 143771, {143771-free}, 100']}
+    monkeypatch.setenv('CUDA_VISIBLE_DEVICES','0')
+    monkeypatch.setattr(m,'LOCAL',tmp_path)
+    monkeypatch.setattr(common,'gpu_observation',observe)
+    monkeypatch.setattr(m.time,'sleep',lambda _:None)
+    m.wait_gpu()
+    assert len((tmp_path/'gpu.jsonl').read_text().splitlines())==5
