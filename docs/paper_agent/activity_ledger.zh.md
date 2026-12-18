@@ -550,3 +550,9 @@
 新头 S_D 的 33,708 条训练状态均为单行。旧头 200,000 条训练转移中 182,697 条来自跨行。OpenCoder 留出 3,529 次跨行普通词判断。新头对教师的平均绝对误差由完整旧头的 0.10314 降至 0.06943，错拒从 1,074 降至 383，错放从 24 增至 144。未补训或调阈值。[状态评测与限制](../../analysis_outputs/dreamon_scalar_multiline_20261217_v1/opencoder.zh.md)和[协议](../../analysis_outputs/dreamon_scalar_multiline_20261217_v1/protocol.zh.md)。独立生成和计时仍待完成，不能从打分推断代码通过率。
 
 预设面板于 13:47:31 UTC 完成。127 个跨行填空，新头 72 通过，2,203 次前向，B_9 和 M128 各 75 通过，2,474 和 2,476 次前向。新头相对 B_9 通过率差 −2.36 个百分点，95% 区间 [−5.51, 0.00]。三次退步、零次救回。已复核 492 条记录。[首批生成结果](../../analysis_outputs/dreamon_scalar_multiline_20261217_v1/panel.zh.md)。同进程计时和其余填空仍在进行。
+
+## 2026-12-18 UTC · 单行评分头多行评测完成
+
+S_D 的 33,708 条训练状态全部为单行，旧 KL 头有 182,697/200,000 条训练转移来自跨行。未补训或调阈值。HumanEval 跨行 4,782 个填空中，新头通过 2,404 个，B_9 和 M128 各通过 2,451 个。按 127 题等权，新头低 1.53 个百分点，95% 区间 [−2.62, −0.58]。多通过 25 个、损失 72 个。相对 M128 前向减少 10.03%，共享 H200 上的 127 例平均每批省 26.29 秒。损失集中在 2–7 行，不能确认质量在 1 个百分点容差内，保留 M128。没有开启新训练。
+
+[中文报告](../../analysis_outputs/dreamon_scalar_multiline_20261217_v1/report.zh.md) · [训练来源与跨行打分](../../analysis_outputs/dreamon_scalar_multiline_20261217_v1/opencoder.zh.md) · [汇总](../../analysis_outputs/dreamon_scalar_multiline_20261217_v1/summary.json) · [独立复核](../../analysis_outputs/dreamon_scalar_multiline_20261217_v1/verification.json) · [命令](../../analysis_outputs/dreamon_scalar_multiline_20261217_v1/protocol.zh.md)

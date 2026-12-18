@@ -77,3 +77,14 @@ def test_crossline_cpu_normalization_keeps_logit_differences():
     torch.testing.assert_close(x['p'],ref[:,1],atol=1e-6,rtol=0)
     torch.testing.assert_close(x['comp'][:,17],ref[:,:2].sum(1),atol=1e-6,rtol=0)
     assert torch.equal(diff,x['comp'][:,8:16])
+
+
+def test_first_change_uses_only_the_shared_prefix():
+    from experiments.scalar_confidence.multiline_report import first_change
+    before = [0,19,1,321,1,.96,True]
+    shared = [0,20,2,123,2]
+    a = [before,shared+[.90,True],[1,22,1,10,1,.91,True]]
+    b = [before,shared+[.89,False],[1,20,1,12,1,.80,False]]
+    assert first_change(a,a) is None
+    change = first_change(a,b)
+    assert (change['position'],change['history'],change['student_accept'])==(20,2,True)

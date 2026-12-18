@@ -50,3 +50,17 @@ CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 NUMPY_MADVISE_H
 ```bash
 NUMPY_MADVISE_HUGEPAGE=0 CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 "$PY" -m experiments.scalar_confidence.multiline_report --panel
 ```
+
+## 全量复核
+
+2026-12-18 06:31:44 UTC 完成全部 4,782 个跨行缺口，继续同一套件剩余的单行项。事后诊断仅比较 S_D 与 B_9 的共同历史直到第一个放行分歧，核对轮次、位置、槽、候选词与可见前词数，不比较分歧后的分数。crossline_flips.jsonl.gz 仅列通过判定变化的跨行缺口。对照完整逐例结果复核首批面板。计时与生成均退出后单卡执行回归测试。独立复核与汇总均在 CPU 上进行。
+
+```bash
+export PY=/home/shx/projects/dllm_infilling/.venvs/dreamon-repro/bin/python
+export NUMPY_MADVISE_HUGEPAGE=0 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 TOKENIZERS_PARALLELISM=false
+CUDA_VISIBLE_DEVICES='' "$PY" -m experiments.scalar_confidence.multiline_report
+CUDA_VISIBLE_DEVICES='' "$PY" -m experiments.scalar_confidence.multiline_check verify
+CUDA_VISIBLE_DEVICES=0 "$PY" -m pytest -q -p no:cacheprovider tests/threshold_eval/test_scalar_multiline.py tests/threshold_eval/test_scalar_confidence.py tests/threshold_eval/test_fixed_candidate.py tests/threshold_eval/test_local_score.py
+```
+
+2026-12-18 06:38:05 UTC，三方法各 5,815 条，进程 2717360 正常退出，local/run.exit 为 0。逐例数据库与压缩材料按方法及任务 ID 顺序关联，把 decisions 合回后 17,445 个字典完全一致，合计 355,892 个打分事件。四组回归测试共 58 项全部通过。最初的显存不足未产生结果。保留 local/environment_2717360.json、local/results.sqlite、local/gpu.jsonl 与 local/run.log。[完整中文报告](report.zh.md)。

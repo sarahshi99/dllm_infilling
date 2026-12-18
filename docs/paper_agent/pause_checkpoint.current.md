@@ -1,10 +1,10 @@
-## 2026-12-17 UTC · 单行评分头多行迁移评测
+## 2026-12-18 UTC · 单行评分头多行评测完成
 
-新头 S_D 的 33,708 条训练状态均为单行。旧头 200,000 条训练转移中 182,697 条来自跨行。OpenCoder 留出 3,529 次跨行普通词判断。新头对教师的平均绝对误差由完整旧头的 0.10314 降至 0.06943，错拒从 1,074 降至 383，错放从 24 增至 144。未补训或调阈值。[状态评测与限制](../../analysis_outputs/dreamon_scalar_multiline_20261217_v1/opencoder.zh.md)和[协议](../../analysis_outputs/dreamon_scalar_multiline_20261217_v1/protocol.zh.md)。
+S_D 的 33,708 条训练状态全部为单行，旧 KL 头有 182,697/200,000 条训练转移来自跨行。未补训或调阈值。HumanEval 跨行 4,782 个填空中，新头通过 2,404 个，B_9 和 M128 各通过 2,451 个。按 127 题等权，新头低 1.53 个百分点，95% 区间 [−2.62, −0.58]。多通过 25 个、损失 72 个。相对 M128 前向减少 10.03%，共享 H200 上的 127 例平均每批省 26.29 秒。损失集中在 2–7 行，不能确认质量在 1 个百分点容差内，保留 M128。没有开启新训练。
 
-预设面板于 13:47:31 UTC 完成。127 个跨行填空，新头 72 通过，2,203 次前向，B_9 和 M128 各 75 通过，2,474 和 2,476 次前向。新头相对 B_9 通过率差 −2.36 个百分点，95% 区间 [−5.51, 0.00]。三次退步、零次救回。已复核 492 条记录。[首批生成结果](../../analysis_outputs/dreamon_scalar_multiline_20261217_v1/panel.zh.md)。同进程计时和其余填空仍在进行。
+[中文报告](../../analysis_outputs/dreamon_scalar_multiline_20261217_v1/report.zh.md) · [训练来源与跨行打分](../../analysis_outputs/dreamon_scalar_multiline_20261217_v1/opencoder.zh.md) · [汇总](../../analysis_outputs/dreamon_scalar_multiline_20261217_v1/summary.json) · [独立复核](../../analysis_outputs/dreamon_scalar_multiline_20261217_v1/verification.json) · [命令](../../analysis_outputs/dreamon_scalar_multiline_20261217_v1/protocol.zh.md)
 
-工作树 /home/shx/.codex/worktrees/dreamon-scalar-multiline-20261217-v1/dllm_infilling，分支 exp/dreamon-scalar-multiline-20261217-v1，基点 0320e0f。首次加载时共享显存骤降，发生 OOM，无生成数据。执行代码 86e555f，tmux dreamon_scalar_multiline_20261217 于 10:48:40 UTC 重启，进程 2717360。12:54:01 UTC 已加载，13:48:17 UTC 启动三轮计时，详见 analysis_outputs/dreamon_scalar_multiline_20261217_v1/local/progress.json、run.log 与 run.exit。只在异常退出后复调 bash experiments/scalar_confidence/multiline.sh。待生成完成后按协议执行 multiline_report、multiline_check verify 并更新中文报告。四例官方评测通过。CPU 测试 29 项通过，1 项需 CUDA。reviewer_gate_disabled。
+分支 exp/dreamon-scalar-multiline-20261217-v1，基点 0320e0f，GPU 执行代码 86e555f，工作树 /home/shx/.codex/worktrees/dreamon-scalar-multiline-20261217-v1/dllm_infilling。PID 2717360 于 06:38:05 UTC 正常退出，代码 0，未留运行中的工作。17,445 条新生成、355,892 次评分与本机原始结果一致。已核对 40,705 条结果、1,476 次计时，58 项测试通过。原始记录和数据库在 analysis_outputs/dreamon_scalar_multiline_20261217_v1/local/，权重位置见 inputs.json。重新分析仅需按协议运行 multiline_report 和 multiline_check verify。reviewer_gate_disabled。
 
 ## 2026-12-17 上海时间 · DreamOn 单分数头 v1 已完成
 

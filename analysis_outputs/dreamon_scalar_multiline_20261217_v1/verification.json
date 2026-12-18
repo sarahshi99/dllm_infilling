@@ -1,0 +1,11 @@
+{
+  "verified": true,
+  "paired_comparisons": 36,
+  "cases": 5815,
+  "rows": 40705,
+  "official_new": 414,
+  "official_cached": 2,
+  "timing_decodes": 1476,
+  "crossline_flips": 97,
+  "panel_rows": 492
+}

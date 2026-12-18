@@ -95,6 +95,39 @@ def summarize(groups):
     return result
 
 
+def first_change(a,b):
+    """Only compare scores while all earlier release decisions still agree."""
+    for x,y in zip(a,b):
+        assert x[:5]==y[:5]
+        if x[-1]!=y[-1]:
+            return dict(step=x[0],position=x[1],slot=x[2],candidate=x[3],history=x[4],
+                        student=x[5],old=y[5],student_accept=x[6])
+    assert len(a)==len(b)
+    return None
+
+
+def changes(groups):
+    decisions = {k:{r['task_id']:r['decisions'] for r in read_jsonl(OUT/f'decisions_{k}.jsonl.gz')}
+                 for k in ('B_9','S_D')}
+    counts = defaultdict(Counter)
+    flips = []
+    for t,s in groups['S_D'].items():
+        if length(t)==1:
+            continue
+        b = groups['B_9'][t]
+        event = first_change(decisions['S_D'][t], decisions['B_9'][t])
+        if not event:
+            assert s['completion_token_ids']==b['completion_token_ids'] and s['passed']==b['passed']
+        outcome = 'win' if s['passed']>b['passed'] else 'loss' if s['passed']<b['passed'] else 'unchanged'
+        action = 'same' if not event else 'earlier_release' if event['student_accept'] else 'defer'
+        counts[outcome][action] += 1
+        if outcome!='unchanged':
+            flips.append(dict(task_id=t,lines=length(t),outcome=outcome,first=event,
+                              delta_R=s['forward_count']-b['forward_count']))
+    write_gzip(OUT/'crossline_flips.jsonl.gz',flips)
+    return counts
+
+
 def panel_report():
     """The preselected timing panel also gives one quality draw per task."""
     ids = json.loads((OUT/'inputs.json').read_text())['panel']
@@ -154,6 +187,7 @@ def main():
     results = summarize(groups)
     if complete:
         results['timing'] = timing(inputs['panel'], groups)
+        results['crossline']['first_change_vs_B'] = changes(groups)
         atomic_json(OUT/'summary.json',results)
     for label in ('crossline','full'):
         for k,r in results[label]['metrics'].items():

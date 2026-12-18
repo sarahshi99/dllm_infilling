@@ -92,7 +92,19 @@ def verify():
             for field,samples in [('Q_pp',w@dq/len(n)),('R_mean',(w@dr)/(w@n))]:
                 np.testing.assert_allclose(np.quantile(samples,[.025,.975]),expect['ci'][field],atol=1e-9)
             n_pairs+=1
+    flips = {r['task_id']:r for r in rows('crossline_flips')}
+    assert set(flips)=={t for t,n in zip(ids,spans) if n>1 and groups['B_9'][t]['passed']!=groups['S_D'][t]['passed']}
+    for t,r in flips.items():
+        assert r['first']['student_accept']==(r['first']['student']>=.9)!=(r['first']['old']>=.9)
+        assert (r['outcome']=='win')==groups['S_D'][t]['passed']
     panel = json.loads((OUT/'inputs.json').read_text())['panel']
+    retained = list(rows('panel'))
+    assert len(retained)==492
+    for r in retained:
+        assert r['task_id'] in panel
+        record = r.copy()
+        record.pop('decisions')
+        assert record==groups[r['config']][r['task_id']]
     times = list(rows('timing'))
     assert len({(v['task_id'],v['config'],v['rep']) for v in times})==len(times)==1476
     assert len({v['pid'] for v in times})==1
@@ -109,7 +121,8 @@ def verify():
                 np.testing.assert_allclose(diff.sum(),pair['mean_batch_delta_s'])
                 np.testing.assert_allclose(np.quantile(w@diff,[.025,.975]),pair['ci_s'])
     result = dict(verified=True,paired_comparisons=n_pairs,cases=len(ids),rows=len(ids)*len(groups),
-                  official_new=fresh,official_cached=cached,timing_decodes=len(times))
+                  official_new=fresh,official_cached=cached,timing_decodes=len(times),
+                  crossline_flips=len(flips),panel_rows=len(retained))
     (OUT/'verification.json').write_text(json.dumps(result,indent=2)+'\n')
     print(result)
 
