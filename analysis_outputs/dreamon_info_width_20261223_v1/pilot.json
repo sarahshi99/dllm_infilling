@@ -1,0 +1,428 @@
+{
+  "multi": {
+    "arms": {
+      "A": {
+        "J": 0.0,
+        "O": 223.0,
+        "Q": 25.0,
+        "R": 113.0,
+        "Z": 0.0,
+        "active_width": 1.9734513274336283,
+        "changed": 0,
+        "decode_sec": 153.9620303940028,
+        "delete": 0.0,
+        "expand": 0.0,
+        "first_width": {},
+        "head_calls": 0.0,
+        "histogram": {
+          "1": 3,
+          "2": 110
+        },
+        "j_sec": 0.0,
+        "n": 8,
+        "pass": 2.0,
+        "width": 1.9734513274336283
+      },
+      "B": {
+        "J": 0.0,
+        "O": 223.0,
+        "Q": 37.5,
+        "R": 113.0,
+        "Z": 0.0,
+        "active_width": 1.9734513274336283,
+        "changed": 0,
+        "decode_sec": 153.32264758460224,
+        "delete": 0.0,
+        "expand": 0.0,
+        "first_width": {
+          "1": 47,
+          "3": 6
+        },
+        "head_calls": 0.0,
+        "histogram": {
+          "1": 56,
+          "2": 4,
+          "3": 53
+        },
+        "j_sec": 0.0,
+        "n": 8,
+        "pass": 3.0,
+        "width": 1.9734513274336283
+      },
+      "C": {
+        "J": 110.0,
+        "O": 223.0,
+        "Q": 62.5,
+        "R": 113.0,
+        "Z": 0.0,
+        "active_width": 1.9734513274336283,
+        "changed": 8,
+        "decode_sec": 275.9926312249154,
+        "delete": 0.0,
+        "expand": 0.0,
+        "first_width": {},
+        "head_calls": 0.0,
+        "histogram": {
+          "1": 3,
+          "2": 110
+        },
+        "j_sec": 132.7983987852931,
+        "n": 8,
+        "pass": 5.0,
+        "width": 1.9734513274336283
+      },
+      "D": {
+        "J": 110.0,
+        "O": 223.0,
+        "Q": 50.0,
+        "R": 113.0,
+        "Z": 0.0,
+        "active_width": 1.9734513274336283,
+        "changed": 7,
+        "decode_sec": 295.66969782300293,
+        "delete": 0.0,
+        "expand": 0.0,
+        "first_width": {
+          "1": 44,
+          "3": 9
+        },
+        "head_calls": 0.0,
+        "histogram": {
+          "1": 56,
+          "2": 4,
+          "3": 53
+        },
+        "j_sec": 146.46757630631328,
+        "n": 8,
+        "pass": 4.0,
+        "width": 1.9734513274336283
+      }
+    },
+    "contrasts": {
+      "BA": {
+        "ci": [
+          0.0,
+          37.5
+        ],
+        "discordance_upper95": 0.4566929133858268,
+        "flip_cases": [
+          {
+            "task_id": "MultiLineInfilling/HumanEval/104/L1_L4",
+            "winner": "B"
+          }
+        ],
+        "losses": 0.0,
+        "pp": 12.5,
+        "same_order": 0,
+        "same_text": 2,
+        "same_tokens": 2,
+        "wins": 1.0
+      },
+      "CA": {
+        "ci": [
+          12.5,
+          75.0
+        ],
+        "discordance_upper95": 0.7007874015748031,
+        "flip_cases": [
+          {
+            "task_id": "MultiLineInfilling/HumanEval/104/L1_L4",
+            "winner": "C"
+          },
+          {
+            "task_id": "MultiLineInfilling/HumanEval/21/L0_L2",
+            "winner": "C"
+          },
+          {
+            "task_id": "MultiLineInfilling/HumanEval/73/L2_L3",
+            "winner": "C"
+          }
+        ],
+        "losses": 0.0,
+        "pp": 37.5,
+        "same_order": 5,
+        "same_text": 2,
+        "same_tokens": 2,
+        "wins": 3.0
+      },
+      "DB": {
+        "ci": [
+          0.0,
+          37.5
+        ],
+        "discordance_upper95": 0.4566929133858268,
+        "flip_cases": [
+          {
+            "task_id": "MultiLineInfilling/HumanEval/21/L0_L2",
+            "winner": "D"
+          }
+        ],
+        "losses": 0.0,
+        "pp": 12.5,
+        "same_order": 6,
+        "same_text": 4,
+        "same_tokens": 4,
+        "wins": 1.0
+      },
+      "DC": {
+        "ci": [
+          -37.5,
+          0.0
+        ],
+        "discordance_upper95": 0.4566929133858268,
+        "flip_cases": [
+          {
+            "task_id": "MultiLineInfilling/HumanEval/73/L2_L3",
+            "winner": "C"
+          }
+        ],
+        "losses": 1.0,
+        "pp": -12.5,
+        "same_order": 0,
+        "same_text": 4,
+        "same_tokens": 4,
+        "wins": 0.0
+      },
+      "interaction": {
+        "ci": [
+          -62.5,
+          0.0
+        ],
+        "pp": -25.0
+      }
+    },
+    "environment": {
+      "cases": [
+        "MultiLineInfilling/HumanEval/104/L1_L4",
+        "MultiLineInfilling/HumanEval/21/L0_L2",
+        "MultiLineInfilling/HumanEval/73/L2_L3",
+        "MultiLineInfilling/HumanEval/156/L3_L6",
+        "MultiLineInfilling/HumanEval/133/L0_L4",
+        "MultiLineInfilling/HumanEval/25/L7_L12",
+        "MultiLineInfilling/HumanEval/49/L0_L3",
+        "MultiLineInfilling/HumanEval/114/L1_L10"
+      ],
+      "device": "cpu",
+      "model": "/home/shx/.cache/huggingface/hub/models--Dream-org--DreamOn-v0-7B/snapshots/8ccc74750e43177327f29dab9e91882ba759e194",
+      "platform": "Linux-5.15.0-191-generic-x86_64-with-glibc2.35",
+      "python": "3.10.20 | packaged by conda-forge | (main, Mar  5 2026, 16:42:22) [GCC 14.3.0]",
+      "started": "2026-12-23T12:52:26Z",
+      "threads": 48,
+      "torch": "2.5.1+cu121"
+    },
+    "length_R": 231,
+    "panel_N": 127,
+    "tasks": 8
+  },
+  "single": {
+    "arms": {
+      "A": {
+        "J": 0.0,
+        "O": 159.0,
+        "Q": 75.0,
+        "R": 83.0,
+        "Z": 0.0,
+        "active_width": 1.9156626506024097,
+        "changed": 0,
+        "decode_sec": 183.84363161213696,
+        "delete": 0.0,
+        "expand": 0.0,
+        "first_width": {},
+        "head_calls": 0.0,
+        "histogram": {
+          "1": 7,
+          "2": 76
+        },
+        "j_sec": 0.0,
+        "n": 16,
+        "pass": 12.0,
+        "width": 1.9156626506024097
+      },
+      "B": {
+        "J": 0.0,
+        "O": 159.0,
+        "Q": 75.0,
+        "R": 83.0,
+        "Z": 0.0,
+        "active_width": 1.9156626506024097,
+        "changed": 0,
+        "decode_sec": 218.7935324329883,
+        "delete": 0.0,
+        "expand": 0.0,
+        "first_width": {
+          "1": 17,
+          "3": 18
+        },
+        "head_calls": 0.0,
+        "histogram": {
+          "1": 42,
+          "2": 6,
+          "3": 35
+        },
+        "j_sec": 0.0,
+        "n": 16,
+        "pass": 12.0,
+        "width": 1.9156626506024097
+      },
+      "C": {
+        "J": 76.0,
+        "O": 159.0,
+        "Q": 81.25,
+        "R": 83.0,
+        "Z": 0.0,
+        "active_width": 1.9156626506024097,
+        "changed": 3,
+        "decode_sec": 326.33218031562865,
+        "delete": 0.0,
+        "expand": 0.0,
+        "first_width": {},
+        "head_calls": 0.0,
+        "histogram": {
+          "1": 7,
+          "2": 76
+        },
+        "j_sec": 149.71765363961458,
+        "n": 16,
+        "pass": 13.0,
+        "width": 1.9156626506024097
+      },
+      "D": {
+        "J": 76.0,
+        "O": 159.0,
+        "Q": 81.25,
+        "R": 83.0,
+        "Z": 0.0,
+        "active_width": 1.9156626506024097,
+        "changed": 2,
+        "decode_sec": 328.30003322660923,
+        "delete": 0.0,
+        "expand": 0.0,
+        "first_width": {
+          "1": 17,
+          "3": 18
+        },
+        "head_calls": 0.0,
+        "histogram": {
+          "1": 42,
+          "2": 6,
+          "3": 35
+        },
+        "j_sec": 149.44942833855748,
+        "n": 16,
+        "pass": 13.0,
+        "width": 1.9156626506024097
+      }
+    },
+    "contrasts": {
+      "BA": {
+        "ci": [
+          -18.75,
+          18.75
+        ],
+        "discordance_upper95": 0.32926829268292684,
+        "flip_cases": [
+          {
+            "task_id": "SingleLineInfilling/HumanEval/69/L0",
+            "winner": "B"
+          },
+          {
+            "task_id": "SingleLineInfilling/HumanEval/117/L0",
+            "winner": "A"
+          }
+        ],
+        "losses": 1.0,
+        "pp": 0.0,
+        "same_order": 12,
+        "same_text": 13,
+        "same_tokens": 13,
+        "wins": 1.0
+      },
+      "CA": {
+        "ci": [
+          0.0,
+          18.75
+        ],
+        "discordance_upper95": 0.25,
+        "flip_cases": [
+          {
+            "task_id": "SingleLineInfilling/HumanEval/69/L0",
+            "winner": "C"
+          }
+        ],
+        "losses": 0.0,
+        "pp": 6.25,
+        "same_order": 15,
+        "same_text": 13,
+        "same_tokens": 13,
+        "wins": 1.0
+      },
+      "DB": {
+        "ci": [
+          0.0,
+          18.75
+        ],
+        "discordance_upper95": 0.25,
+        "flip_cases": [
+          {
+            "task_id": "SingleLineInfilling/HumanEval/117/L0",
+            "winner": "D"
+          }
+        ],
+        "losses": 0.0,
+        "pp": 6.25,
+        "same_order": 16,
+        "same_text": 14,
+        "same_tokens": 14,
+        "wins": 1.0
+      },
+      "DC": {
+        "ci": null,
+        "discordance_upper95": 0.15853658536585366,
+        "flip_cases": [],
+        "losses": 0.0,
+        "pp": 0.0,
+        "same_order": 12,
+        "same_text": 15,
+        "same_tokens": 15,
+        "wins": 0.0
+      },
+      "interaction": {
+        "ci": [
+          -18.75,
+          18.75
+        ],
+        "pp": 0.0
+      }
+    },
+    "environment": {
+      "cases": [
+        "SingleLineInfilling/HumanEval/113/L0",
+        "SingleLineInfilling/HumanEval/23/L0",
+        "SingleLineInfilling/HumanEval/149/L0",
+        "SingleLineInfilling/HumanEval/20/L0",
+        "SingleLineInfilling/HumanEval/88/L0",
+        "SingleLineInfilling/HumanEval/43/L0",
+        "SingleLineInfilling/HumanEval/161/L0",
+        "SingleLineInfilling/HumanEval/91/L0",
+        "SingleLineInfilling/HumanEval/12/L0",
+        "SingleLineInfilling/HumanEval/69/L0",
+        "SingleLineInfilling/HumanEval/109/L0",
+        "SingleLineInfilling/HumanEval/118/L0",
+        "SingleLineInfilling/HumanEval/117/L0",
+        "SingleLineInfilling/HumanEval/148/L0",
+        "SingleLineInfilling/HumanEval/144/L0",
+        "SingleLineInfilling/HumanEval/39/L0"
+      ],
+      "device": "cpu",
+      "model": "/home/shx/.cache/huggingface/hub/models--Dream-org--DreamOn-v0-7B/snapshots/8ccc74750e43177327f29dab9e91882ba759e194",
+      "platform": "Linux-5.15.0-191-generic-x86_64-with-glibc2.35",
+      "python": "3.10.20 | packaged by conda-forge | (main, Mar  5 2026, 16:42:22) [GCC 14.3.0]",
+      "started": "2026-12-23T12:52:27Z",
+      "threads": 48,
+      "torch": "2.5.1+cu121"
+    },
+    "length_R": 176,
+    "panel_N": 164,
+    "tasks": 16
+  }
+}

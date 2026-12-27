@@ -1,0 +1,680 @@
+{
+  "at": "2026-12-23T13:10:32Z",
+  "changed": 0,
+  "compared": 96,
+  "records": [
+    {
+      "arm": "A",
+      "original": "passed",
+      "repeat": "passed",
+      "same_pass": true,
+      "task_id": "SingleLineInfilling/HumanEval/113/L0"
+    },
+    {
+      "arm": "B",
+      "original": "passed",
+      "repeat": "passed",
+      "same_pass": true,
+      "task_id": "SingleLineInfilling/HumanEval/113/L0"
+    },
+    {
+      "arm": "C",
+      "original": "passed",
+      "repeat": "passed",
+      "same_pass": true,
+      "task_id": "SingleLineInfilling/HumanEval/113/L0"
+    },
+    {
+      "arm": "D",
+      "original": "passed",
+      "repeat": "passed",
+      "same_pass": true,
+      "task_id": "SingleLineInfilling/HumanEval/113/L0"
+    },
+    {
+      "arm": "A",
+      "original": "passed",
+      "repeat": "passed",
+      "same_pass": true,
+      "task_id": "SingleLineInfilling/HumanEval/23/L0"
+    },
+    {
+      "arm": "B",
+      "original": "passed",
+      "repeat": "passed",
+      "same_pass": true,
+      "task_id": "SingleLineInfilling/HumanEval/23/L0"
+    },
+    {
+      "arm": "C",
+      "original": "passed",
+      "repeat": "passed",
+      "same_pass": true,
+      "task_id": "SingleLineInfilling/HumanEval/23/L0"
+    },
+    {
+      "arm": "D",
+      "original": "passed",
+      "repeat": "passed",
+      "same_pass": true,
+      "task_id": "SingleLineInfilling/HumanEval/23/L0"
+    },
+    {
+      "arm": "A",
+      "original": "failed: ",
+      "repeat": "failed: ",
+      "same_pass": true,
+      "task_id": "SingleLineInfilling/HumanEval/149/L0"
+    },
+    {
+      "arm": "B",
+      "original": "failed: ",
+      "repeat": "failed: ",
+      "same_pass": true,
+      "task_id": "SingleLineInfilling/HumanEval/149/L0"
+    },
+    {
+      "arm": "C",
+      "original": "failed: ",
+      "repeat": "failed: ",
+      "same_pass": true,
+      "task_id": "SingleLineInfilling/HumanEval/149/L0"
+    },
+    {
+      "arm": "D",
+      "original": "failed: ",
+      "repeat": "failed: ",
+      "same_pass": true,
+      "task_id": "SingleLineInfilling/HumanEval/149/L0"
+    },
+    {
+      "arm": "A",
+      "original": "passed",
+      "repeat": "passed",
+      "same_pass": true,
+      "task_id": "SingleLineInfilling/HumanEval/20/L0"
+    },
+    {
+      "arm": "B",
+      "original": "passed",
+      "repeat": "passed",
+      "same_pass": true,
+      "task_id": "SingleLineInfilling/HumanEval/20/L0"
+    },
+    {
+      "arm": "C",
+      "original": "passed",
+      "repeat": "passed",
+      "same_pass": true,
+      "task_id": "SingleLineInfilling/HumanEval/20/L0"
+    },
+    {
+      "arm": "D",
+      "original": "passed",
+      "repeat": "passed",
+      "same_pass": true,
+      "task_id": "SingleLineInfilling/HumanEval/20/L0"
+    },
+    {
+      "arm": "A",
+      "original": "failed: list index out of range",
+      "repeat": "failed: list index out of range",
+      "same_pass": true,
+      "task_id": "SingleLineInfilling/HumanEval/88/L0"
+    },
+    {
+      "arm": "B",
+      "original": "failed: list index out of range",
+      "repeat": "failed: list index out of range",
+      "same_pass": true,
+      "task_id": "SingleLineInfilling/HumanEval/88/L0"
+    },
+    {
+      "arm": "C",
+      "original": "failed: list index out of range",
+      "repeat": "failed: list index out of range",
+      "same_pass": true,
+      "task_id": "SingleLineInfilling/HumanEval/88/L0"
+    },
+    {
+      "arm": "D",
+      "original": "failed: list index out of range",
+      "repeat": "failed: list index out of range",
+      "same_pass": true,
+      "task_id": "SingleLineInfilling/HumanEval/88/L0"
+    },
+    {
+      "arm": "A",
+      "original": "failed: unterminated triple-quoted string literal (detected at line 45) (<string>, line 21)",
+      "repeat": "failed: unterminated triple-quoted string literal (detected at line 45) (<string>, line 21)",
+      "same_pass": true,
+      "task_id": "SingleLineInfilling/HumanEval/43/L0"
+    },
+    {
+      "arm": "B",
+      "original": "failed: unterminated triple-quoted string literal (detected at line 45) (<string>, line 21)",
+      "repeat": "failed: unterminated triple-quoted string literal (detected at line 45) (<string>, line 21)",
+      "same_pass": true,
+      "task_id": "SingleLineInfilling/HumanEval/43/L0"
+    },
+    {
+      "arm": "C",
+      "original": "failed: invalid syntax (<string>, line 21)",
+      "repeat": "failed: invalid syntax (<string>, line 21)",
+      "same_pass": true,
+      "task_id": "SingleLineInfilling/HumanEval/43/L0"
+    },
+    {
+      "arm": "D",
+      "original": "failed: invalid syntax (<string>, line 21)",
+      "repeat": "failed: invalid syntax (<string>, line 21)",
+      "same_pass": true,
+      "task_id": "SingleLineInfilling/HumanEval/43/L0"
+    },
+    {
+      "arm": "A",
+      "original": "passed",
+      "repeat": "passed",
+      "same_pass": true,
+      "task_id": "SingleLineInfilling/HumanEval/161/L0"
+    },
+    {
+      "arm": "B",
+      "original": "passed",
+      "repeat": "passed",
+      "same_pass": true,
+      "task_id": "SingleLineInfilling/HumanEval/161/L0"
+    },
+    {
+      "arm": "C",
+      "original": "passed",
+      "repeat": "passed",
+      "same_pass": true,
+      "task_id": "SingleLineInfilling/HumanEval/161/L0"
+    },
+    {
+      "arm": "D",
+      "original": "passed",
+      "repeat": "passed",
+      "same_pass": true,
+      "task_id": "SingleLineInfilling/HumanEval/161/L0"
+    },
+    {
+      "arm": "A",
+      "original": "passed",
+      "repeat": "passed",
+      "same_pass": true,
+      "task_id": "SingleLineInfilling/HumanEval/91/L0"
+    },
+    {
+      "arm": "B",
+      "original": "passed",
+      "repeat": "passed",
+      "same_pass": true,
+      "task_id": "SingleLineInfilling/HumanEval/91/L0"
+    },
+    {
+      "arm": "C",
+      "original": "passed",
+      "repeat": "passed",
+      "same_pass": true,
+      "task_id": "SingleLineInfilling/HumanEval/91/L0"
+    },
+    {
+      "arm": "D",
+      "original": "passed",
+      "repeat": "passed",
+      "same_pass": true,
+      "task_id": "SingleLineInfilling/HumanEval/91/L0"
+    },
+    {
+      "arm": "A",
+      "original": "passed",
+      "repeat": "passed",
+      "same_pass": true,
+      "task_id": "SingleLineInfilling/HumanEval/12/L0"
+    },
+    {
+      "arm": "B",
+      "original": "passed",
+      "repeat": "passed",
+      "same_pass": true,
+      "task_id": "SingleLineInfilling/HumanEval/12/L0"
+    },
+    {
+      "arm": "C",
+      "original": "passed",
+      "repeat": "passed",
+      "same_pass": true,
+      "task_id": "SingleLineInfilling/HumanEval/12/L0"
+    },
+    {
+      "arm": "D",
+      "original": "passed",
+      "repeat": "passed",
+      "same_pass": true,
+      "task_id": "SingleLineInfilling/HumanEval/12/L0"
+    },
+    {
+      "arm": "A",
+      "original": "timed out",
+      "repeat": "timed out",
+      "same_pass": true,
+      "task_id": "SingleLineInfilling/HumanEval/69/L0"
+    },
+    {
+      "arm": "B",
+      "original": "passed",
+      "repeat": "passed",
+      "same_pass": true,
+      "task_id": "SingleLineInfilling/HumanEval/69/L0"
+    },
+    {
+      "arm": "C",
+      "original": "passed",
+      "repeat": "passed",
+      "same_pass": true,
+      "task_id": "SingleLineInfilling/HumanEval/69/L0"
+    },
+    {
+      "arm": "D",
+      "original": "passed",
+      "repeat": "passed",
+      "same_pass": true,
+      "task_id": "SingleLineInfilling/HumanEval/69/L0"
+    },
+    {
+      "arm": "A",
+      "original": "passed",
+      "repeat": "passed",
+      "same_pass": true,
+      "task_id": "SingleLineInfilling/HumanEval/109/L0"
+    },
+    {
+      "arm": "B",
+      "original": "passed",
+      "repeat": "passed",
+      "same_pass": true,
+      "task_id": "SingleLineInfilling/HumanEval/109/L0"
+    },
+    {
+      "arm": "C",
+      "original": "passed",
+      "repeat": "passed",
+      "same_pass": true,
+      "task_id": "SingleLineInfilling/HumanEval/109/L0"
+    },
+    {
+      "arm": "D",
+      "original": "passed",
+      "repeat": "passed",
+      "same_pass": true,
+      "task_id": "SingleLineInfilling/HumanEval/109/L0"
+    },
+    {
+      "arm": "A",
+      "original": "passed",
+      "repeat": "passed",
+      "same_pass": true,
+      "task_id": "SingleLineInfilling/HumanEval/118/L0"
+    },
+    {
+      "arm": "B",
+      "original": "passed",
+      "repeat": "passed",
+      "same_pass": true,
+      "task_id": "SingleLineInfilling/HumanEval/118/L0"
+    },
+    {
+      "arm": "C",
+      "original": "passed",
+      "repeat": "passed",
+      "same_pass": true,
+      "task_id": "SingleLineInfilling/HumanEval/118/L0"
+    },
+    {
+      "arm": "D",
+      "original": "passed",
+      "repeat": "passed",
+      "same_pass": true,
+      "task_id": "SingleLineInfilling/HumanEval/118/L0"
+    },
+    {
+      "arm": "A",
+      "original": "passed",
+      "repeat": "passed",
+      "same_pass": true,
+      "task_id": "SingleLineInfilling/HumanEval/117/L0"
+    },
+    {
+      "arm": "B",
+      "original": "failed: invalid syntax (<string>, line 17)",
+      "repeat": "failed: invalid syntax (<string>, line 17)",
+      "same_pass": true,
+      "task_id": "SingleLineInfilling/HumanEval/117/L0"
+    },
+    {
+      "arm": "C",
+      "original": "passed",
+      "repeat": "passed",
+      "same_pass": true,
+      "task_id": "SingleLineInfilling/HumanEval/117/L0"
+    },
+    {
+      "arm": "D",
+      "original": "passed",
+      "repeat": "passed",
+      "same_pass": true,
+      "task_id": "SingleLineInfilling/HumanEval/117/L0"
+    },
+    {
+      "arm": "A",
+      "original": "passed",
+      "repeat": "passed",
+      "same_pass": true,
+      "task_id": "SingleLineInfilling/HumanEval/148/L0"
+    },
+    {
+      "arm": "B",
+      "original": "passed",
+      "repeat": "passed",
+      "same_pass": true,
+      "task_id": "SingleLineInfilling/HumanEval/148/L0"
+    },
+    {
+      "arm": "C",
+      "original": "passed",
+      "repeat": "passed",
+      "same_pass": true,
+      "task_id": "SingleLineInfilling/HumanEval/148/L0"
+    },
+    {
+      "arm": "D",
+      "original": "passed",
+      "repeat": "passed",
+      "same_pass": true,
+      "task_id": "SingleLineInfilling/HumanEval/148/L0"
+    },
+    {
+      "arm": "A",
+      "original": "passed",
+      "repeat": "passed",
+      "same_pass": true,
+      "task_id": "SingleLineInfilling/HumanEval/144/L0"
+    },
+    {
+      "arm": "B",
+      "original": "passed",
+      "repeat": "passed",
+      "same_pass": true,
+      "task_id": "SingleLineInfilling/HumanEval/144/L0"
+    },
+    {
+      "arm": "C",
+      "original": "passed",
+      "repeat": "passed",
+      "same_pass": true,
+      "task_id": "SingleLineInfilling/HumanEval/144/L0"
+    },
+    {
+      "arm": "D",
+      "original": "passed",
+      "repeat": "passed",
+      "same_pass": true,
+      "task_id": "SingleLineInfilling/HumanEval/144/L0"
+    },
+    {
+      "arm": "A",
+      "original": "passed",
+      "repeat": "passed",
+      "same_pass": true,
+      "task_id": "SingleLineInfilling/HumanEval/39/L0"
+    },
+    {
+      "arm": "B",
+      "original": "passed",
+      "repeat": "passed",
+      "same_pass": true,
+      "task_id": "SingleLineInfilling/HumanEval/39/L0"
+    },
+    {
+      "arm": "C",
+      "original": "passed",
+      "repeat": "passed",
+      "same_pass": true,
+      "task_id": "SingleLineInfilling/HumanEval/39/L0"
+    },
+    {
+      "arm": "D",
+      "original": "passed",
+      "repeat": "passed",
+      "same_pass": true,
+      "task_id": "SingleLineInfilling/HumanEval/39/L0"
+    },
+    {
+      "arm": "A",
+      "original": "failed: not all arguments converted during string formatting",
+      "repeat": "failed: not all arguments converted during string formatting",
+      "same_pass": true,
+      "task_id": "MultiLineInfilling/HumanEval/104/L1_L4"
+    },
+    {
+      "arm": "B",
+      "original": "passed",
+      "repeat": "passed",
+      "same_pass": true,
+      "task_id": "MultiLineInfilling/HumanEval/104/L1_L4"
+    },
+    {
+      "arm": "C",
+      "original": "passed",
+      "repeat": "passed",
+      "same_pass": true,
+      "task_id": "MultiLineInfilling/HumanEval/104/L1_L4"
+    },
+    {
+      "arm": "D",
+      "original": "passed",
+      "repeat": "passed",
+      "same_pass": true,
+      "task_id": "MultiLineInfilling/HumanEval/104/L1_L4"
+    },
+    {
+      "arm": "A",
+      "original": "failed: unmatched ']' (<string>, line 15)",
+      "repeat": "failed: unmatched ']' (<string>, line 15)",
+      "same_pass": true,
+      "task_id": "MultiLineInfilling/HumanEval/21/L0_L2"
+    },
+    {
+      "arm": "B",
+      "original": "failed: unmatched ']' (<string>, line 14)",
+      "repeat": "failed: unmatched ']' (<string>, line 14)",
+      "same_pass": true,
+      "task_id": "MultiLineInfilling/HumanEval/21/L0_L2"
+    },
+    {
+      "arm": "C",
+      "original": "passed",
+      "repeat": "passed",
+      "same_pass": true,
+      "task_id": "MultiLineInfilling/HumanEval/21/L0_L2"
+    },
+    {
+      "arm": "D",
+      "original": "passed",
+      "repeat": "passed",
+      "same_pass": true,
+      "task_id": "MultiLineInfilling/HumanEval/21/L0_L2"
+    },
+    {
+      "arm": "A",
+      "original": "failed: ",
+      "repeat": "failed: ",
+      "same_pass": true,
+      "task_id": "MultiLineInfilling/HumanEval/73/L2_L3"
+    },
+    {
+      "arm": "B",
+      "original": "failed: unmatched ']' (<string>, line 16)",
+      "repeat": "failed: unmatched ']' (<string>, line 16)",
+      "same_pass": true,
+      "task_id": "MultiLineInfilling/HumanEval/73/L2_L3"
+    },
+    {
+      "arm": "C",
+      "original": "passed",
+      "repeat": "passed",
+      "same_pass": true,
+      "task_id": "MultiLineInfilling/HumanEval/73/L2_L3"
+    },
+    {
+      "arm": "D",
+      "original": "failed: ",
+      "repeat": "failed: ",
+      "same_pass": true,
+      "task_id": "MultiLineInfilling/HumanEval/73/L2_L3"
+    },
+    {
+      "arm": "A",
+      "original": "passed",
+      "repeat": "passed",
+      "same_pass": true,
+      "task_id": "MultiLineInfilling/HumanEval/156/L3_L6"
+    },
+    {
+      "arm": "B",
+      "original": "passed",
+      "repeat": "passed",
+      "same_pass": true,
+      "task_id": "MultiLineInfilling/HumanEval/156/L3_L6"
+    },
+    {
+      "arm": "C",
+      "original": "passed",
+      "repeat": "passed",
+      "same_pass": true,
+      "task_id": "MultiLineInfilling/HumanEval/156/L3_L6"
+    },
+    {
+      "arm": "D",
+      "original": "passed",
+      "repeat": "passed",
+      "same_pass": true,
+      "task_id": "MultiLineInfilling/HumanEval/156/L3_L6"
+    },
+    {
+      "arm": "A",
+      "original": "failed: This prints if this assert fails 1 (good for debugging!)",
+      "repeat": "failed: This prints if this assert fails 1 (good for debugging!)",
+      "same_pass": true,
+      "task_id": "MultiLineInfilling/HumanEval/133/L0_L4"
+    },
+    {
+      "arm": "B",
+      "original": "failed: This prints if this assert fails 1 (good for debugging!)",
+      "repeat": "failed: This prints if this assert fails 1 (good for debugging!)",
+      "same_pass": true,
+      "task_id": "MultiLineInfilling/HumanEval/133/L0_L4"
+    },
+    {
+      "arm": "C",
+      "original": "failed: This prints if this assert fails 1 (good for debugging!)",
+      "repeat": "failed: This prints if this assert fails 1 (good for debugging!)",
+      "same_pass": true,
+      "task_id": "MultiLineInfilling/HumanEval/133/L0_L4"
+    },
+    {
+      "arm": "D",
+      "original": "failed: This prints if this assert fails 1 (good for debugging!)",
+      "repeat": "failed: This prints if this assert fails 1 (good for debugging!)",
+      "same_pass": true,
+      "task_id": "MultiLineInfilling/HumanEval/133/L0_L4"
+    },
+    {
+      "arm": "A",
+      "original": "failed: ",
+      "repeat": "failed: ",
+      "same_pass": true,
+      "task_id": "MultiLineInfilling/HumanEval/25/L7_L12"
+    },
+    {
+      "arm": "B",
+      "original": "failed: invalid syntax (<string>, line 22)",
+      "repeat": "failed: invalid syntax (<string>, line 22)",
+      "same_pass": true,
+      "task_id": "MultiLineInfilling/HumanEval/25/L7_L12"
+    },
+    {
+      "arm": "C",
+      "original": "failed: ",
+      "repeat": "failed: ",
+      "same_pass": true,
+      "task_id": "MultiLineInfilling/HumanEval/25/L7_L12"
+    },
+    {
+      "arm": "D",
+      "original": "failed: ",
+      "repeat": "failed: ",
+      "same_pass": true,
+      "task_id": "MultiLineInfilling/HumanEval/25/L7_L12"
+    },
+    {
+      "arm": "A",
+      "original": "passed",
+      "repeat": "passed",
+      "same_pass": true,
+      "task_id": "MultiLineInfilling/HumanEval/49/L0_L3"
+    },
+    {
+      "arm": "B",
+      "original": "passed",
+      "repeat": "passed",
+      "same_pass": true,
+      "task_id": "MultiLineInfilling/HumanEval/49/L0_L3"
+    },
+    {
+      "arm": "C",
+      "original": "passed",
+      "repeat": "passed",
+      "same_pass": true,
+      "task_id": "MultiLineInfilling/HumanEval/49/L0_L3"
+    },
+    {
+      "arm": "D",
+      "original": "passed",
+      "repeat": "passed",
+      "same_pass": true,
+      "task_id": "MultiLineInfilling/HumanEval/49/L0_L3"
+    },
+    {
+      "arm": "A",
+      "original": "failed: unindent does not match any outer indentation level (<string>, line 19)",
+      "repeat": "failed: unindent does not match any outer indentation level (<string>, line 19)",
+      "same_pass": true,
+      "task_id": "MultiLineInfilling/HumanEval/114/L1_L10"
+    },
+    {
+      "arm": "B",
+      "original": "failed: This prints if this assert fails 1 (good for debugging!)",
+      "repeat": "failed: This prints if this assert fails 1 (good for debugging!)",
+      "same_pass": true,
+      "task_id": "MultiLineInfilling/HumanEval/114/L1_L10"
+    },
+    {
+      "arm": "C",
+      "original": "failed: This prints if this assert fails 1 (good for debugging!)",
+      "repeat": "failed: This prints if this assert fails 1 (good for debugging!)",
+      "same_pass": true,
+      "task_id": "MultiLineInfilling/HumanEval/114/L1_L10"
+    },
+    {
+      "arm": "D",
+      "original": "failed: name 'minSub' is not defined",
+      "repeat": "failed: name 'minSub' is not defined",
+      "same_pass": true,
+      "task_id": "MultiLineInfilling/HumanEval/114/L1_L10"
+    }
+  ],
+  "unique_programs": 42
+}
